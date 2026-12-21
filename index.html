@@ -1627,8 +1627,9 @@ function candyGive(n,lv){const p=PET();let k=Math.max(0,Math.round(n));while(k>0
 function candyTake(n,neg){const p=PET();for(let i=0;i<n;i++){if(p.bag.length)p.bag.pop();else if(neg)p.debt=(p.debt||0)+1}save();miniJar()}
 function candySpend(n){if(candyN()<n)return false;PET().bag.splice(0,n);save();miniJar();return true}
 /* score-based reward: each test pays up to `max` candies; a retake pays only the improvement over your best */
-function testReward(key,frac,max,lv){const B=st.best||(st.best={}),val=Math.round(Math.max(0,Math.min(1,frac))*max),old=B[key]||0,gain=Math.max(0,val-old);if(val>old)B[key]=val;if(gain)candyGive(gain,lv);save();return {val,old,gain,max}}
-function rewardHTML(r){if(!r)return '';return r.gain?`<div class="crw"><b>🍬 +${r.gain}</b><small>${r.old?`คะแนนดีกว่าครั้งก่อน · ได้ลูกอมส่วนต่าง (${r.old} → ${r.val} จาก ${r.max})`:`ได้ ${r.val} จาก ${r.max} เม็ดตามคะแนน`}</small></div>`:`<div class="crw no"><b>🍬 +0</b><small>${r.val>=r.max&&r.old>=r.max?'ชุดนี้ได้ลูกอมเต็มแล้ว ลองชุดอื่นนะ':r.old?`ครั้งก่อนได้ ${r.old} เม็ด · ทำคะแนนให้สูงกว่าเดิมเพื่อรับส่วนต่าง (สูงสุด ${r.max})`:'ได้คะแนนน้อยไป ลองใหม่อีกครั้งนะ'}</small></div>`}
+const LVM={A1:1,A2:1.5,B1:2,B2:2.5,C1:3,C2:3.5};
+function testReward(key,frac,max,lv,flat){const m=flat?1:(LVM[lv]||1);max=Math.round(max*m);const B=st.best||(st.best={}),val=Math.round(Math.max(0,Math.min(1,frac))*max),old=B[key]||0,gain=Math.max(0,val-old);if(val>old)B[key]=val;if(gain)candyGive(gain,lv);save();return {val,old,gain,max,lv:flat?null:lv,m}}
+function rewardHTML(r){if(!r)return '';return r.gain?`<div class="crw"><b>🍬 +${r.gain}</b><small>${r.old?`คะแนนดีกว่าครั้งก่อน · ได้ลูกอมส่วนต่าง (${r.old} → ${r.val} จาก ${r.max})`:`ได้ ${r.val} จาก ${r.max} เม็ดตามคะแนน`}${r.lv&&r.m>1?` · ระดับ ${r.lv} ได้ ×${r.m}`:''}</small></div>`:`<div class="crw no"><b>🍬 +0</b><small>${r.val>=r.max&&r.old>=r.max?'ชุดนี้ได้ลูกอมเต็มแล้ว ลองชุดอื่นนะ':r.old?`ครั้งก่อนได้ ${r.old} เม็ด · ทำคะแนนให้สูงกว่าเดิมเพื่อรับส่วนต่าง (สูงสุด ${r.max})`:'ได้คะแนนน้อยไป ลองใหม่อีกครั้งนะ'}</small></div>`}
 function miniJar(){const e=$('mjn');if(e&&DATA.length){const n=candyN();e.textContent=n;e.classList.toggle('neg',n<0)}}
 function dropCandy(from,lvl){
  setTimeout(()=>SFX.play('candy',{n:3}),620);
@@ -2391,7 +2392,7 @@ function topic(g){
  <h4>หลักการใช้</h4><ul class="rules">${g.rules.map(r=>`<li>${r}</li>`).join('')}</ul>
  <h4>ตัวอย่าง</h4><div class="gex">${g.ex.map((e,i)=>`<div><button class="sbtn" data-gex="${g.id}_${i}" data-say="${esc(e[0])}" aria-label="ฟังตัวอย่าง">${SPK}</button><span class="e">${linkify(e[0])}</span><span class="t">${esc(e[1])}</span></div>`).join('')}</div>
  <h4>ระวังผิดบ่อย</h4><div class="mist">${g.mistake.map(m=>`<div><s>${esc(m[0])}</s> → <span class="r">${esc(m[1])}</span><small>${esc(m[2])}</small></div>`).join('')}</div>
- ${n?`<div class="tcta"><div><b>เข้าใจแล้ว? พร้อมทดสอบ</b><span>${n} ข้อ · มีทั้งข้อง่าย ปานกลาง และข้อหลอก · เฉลยพร้อมเหตุผลทุกข้อ</span>${best!=null?`<span>คะแนนดีที่สุด <b>${best}%</b></span>`:''}</div><button class="btn pri" data-gtest="${g.id}">เริ่มทดสอบ ${n} ข้อ →</button></div>`:''}</div>`;
+ ${n?`<div class="tcta"><div><b>เข้าใจแล้ว? พร้อมทดสอบ</b><span>${n} ข้อ · 🍬 สูงสุด ${Math.round(10*(LVM[g.level]||1))} เม็ด · มีทั้งข้อง่าย ปานกลาง และข้อหลอก · เฉลยพร้อมเหตุผลทุกข้อ</span>${best!=null?`<span>คะแนนดีที่สุด <b>${best}%</b></span>`:''}</div><button class="btn pri" data-gtest="${g.id}">เริ่มทดสอบ ${n} ข้อ →</button></div>`:''}</div>`;
 }
 
 /* ---------- stories (level → list → read → questions) ---------- */
@@ -3381,7 +3382,7 @@ function ltFinish(){const T=LT,c=CST(),th={};['r','l'].forEach(k=>{const R=T.S[k
  const all=[...T.S.r.rs,...T.S.l.rs],ovt=(th.r+th.l)/2,sc={};
  CSK.forEach(s=>{const R=all.filter(r=>r.tag===s.k),t=R.length?ltMAP(R,s.k==='listen'?th.l:th.r,.9):(s.k==='listen'?th.l:th.r);sc[s.k]={p:thP(t),v:+Math.min(6,t).toFixed(2)}});
  const s={r:ltScore(th.r),l:ltScore(th.l)};s.o=Math.round((s.r+s.l)/2);const ov=thP(ovt);
- const rw=testReward('cefr',(s.o-90)/120,CRW,CL[Math.max(0,Math.min(3,ov-1))]);
+ const rw=testReward('cefr',(s.o-90)/120,CRW,CL[Math.max(0,Math.min(3,ov-1))],1);
  c.hist.push({v:2,d:today(),sc,ov,q:T.qn,s,rw});c.hist=c.hist.slice(-10);c.cur=null;LT=null;save();SFX.play('ok');if(location.hash==='#level')levelView();else location.hash='level';scrollTo(0,0)}
 const ltGap=(text,fn)=>esc(text).replace(/\{(\d+)\}/g,(_,n)=>fn(+n-1));
 function levelView(){const el=$('lvx');if(!el)return;const c=CST();if(!LT&&c.cur){if(c.cur.v===2)LT=c.cur;else{c.cur=null;c.n=Math.max(0,(c.n||1)-1);save()}}

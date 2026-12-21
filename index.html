@@ -1446,26 +1446,31 @@ const clip=(k,id)=>{const L=loc(k,id),key=k+'/'+id;if(!L||!BUF[L.f])return null;
 const pre=(k,id)=>{const L=loc(k,id);L&&bundle(L.f).catch(()=>{})};
 let WSRC=null;function wsStop(){if(WSRC){try{WSRC.onended=null;WSRC.stop()}catch(_){}WSRC=null;MUS.duck(0)}}
 function stop(){tok++;wsStop();try{player.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
-async function sound(k,id,text,rate,cb,keep){window.__sl&&__sl.push(k+'/'+id);
+/* word clips were recorded at 0.9 speed: the default speed plays them untouched (no browser time-stretch) */
+const WK0={us:.9,uk:.9,xw:.9,pf:.9,rg:.9};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+async function sound(k,id,text,rate,cb,keep,noBuf){window.__sl&&__sl.push(k+'/'+id);
+ const pr=WK0[k]?(rate??st.rate)/WK0[k]:rate;
+ if(WK0[k]&&!noBuf&&Math.abs(pr-1)<.02){playBuf(k,id,text,cb,keep,1);return}
  if(!keep)stop();const my=tok;if(!AU){await loadAU();if(my!==tok)return}let u=clip(k,id);
  if(!u&&loc(k,id)){try{await bundle(loc(k,id).f);u=clip(k,id)}catch(e){}}
  if(my!==tok)return;
  if(!u){say(text,rate,cb);return}
- player.src=u;player.playbackRate=rate??st.rate;player.preservesPitch=true;
+ player.src=u;player.playbackRate=pr??st.rate;player.preservesPitch=true;
  player.onended=()=>{if(my===tok&&cb)cb()};
  player.play().catch(()=>say(text,rate,cb));
 }
 const PCM={};
 function pcm(k,id){if(!AU)return loadAU().then(()=>AU?pcm(k,id):Promise.reject(0));const L=loc(k,id),key=k+'/'+id;if(!L)return Promise.reject(0);
- return PCM[key]||(PCM[key]=bundle(L.f).then(b=>{const C=SFX._c();if(!C)throw 0;return C.ac.decodeAudioData(b.slice(L.o,L.o+L.l))}).then(d=>{const x=d.getChannelData(0);let i=0;while(i<x.length&&Math.abs(x[i])<.012)i++;d._o=i<x.length?Math.max(0,i/d.sampleRate-.01):0;return d}).catch(e=>{delete PCM[key];throw e}))}
-async function playBuf(k,id,text,cb,keep){
- if(!keep)stop();const my=tok;window.__sl&&__sl.push(k+'/'+id);let buf=null;
+ return PCM[key]||(PCM[key]=bundle(L.f).then(b=>{const C=SFX._c();if(!C)throw 0;return C.ac.decodeAudioData(b.slice(L.o,L.o+L.l))}).then(d=>{const x=d.getChannelData(0);let i=0;while(i<x.length&&Math.abs(x[i])<.012)i++;d._o=i<x.length?Math.max(0,i/d.sampleRate-.01):0;let j=x.length-1;while(j>i&&Math.abs(x[j])<.006)j--;d._e=Math.min(d.duration,j/d.sampleRate+.08);return d}).catch(e=>{delete PCM[key];throw e}))}
+async function playBuf(k,id,text,cb,keep,fromSound){
+ if(!keep)stop();const my=tok;if(!fromSound)window.__sl&&__sl.push(k+'/'+id);let buf=null;
  try{buf=await pcm(k,id)}catch(_){}
  if(my!==tok)return;
- if(!buf){sound(k,id,text,1,cb,true);return}
+ if(!buf){sound(k,id,text,WK0[k]||1,cb,true,1);return}
  const ac=SFX._c().ac,src=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+.005;src.buffer=buf;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.006);src.connect(g);g.connect(ac.destination);
- wsStop();WSRC=src;MUS.duck(1);src.onended=()=>{if(WSRC===src){WSRC=null;MUS.duck(0)}if(my===tok&&cb)cb()};src.start(t,buf._o||0);
+ wsStop();WSRC=src;MUS.duck(1);src.onended=()=>{if(WSRC===src){WSRC=null;MUS.duck(0)}if(my===tok&&cb)cb()};src.start(t,buf._o||0,Math.max(.05,(buf._e||buf.duration)-(buf._o||0)));
 }
 const wk=()=>st.acc==='en-GB'?'uk':'us';
 const sayW=(d,rate,cb,keep)=>{d&&sound(wk(),d.i,d.w,rate??st.rate,cb,keep)};

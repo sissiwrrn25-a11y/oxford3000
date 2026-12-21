@@ -1163,6 +1163,22 @@ u.gap{min-width:4em}
 .qzhead .back-l{white-space:nowrap}
 .gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;font-weight:600}
 .pfeed{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}.pfeed .btn{min-height:44px}.pfeed small{color:var(--mute);font-size:12.5px}
+.pqans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pqo{display:flex;align-items:stretch;border-radius:14px;border:2px solid var(--line);background:var(--soft,var(--card));overflow:hidden;transition:border-color .15s}
+.pqo:hover{border-color:var(--acc)}.pqo.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}.pqo.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card));animation:qshake .35s}.pqo.dim{opacity:.55}
+.pqa{flex:1;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:60px;background:none;border:0;color:var(--ink);cursor:pointer;font-size:16px}
+.pqa>span{display:flex;flex-direction:column;gap:2px}.pqa small{color:var(--mute);font-size:13px}
+.pqa kbd{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--line);font:600 13px sans-serif;color:var(--mute)}
+.pqs{flex:none;width:48px;border:0;border-left:1px solid var(--line);background:none;color:var(--acc);cursor:pointer;display:grid;place-items:center}.pqs svg{width:20px;height:20px}.pqs:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.pqi{font:600 20px 'Noto Sans','Lexend',sans-serif}
+.pqw{font:600 20px Lexend,sans-serif;letter-spacing:.5px}.pqw u{text-decoration:underline 3px;text-underline-offset:5px;color:var(--acc);text-decoration-color:var(--acc)}
+.pqbig{text-align:center;margin:14px 0 4px}.pqbig .pqw{font-size:40px}.pqbig.sm{font:600 24px Lexend,sans-serif}
+.pqtip{display:block;text-align:center;color:var(--mute);font-size:13px}.pqtip svg{width:14px;height:14px;vertical-align:-2px}
+.pqmodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0}
+.pqm{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:12px;text-align:left;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pqm:hover{border-color:#7048e8}.pqm .ico{grid-row:1/4;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#7048e81a;color:#7048e8;font:700 18px Lexend,sans-serif}
+.pqm small{color:var(--mute);font-size:12.5px}.pqm em{font-style:normal;font-size:12.5px;color:var(--mute)}
+@media (max-width:560px){.pqans{grid-template-columns:1fr}.pqbig .pqw{font-size:34px}}
 
 </style>
 </head>
@@ -1788,7 +1804,7 @@ function sayWord(w,rate,cb,keep){const d=BYW[w];if(d)sayW(d,rate,cb,keep);else s
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
 
 /* ---------- phonics sections ---------- */
-const PHSEC=()=>[...C.phonics.map(s=>({id:s.id,title:s.title,en:s.en,col:s.col,icon:s.icon})),{id:'build',title:'สร้างคำ',en:'Word builder',col:'#ff5a36',icon:'✦'}];
+const PHSEC=()=>[...C.phonics.map(s=>({id:s.id,title:s.title,en:s.en,col:s.col,icon:s.icon})),{id:'build',title:'สร้างคำ',en:'Word builder',col:'#ff5a36',icon:'✦'},{id:'ptest',title:'แบบทดสอบเสียง',en:'Sound quiz',col:'#7048e8',icon:'🎯'}];
 function phNav(){
  const cur=st.phs||'vowel';
  $('phnav').innerHTML=PHSEC().map(s=>`<button data-phsec="${s.id}" aria-pressed="${cur===s.id}" style="--sc:${s.col}"><span class="ico">${esc(s.icon)}</span><span><b>${esc(s.title)}</b><small>${esc(s.en)}</small></span></button>`).join('');
@@ -1804,11 +1820,112 @@ const BL_IPA={bl:'bl',cl:'kl',fl:'fl',gl:'ɡl',pl:'pl',sl:'sl',br:'br',cr:'kr',d
 function phonicsView(){
  phNav();const cur=st.phs||'vowel';$('phsub').innerHTML=subnav(cur==='build'?'build':'ph');
  if(cur==='build'){builderView();return}
+ if(cur==='ptest'){PQ?pqRender():pqSetup();return}
  const S=C.phonics.find(s=>s.id===cur)||C.phonics[0];
  $('phx').innerHTML=`<div class="phhead" style="--sc:${S.col}"><span class="ico">${esc(S.icon)}</span><div><h3>${esc(S.title)} <small>${esc(S.en)}</small></h3><p>${esc(S.intro)}</p></div></div>
  ${S.lessons.map(L=>`<div class="lesson" style="--sc:${S.col}"><h3>${esc(L.title)}</h3><p>${esc(L.intro)}</p><div class="tiles">${L.items.map(tileHTML).join('')}</div></div>`).join('')}
  <div class="phnext">${(()=>{const all=PHSEC(),i=all.findIndex(s=>s.id===S.id),n=all[i+1];return n?`<button class="btn pri" data-phsec="${n.id}">ต่อไป: ${esc(n.title)} →</button>`:''})()}</div>`;
 }
+/* ---------- phonics quiz ---------- */
+const PQ_CONF={p:['b','f','t','k'],b:['p','v','d','m'],t:['d','θ','tʃ','s'],d:['t','ð','dʒ','n'],k:['g','t','h'],g:['k','dʒ','d'],f:['v','p','θ','h'],v:['w','f','b','ð'],θ:['t','s','f','ð'],ð:['d','z','θ','v'],s:['z','ʃ','θ','tʃ'],z:['s','dʒ','ʒ','ð'],ʃ:['tʃ','s','ʒ','dʒ'],ʒ:['ʃ','dʒ','z'],h:['k','f','w'],tʃ:['ʃ','dʒ','t','s'],dʒ:['tʃ','ʒ','g','j'],m:['n','b','ŋ'],n:['ŋ','l','m','d'],ŋ:['n','g','k'],l:['r','n','w'],r:['l','w','d'],w:['v','r','b'],j:['dʒ','ʒ','iː'],
+ æ:['e','ʌ','ɑː','eɪ'],e:['æ','ɪ','eɪ','ɜː'],ɪ:['iː','e','aɪ','i'],ʌ:['æ','ɑː','ɒ','ʊ'],ʊ:['uː','ʌ','əʊ'],ə:['ʌ','ɜː','e'],i:['ɪ','iː','aɪ'],'iː':['ɪ','eɪ','aɪ'],'uː':['ʊ','əʊ','aʊ'],'ɑː':['ʌ','æ','ɔː','ɜː'],'ɔː':['ɒ','əʊ','ɑː','ɜː'],'ɜː':['ɑː','ɔː','e'],'eɪ':['e','aɪ','iː','æ'],'aɪ':['eɪ','ɪ','ɔɪ'],'ɔɪ':['aɪ','ɔː','əʊ'],'aʊ':['əʊ','ɔː','uː'],'əʊ':['ɔː','aʊ','uː','ʌ']};
+const PQ_V=new Set(['æ','e','ɪ','ɒ','ɑ','ʌ','ʊ','ə','i','iː','uː','u','ɑː','ɔː','ɜː','eɪ','aɪ','ɔɪ','aʊ','əʊ','oʊ','ɪə','eə','ʊə']);
+const PQ_MAP={'ɜːr':'ɜː','ɑːr':'ɑː','ɔːr':'ɔː'};
+const PQ_MODES={mix:['🎲','ผสมทุกแบบ','ทุกแบบคละกัน'],vowel:['a','สระ','ตัวสะกดสระ → เสียงสระ'],cons:['b','พยัญชนะ','พยัญชนะ / 2 ตัว 1 เสียง'],blend:['bl','เสียงควบกล้ำ','bl br st str …'],pair:['👂','ฟังคำคู่เหมือน','ship / sheep, think / sink']};
+const PQ_N=12;
+const PQ_ONS=new Set(['p l','b l','k l','g l','f l','s l','p r','b r','t r','d r','k r','g r','f r','θ r','ʃ r','s p','s t','s k','s m','s n','s w','t w','k w','d w','g w','p j','b j','k j','f j','m j','h j','v j']);
+const pqNorm=x=>String(x||'').replace(/[\/ˈˌ.\s]/g,'').replace(/oʊ/g,'əʊ');
+let PQX=null,PQ=null;
+function pqIndex(){if(PQX)return PQX;
+ const LV=['A1','A2','B1','B2'],E=[],G={},BL=[],SEQ=[];
+ const PR={};for(const d of DATA){if(!LV.includes(d.l)||!/^[a-z]+$/.test(d.w)||d.w.length>10)continue;const sg=d.pr?.[0]?.seg;if(!sg||sg.map(s=>s[0]).join('').toLowerCase()!==d.w)continue;
+  const br=pqNorm(d.pr[0].br),am=pqNorm(d.pr[0].am);PR[d.w]=[br,am];const same=br.replace(/r/g,'')===am.replace(/r/g,'');
+  const toks=[];let ok=true;
+  sg.forEach((s,i)=>{const p=PQ_MAP[s[1]]||s[1];if(p)toks.push(...split(p));if(PH[p]&&/^[a-z]+$/.test(s[0])&&(!PQ_V.has(p)||(s[3]===1&&same))){const e={w:d.w,i,g:s[0],p,v:PQ_V.has(p),l:d.l};E.push(e);((G[s[0]]=G[s[0]]||{})[p]=G[s[0]]?.[p]||[]).push(e)}});
+  if(sg.length>2&&sg[0][1]&&sg[1][1]&&!PQ_V.has(sg[0][1])&&!PQ_V.has(sg[1][1])&&PH[sg[0][1]]&&PH[sg[1][1]]&&/^[sbcdfgpt]$|^th$/.test(sg[0][0])&&/^[lrwmnkpt]$/.test(sg[1][0])&&PQ_ONS.has(sg[0][1]+' '+sg[1][1]))BL.push({w:d.w,n:2,p:[sg[0][1],sg[1][1]]});
+  if(toks.every(t=>PH[t]))SEQ.push([d.w,toks])}
+ // minimal pairs (one confusable phoneme swapped)
+ const K={},P=[];
+ SEQ.forEach(([w,t])=>t.forEach((x,i)=>{const k=t.slice(0,i).join('.')+'|*|'+t.slice(i+1).join('.');(K[k]=K[k]||[]).push([w,x])}));
+ for(const k in K){const a=K[k];if(a.length<2)continue;for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const[x,px]=a[i],[y,py]=a[j];if(x!==y&&(PQ_CONF[px]?.includes(py)||PQ_CONF[py]?.includes(px)))P.push([x,y,px,py,a.map(z=>z[0])])}}
+ return PQX={E,G,BL,P,PR}}
+const pqDiff=(a,b)=>{const X=pqIndex().PR,x=X[a],y=X[b];return a!==b&&x&&y&&x[0]!==y[0]&&x[1]!==y[1]};
+const pqNear=(a,b)=>a.includes(b)||b.includes(a)||a.slice(0,5)===b.slice(0,5);
+const pqPick=a=>a[Math.floor(Math.random()*a.length)];
+function pqDis(p,n,also){const out=[],seen=new Set([p]);const add=x=>{if(out.length<n&&x&&PH[x]&&!seen.has(x)){seen.add(x);out.push(x)}};(also||[]).forEach(add);shuffle(PQ_CONF[p]||[]).forEach(add);
+ if(out.length<n)shuffle(Object.keys(PQ_CONF).filter(x=>PQ_V.has(x)===PQ_V.has(p))).forEach(add);return out}
+function pqWord(w,i,n=1){const sg=BYW[w].pr[0].seg;return `<span class="pqw">${sg.map((s,k)=>k>=i&&k<i+n?`<u>${esc(s[0])}</u>`:esc(s[0])).join('')}</span>`}
+function pqMake(mode){const X=pqIndex();
+ let kinds=mode==='mix'?['g2p','g2p','p2w','odd','pair','blend']:mode==='vowel'?['g2p','g2p','p2w','odd']:mode==='cons'?['g2p','g2p','p2w','odd']:mode==='blend'?['blend']:['pair'];
+ for(let tries=0;tries<40;tries++){const k=pqPick(kinds),vf=mode==='vowel'?true:mode==='cons'?false:null;
+  const pool=X.E.filter(e=>vf===null||e.v===vf);
+  if(k==='g2p'){const e=pqPick(pool),alt=Object.keys(X.G[e.g]).filter(p=>p!==e.p&&X.G[e.g][p].length>=3);
+   const o=shuffle([e.p,...pqDis(e.p,3,shuffle(alt).slice(0,2))]);if(o.length<4)continue;return {k,e,opts:o,a:o.indexOf(e.p),w:e.w}}
+  if(k==='p2w'){const e=pqPick(pool),c=PQ_CONF[e.p]||[];const ds=[];const used=new Set([e.w]);
+   for(const p of shuffle(c)){const same=(X.G[e.g]?.[p]||[]).filter(x=>!used.has(x.w)),cand=same.length?same:pool.filter(x=>x.p===p&&!used.has(x.w));if(!cand.length)continue;const x=pqPick(cand);used.add(x.w);ds.push(x);if(ds.length>=3)break}
+   if(ds.length<3)continue;const o=shuffle([e,...ds]);return {k,e,opts:o,a:o.indexOf(e),w:e.w}}
+  if(k==='odd'){const gs=Object.keys(X.G).filter(g=>{const ps=Object.keys(X.G[g]).filter(p=>X.G[g][p].length>=2&&(vf===null||PQ_V.has(p)===vf));return ps.length>=2});if(!gs.length)continue;
+   const g=pqPick(gs),ps=shuffle(Object.keys(X.G[g]).filter(p=>X.G[g][p].length>=2&&(vf===null||PQ_V.has(p)===vf)));const big=ps.find(p=>new Set(X.G[g][p].map(x=>x.w)).size>=3);if(!big)continue;const odd=ps.find(p=>p!==big);
+   const maj=[],seen=new Set();for(const x of shuffle(X.G[g][big])){if(![...seen].some(w=>pqNear(w,x.w))){seen.add(x.w);maj.push(x)}if(maj.length>=3)break}if(maj.length<3)continue;
+   const oe=shuffle(X.G[g][odd]).find(x=>![...seen].some(w=>pqNear(w,x.w)));if(!oe)continue;const o=shuffle([...maj,oe]);return {k,g,opts:o,a:o.indexOf(oe),w:oe.w}}
+  if(k==='pair'){if(!X.P.length)continue;const [x,y,px,py,grp]=pqPick(X.P),tw=Math.random()<.5?x:y;if(!pqDiff(x,y))continue;
+   const o=[x,y],okz=z=>!o.includes(z)&&o.every(q=>pqDiff(q,z));for(const z of shuffle(grp))if(o.length<4&&okz(z))o.push(z);
+   if(o.length<4){const sim=shuffle(X.P.filter(q=>q[0]!==x&&(q[0][0]===x[0]||q[2]===px))).flatMap(q=>[q[0],q[1]]);for(const z of sim)if(o.length<4&&okz(z))o.push(z)}if(o.length<4)continue;
+   const oo=shuffle(o);return {k,opts:oo,a:oo.indexOf(tw),w:tw,px,py}}
+  if(k==='blend'){if(!X.BL.length)continue;const b=pqPick(X.BL),key=b.p.join(' '),alts=new Set();
+   for(let n=0;n<30&&alts.size<3;n++){const j=Math.random()<.5?0:1,c=PQ_CONF[b.p[j]]||[];if(!c.length)continue;const q=b.p.slice();q[j]=pqPick(c);const qs=q.join(' ');if(qs!==key&&PQ_ONS.has(qs))alts.add(qs)}
+   if(alts.size<3)for(const o of shuffle([...PQ_ONS]))if(alts.size<3&&o!==key&&o.split(' ').some(t=>b.p.includes(t)))alts.add(o);
+   if(alts.size<3)continue;const o=shuffle([key,...[...alts].filter(x=>x!==key).slice(0,3)]);return {k,b,opts:o,a:o.indexOf(key),w:b.w}}
+ }return null}
+function pqStart(mode,retry){const items=[];for(let i=0;i<PQ_N*3&&items.length<PQ_N;i++){const it=pqMake(mode);if(it&&!items.some(x=>x.w===it.w))items.push(it)}
+ PQ={mode,items,i:0,right:0,sel:null,wrong:[],retry:!!retry};pqRender();setTimeout(pqAuto,250)}
+function pqAuto(){const it=PQ?.items[PQ.i];if(!it||PQ.sel!==null)return;if(it.k==='p2w')sayPh([it.e.p]);if(it.k==='pair')sayWord(it.w)}
+const pqIPA=p=>`/${esc(p.replace(/ /g,''))}/`;
+function pqOpt(it,o,i,done){const cls=done?(i===it.a?'right':PQ.sel===i?'wrong':'dim'):'';let main='',play='';
+ if(it.k==='g2p'){main=`<b class="pqi">${pqIPA(o)}</b><small>≈ ${esc(PH[o][0])}</small>`;play=`data-pqph="${esc(o)}"`}
+ if(it.k==='blend'){main=`<b class="pqi">${pqIPA(o)}</b>`;play=`data-pqph="${esc(o)}"`}
+ if(it.k==='p2w'||it.k==='odd'){main=pqWord(o.w,o.i)+(done?`<small>${pqIPA(o.p)}</small>`:'');play=done?`data-pqw="${esc(o.w)}"`:''}
+ if(it.k==='pair'){main=`<span class="pqw">${esc(o)}</span>${done&&BYW[o]?`<small>${esc(thOf(BYW[o]))}</small>`:''}`;play=done?`data-pqw="${esc(o)}"`:''}
+ return `<div class="pqo ${cls}"><button class="pqa" data-pqa="${i}" ${done?'disabled':''}><kbd>${i+1}</kbd><span>${main}</span></button>${play?`<button class="pqs" ${play} aria-label="ฟัง">${SPK}</button>`:''}</div>`}
+function pqRender(){const Q=PQ,box=$('phx');if(!Q)return pqSetup();if(Q.i>=Q.items.length)return pqDone();
+ const it=Q.items[Q.i],done=Q.sel!==null,ok=done&&Q.sel===it.a;let pr='';
+ if(it.k==='g2p')pr=`<div class="qk">🔤 ส่วนที่ขีดเส้นใต้ ออกเสียงอะไร</div><div class="pqbig">${pqWord(it.w,it.e.i)}</div><small class="pqtip">กด ${SPK} ที่แต่ละตัวเลือกเพื่อฟังเสียงก่อนตอบได้</small>`;
+ if(it.k==='p2w')pr=`<div class="qk">🔊 ฟังเสียงนี้ แล้วเลือกคำที่ส่วนขีดเส้นใต้ออกเสียงนี้</div><button class="qplay" data-pqph="${esc(it.e.p)}">${SPK}<span>ฟังเสียงอีกครั้ง</span></button>${done?`<div class="pqbig sm">${pqIPA(it.e.p)} ≈ ${esc(PH[it.e.p][0])}</div>`:''}`;
+ if(it.k==='odd')pr=`<div class="qk">🧐 คำไหนส่วนที่ขีดเส้นใต้ <b>ออกเสียงต่าง</b>จากคำอื่น</div><div class="pqbig sm">${esc(it.g)}</div><small class="pqtip">ลองอ่านออกเสียงในใจทีละคำ</small>`;
+ if(it.k==='pair')pr=`<div class="qk">👂 ฟังคำ แล้วเลือกคำที่ได้ยิน</div><button class="qplay" data-pqw="${esc(it.w)}">${SPK}<span>ฟังอีกครั้ง</span></button>${done?`<small class="pqtip">ต่างกันที่เสียง ${pqIPA(it.px)} กับ ${pqIPA(it.py)}</small>`:''}`;
+ if(it.k==='blend')pr=`<div class="qk">🔗 เสียงควบที่ขีดเส้นใต้ ออกเสียงอะไร</div><div class="pqbig">${pqWord(it.w,0,it.b.n)}</div><small class="pqtip">กด ${SPK} เพื่อฟังแต่ละตัวเลือก</small>`;
+ const head=`<div class="qzhead"><button class="back-l" data-pqquit="1">← ออก</button><span>${Q.retry?'ฝึกซ้ำ · ':''}${esc(PQ_MODES[Q.mode][1])} · ข้อ ${Q.i+1}/${Q.items.length}</span><span class="qzsc">✓ ${Q.right}</span></div><div class="prog"><i style="width:${Q.i/Q.items.length*100}%"></i></div>`;
+ const fb=done?`<div class="qfb ${ok?'ok':'no'}"><b>${ok?'ถูกต้อง! 🎉':'ยังไม่ถูก'}</b>${pqExplain(it)}<button class="btn pri" data-pqnext="1">${Q.i+1<Q.items.length?'ข้อต่อไป →':'ดูผล →'}</button></div>`:'';
+ box.innerHTML=`<div class="qz pq">${head}<div class="qcard ${done?(ok?'is-ok':'is-no'):''}">${pr}<div class="pqans">${it.opts.map((o,i)=>pqOpt(it,o,i,done)).join('')}</div></div>${fb}<p class="qkeys">คีย์ลัด: 1–4 เลือกคำตอบ · Enter ข้อต่อไป</p></div>`}
+function pqExplain(it){const W=w=>{const d=BYW[w];return `<span><button class="qmini" data-pqw="${esc(w)}" aria-label="ฟัง">${SPK}</button><strong>${esc(w)}</strong> ${d?esc(thOf(d)):''}</span>`};
+ if(it.k==='g2p'){const p=it.e.p,x=PH[p];return `${W(it.w)}<small class="qwhy"><b>${esc(it.e.g)}</b> ในคำนี้ออกเสียง <b>${pqIPA(p)}</b> ≈ ${esc(x[0])} · ${esc(x[3]||'')}</small>`}
+ if(it.k==='p2w')return `${W(it.w)}<small class="qwhy">${pqIPA(it.e.p)} ≈ ${esc(PH[it.e.p][0])} · ${esc(PH[it.e.p][3]||'')}</small>`;
+ if(it.k==='odd'){const o=it.opts[it.a],m=it.opts.find((x,i)=>i!==it.a);return `<small class="qwhy"><b>${esc(it.g)}</b> ในคำส่วนใหญ่ออกเสียง ${pqIPA(m.p)} ≈ ${esc(PH[m.p][0])} แต่ใน <b>${esc(o.w)}</b> ออกเสียง ${pqIPA(o.p)} ≈ ${esc(PH[o.p][0])} — กดฟังแต่ละคำด้านบนได้</small>`}
+ if(it.k==='pair')return `${W(it.w)}<small class="qwhy">ฟังเทียบกันด้วยปุ่ม ${SPK} ข้างแต่ละคำด้านบน</small>`;
+ if(it.k==='blend')return `${W(it.w)}<small class="qwhy">ควบ ${pqIPA(it.b.p.join(''))} — อ่านสองเสียงติดกันเร็ว ๆ ไม่มีสระคั่น</small>`;return ''}
+function pqAnswer(i){const Q=PQ,it=Q.items[Q.i];if(Q.sel!==null)return;Q.sel=i;const ok=i===it.a;if(ok)Q.right++;else Q.wrong.push(it);SFX.play(ok?'ok':'bad');practiced();save();pqRender();
+ if(it.k!=='pair'||!ok)setTimeout(()=>sayWord(it.w),200);$('phx').querySelector('[data-pqnext]')?.focus({preventScroll:true})}
+function pqDone(){const Q=PQ,n=Q.items.length,p=pct(Q.right,n);
+ if(!Q.retry&&!Q.saved){Q.saved=1;const s=SK();(s.pq=s.pq||[]).push(p);if(s.pq.length>50)s.pq.shift();Q.rw=testReward('pq:'+Q.mode,p/100,Q.mode==='mix'?15:12,null,1);markDay('pq')}
+ if(p>=80)setTimeout(()=>SFX.play('win'),150);
+ $('phx').innerHTML=`<div class="qz qdone"><div class="qres ${p>=80?'hi':p>=50?'mid':'lo'}"><b>${p}%</b><span>ถูก ${Q.right} จาก ${n} ข้อ${Q.retry?' (ฝึกซ้ำ)':''}</span>${rewardHTML(Q.rw)}<em>${p===100?'หูดีมาก! 🌟':p>=80?'เก่งมาก! 🎉':p>=50?'ดีขึ้นเรื่อย ๆ ฟังเสียงที่ผิดซ้ำอีกนิด':'ไม่เป็นไร เสียงพวกนี้คนไทยสับสนบ่อย ลองฟังบทเรียนแล้วทำใหม่'}</em></div>
+ ${Q.wrong.length?`<h4>ข้อที่ตอบผิด (${Q.wrong.length})</h4><div class="qwrong">${Q.wrong.map(it=>{const p=it.k==='g2p'||it.k==='p2w'?it.e.p:it.k==='odd'?it.opts[it.a].p:it.k==='blend'?it.b.p.join(''):it.px+' / '+it.py;return `<div><button class="qmini" data-pqw="${esc(it.w)}" aria-label="ฟัง">${SPK}</button><b>${esc(it.w)}</b><span>${pqIPA(p)}</span></div>`}).join('')}</div>`:''}
+ <div class="tacts">${Q.wrong.length?`<button class="btn pri" data-pqretry="1">ฝึกซ้ำข้อที่ผิด (${Q.wrong.length})</button>`:''}<button class="btn" data-pqgo="${Q.mode}">ทำรอบใหม่</button><button class="btn" data-pqquit="1">เลือกแบบอื่น</button></div></div>`;
+ if(p>=80)celebrate($('phx').querySelector('.qres'))}
+function pqSetup(){const last=(SK().pq||[]).slice(-5),B=st.best||{};
+ $('phx').innerHTML=`<div class="phhead" style="--sc:#7048e8"><span class="ico">🎯</span><div><h3>แบบทดสอบเสียง <small>Sound quiz</small></h3><p>ดูตัวสะกดแล้วเลือกเสียง ฟังเสียงแล้วเลือกคำ หาคำที่เสียงต่างจากพวก และฟังคำคู่ที่เสียงคล้ายกัน ตัวเลือกตั้งใจให้คล้ายกันจนสับสน ได้ลูกอมตามคะแนน (ทำซ้ำได้เฉพาะส่วนที่คะแนนดีขึ้น)</p></div></div>
+ <div class="pqmodes">${Object.keys(PQ_MODES).map(k=>{const m=PQ_MODES[k],mx=k==='mix'?15:12;return `<button class="pqm" data-pqgo="${k}"><span class="ico">${esc(m[0])}</span><b>${esc(m[1])}</b><small>${esc(m[2])} · ${PQ_N} ข้อ</small><em>🍬 ${B['pq:'+k]||0}/${mx}</em></button>`}).join('')}</div>
+ ${last.length?`<p class="qzlast">ผลล่าสุด: ${last.map(x=>`<span class="${x>=80?'hi':x>=50?'mid':'lo'}">${x}%</span>`).join(' ')}</p>`:''}`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pqa],[data-pqph],[data-pqw],[data-pqnext],[data-pqgo],[data-pqquit],[data-pqretry]');if(!t||!$('phx')?.contains(t))return;const D=t.dataset;
+ if(D.pqph!=null){sayPh(D.pqph.split(' '));return}if(D.pqw!=null){sayWord(D.pqw);return}
+ if(D.pqa!=null){pqAnswer(+D.pqa);return}
+ if(D.pqnext){PQ.i++;PQ.sel=null;pqRender();scrollTo(0,0);setTimeout(pqAuto,200);return}
+ if(D.pqgo){pqStart(D.pqgo);scrollTo(0,0);return}
+ if(D.pqretry){const W=PQ.wrong.map(it=>({...it}));PQ={mode:PQ.mode,items:shuffle(W),i:0,right:0,sel:null,wrong:[],retry:true};pqRender();setTimeout(pqAuto,250);return}
+ if(D.pqquit){PQ=null;pqSetup();return}});
+document.addEventListener('keydown',e=>{if(!PQ||location.hash!=='#phonics'||st.phs!=='ptest'||e.target.closest?.('input,textarea'))return;const it=PQ.items[PQ.i];if(!it)return;
+ if(PQ.sel===null&&/^[1-4]$/.test(e.key)&&+e.key<=it.opts.length){pqAnswer(+e.key-1);e.preventDefault()}
+ else if(PQ.sel!==null&&e.key==='Enter'){$('phx').querySelector('[data-pqnext]')?.click();e.preventDefault()}});
 function playBl(k,cb,keep){sound('bl',k,k.replace(/_.*/,''),1,cb,keep)}
 
 /* ---------- word builder ---------- */

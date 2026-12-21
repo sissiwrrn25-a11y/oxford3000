@@ -1456,7 +1456,7 @@ async function sound(k,id,text,rate,cb,keep){window.__sl&&__sl.push(k+'/'+id);
 }
 const PCM={};
 function pcm(k,id){if(!AU)return loadAU().then(()=>AU?pcm(k,id):Promise.reject(0));const L=loc(k,id),key=k+'/'+id;if(!L)return Promise.reject(0);
- return PCM[key]||(PCM[key]=bundle(L.f).then(b=>{const C=SFX._c();if(!C)throw 0;return C.ac.decodeAudioData(b.slice(L.o,L.o+L.l))}).catch(e=>{delete PCM[key];throw e}))}
+ return PCM[key]||(PCM[key]=bundle(L.f).then(b=>{const C=SFX._c();if(!C)throw 0;return C.ac.decodeAudioData(b.slice(L.o,L.o+L.l))}).then(d=>{const x=d.getChannelData(0);let i=0;while(i<x.length&&Math.abs(x[i])<.012)i++;d._o=i<x.length?Math.max(0,i/d.sampleRate-.01):0;return d}).catch(e=>{delete PCM[key];throw e}))}
 async function playBuf(k,id,text,cb,keep){
  if(!keep)stop();const my=tok;window.__sl&&__sl.push(k+'/'+id);let buf=null;
  try{buf=await pcm(k,id)}catch(_){}
@@ -1464,7 +1464,7 @@ async function playBuf(k,id,text,cb,keep){
  if(!buf){sound(k,id,text,1,cb,true);return}
  const ac=SFX._c().ac,src=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+.005;src.buffer=buf;
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.006);src.connect(g);g.connect(ac.destination);
- wsStop();WSRC=src;MUS.duck(1);src.onended=()=>{if(WSRC===src){WSRC=null;MUS.duck(0)}if(my===tok&&cb)cb()};src.start(t);
+ wsStop();WSRC=src;MUS.duck(1);src.onended=()=>{if(WSRC===src){WSRC=null;MUS.duck(0)}if(my===tok&&cb)cb()};src.start(t,buf._o||0);
 }
 const wk=()=>st.acc==='en-GB'?'uk':'us';
 const sayW=(d,rate,cb,keep)=>{d&&sound(wk(),d.i,d.w,rate??st.rate,cb,keep)};

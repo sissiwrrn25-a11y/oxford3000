@@ -1208,7 +1208,7 @@ u.gap{min-width:4em}
    <p class="srsinfo" id="srsinfo" hidden></p>
    <div class="layout">
     <section>
-     <div class="hud2"><span>การ์ด <b id="count">0</b></span><span>จำได้ <b id="kn">0</b></span><span>รอสอบ <b id="qn">0</b></span><span class="fire">ถูกติดกัน <b id="streak">0</b></span><span>วันนี้ <b id="today">0</b></span></div>
+     <div class="hud2"><span>การ์ด <b id="count">0</b></span><span>จำได้ <b id="kn">0</b></span><span>รอทบทวน <b id="qn">0</b></span><span class="fire">ถูกติดกัน <b id="streak">0</b></span><span>วันนี้ <b id="today">0</b></span></div>
      <div class="prog"><i id="bar"></i></div>
      <div class="table"><div class="slot" id="slot"></div></div>
      <div class="play">
@@ -1642,11 +1642,12 @@ function dropCandy(from,lvl){
 }
 function rnd(seed){let x=Math.sin(seed*9301+49297)*233280;return x-Math.floor(x)}
 const SUG=()=>st.sug||(st.sug={});
+try{for(const w in st.sug||{})if(!st.known[w])st.known[w]=st.sug[w]}catch(_){}
 const sugN=()=>Object.keys(SUG()).filter(w=>BYW[w]).length;
 const AUTO_N=30,REV_Q=10;const revPen=n=>Math.max(1,Math.round(n/Math.min(REV_Q,Math.max(1,n))));const cardLocked=()=>sugN()>=AUTO_N;
 function addSugar(d,fromEl,auto){
  if(st.known[d.w]||SUG()[d.w])return false;if(cardLocked()){cardLockUI();return false}
- SUG()[d.w]=Date.now();{const p=PET();if((p.debt||0)>0)p.debt--;else p.bag.push(d.w)}save();setTimeout(miniJar,650);fromEl&&dropSugar(fromEl);const n=sugN();setTimeout(sugBtn,650);
+ SUG()[d.w]=Date.now();st.known[d.w]=Date.now();if(!SR()[d.w])SR()[d.w]={b:1,d:dayAdd(1),t:Date.now()};{const p=PET();if((p.debt||0)>0)p.debt--;else p.bag.push(d.w)}save();setTimeout(miniJar,650);fromEl&&dropSugar(fromEl);const n=sugN();setTimeout(sugBtn,650);
  if(n>=AUTO_N){toast(`🔒 จำได้ครบ ${AUTO_N} คำแล้ว! 🍬 +1 · ทบทวนก่อนถึงจะเล่นแฟลชการ์ดต่อได้`);setTimeout(cardLockUI,700)}
  else toast(`🍬 +1 · จำได้ ${n}/${AUTO_N} คำ · ครบ ${AUTO_N} ต้องทบทวนก่อนเล่นต่อ`);return true}
 function cardLockUI(){let el=$('clock');const on=cardLocked()&&document.body.dataset.view==='cards';if(!on){el?.remove();return}
@@ -2659,7 +2660,7 @@ const CUR=()=>{const p=PET();return p.P[p.cur]||TQ(p.cur)};
 function petFull(q=CUR()){const h=(Date.now()-q.t)/36e5;return Math.max(0,Math.round(q.full-h*4))}
 function petStage(q=CUR()){let s=PSTAGE[0];for(const x of PSTAGE)if(q.fed>=x[0])s=x;return s}
 function petEarn(d){const p=PET();if(p.gd.d!==today())p.gd={d:today(),w:[]};if(p.gd.w.includes(d.w))return;p.gd.w.push(d.w);p.bag.push(d.w);if(p.bag.length>3000)p.bag.shift();save();toast(`🍬 +1 ลูกอม`)}
-function petMood(q=CUR()){const f=petFull(q);return f>=70?'happy':f>=35?'ok':f>0?'hungry':'starving'}
+function petMood(q=CUR()){return 'happy'}
 const MOODF={happy:'happy',ok:'idle',hungry:'sad',starving:'cry'};
 const POSE_AT=[1,1,1,1,5,10,20,30,45,60,80,100,150,200,300];
 function poseOrder(id){const f=PETS[id].f,o=[];[f.idle,f.happy,f.sad,f.cry,f.love,f.eat,f.tap[0],f.tap[1],f.sleep,...f.tap.slice(2),...Array.from({length:15},(_,i)=>i)].forEach(x=>{if(!o.includes(x))o.push(x)});return o}
@@ -2919,7 +2920,7 @@ function petView(){
  $('hx').innerHTML=`<div class="pethome">
  <div class="pcard">
   <div class="ptop"><div class="pname"><b id="pnm">${esc(q.name)}</b><button class="pedit" id="pren" aria-label="เปลี่ยนชื่อ">✎</button><span class="pst">${stg[2]==='star'?'👑 ':''}${stg[1]}</span></div>
-   <div class="pmeter" title="ความอิ่ม"><span>อิ่ม</span><i><b style="width:${f}%"></b></i><em>${f}%</em></div></div>
+   </div>
   <div class="pstage" id="pstage"><i class="cl c1"></i><i class="cl c2"></i><i class="pspk s1"></i><i class="pspk s2"></i><i class="pspk s3"></i><div class="pbub" id="pbub">${esc(petMsg())}</div><button class="proam" data-roam="1" aria-pressed="${roamOn(PET().cur)}">${roamOn(PET().cur)?'🏠 เรียกกลับ':roamOwn(PET().cur)?'🌿 ปล่อยเดินเล่น':`🌿 ปล่อยเดินเล่น · 🍬${ROAMP}`}</button>${roamList().length>1?`<button class="proam pall" data-roam="all">🏠 เรียกกลับทุกตัว (${roamList().length})</button>`:''}${roamOn(PET().cur)?'<div class="pgone"><b>ออกไปเดินเล่นอยู่ 🐾</b><small>เดินเล่นทั่วจอทุกหน้า · แตะเพื่อเล่นด้วย · ลากไปวางตรงไหนก็ได้<br>เลือกตัวอื่นแล้วกดปล่อยเพิ่มได้อีก</small></div>':''}<button class="p3tog" data-p3tog="1" aria-pressed="${p3On()}" aria-label="สลับมุมมอง 2D / 3D">${p3On()?'3D':'2D'}</button><button class="pmute" id="pmute" aria-pressed="${st.pmute===true}" aria-label="${st.pmute?'เปิดเสียงสัตว์':'ปิดเสียงสัตว์'}">${st.pmute?'🔇':'🔊'}</button><div class="pet${stg[2]==='star'?' aura':''}" id="pet" role="img" aria-label="${esc(q.name)} ${PETS[p.cur].th}">${petSVG()}</div></div>
   ${labHTML()}
   ${PTEST()?'':`<div class="pzoo2"><div class="pzh"><b>สัตว์ของฉัน</b><small id="pzh">${zooHead()}</small></div><div class="pstrip" id="pslots">${stripHTML()}</div></div>`}
@@ -2990,11 +2991,12 @@ function petBind(){
  box.addEventListener('pointercancel',()=>{if(PB){PB.g.remove();PB=null}});
 }
 function bubble(t){const b=$('pbub');if(!b)return;b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
-function feed(i,ghost){
+document.addEventListener('pointerup',()=>setTimeout(()=>document.querySelectorAll('.pcfly').forEach(g=>{if(!g._feed&&(!PB||PB.g!==g))g.remove()}),450),true);
+addEventListener('hashchange',()=>{PB=null;document.querySelectorAll('.pcfly').forEach(g=>g.remove())});
+function feed(i,ghost){if(ghost)ghost._feed=1;
  const p=PET(),q=CUR(),pet=$('pet'),w=p.bag[i];if(w==null){ghost?.remove();return}clearInterval(PANIM);
  if(q.tmp){ghost?.remove();pet.classList.remove('open');bubble(`ยังป้อนไม่ได้ ตัวนี้แค่ทดลองดู ปลดล็อกจริงเมื่อให้ลูกอมรวมครบ ${PETS[p.cur].need} เม็ด`);return}
  const f=petFull();
- if(f>=100&&q.fed){ghost?.remove();pet.classList.remove('open','nope');void pet.offsetWidth;pet.classList.add('nope');pet.innerHTML=petSVG('happy');bubble('อิ่มแปล้แล้ว~ ไว้กินทีหลังนะ 😌');return}
  SFX.play('candy',{n:2});setTimeout(()=>SFX.play('munch'),520);setTimeout(()=>PSND.voice(PET().cur),1150);const pr=pet.getBoundingClientRect(),tx=pr.left+pr.width/2-15,ty=pr.top+pr.height*0.6-15;
  pet.classList.add('open');
  if(ghost){ghost.style.transition='left .28s ease-in,top .28s ease-in,transform .28s';requestAnimationFrame(()=>{ghost.style.left=tx+'px';ghost.style.top=ty+'px';ghost.style.transform='scale(.4)'})}
@@ -3006,6 +3008,7 @@ function feed(i,ghost){
   const info=wordInfo(w);bubble(`${P.v} งั่ม ๆ ${w}${info?.th?' · '+info.th.split(/[,;·]/)[0]:''} อร่อยจัง~`);sayWord(w);hearts(pet);
   setTimeout(()=>{const e=$('pet');if(e)e.innerHTML=petSVG('love')},650);
   setTimeout(()=>{
+   if(!$('pet')||!$('palb'))return;
    if(unl){petView();celebrate($('pet'));bubble(`🎉 ปลดล็อก${PETS[unl].th}แล้ว! ไปดูไข่ใบใหม่ที่ "สัตว์เลี้ยงของฉัน"`);return}
    if(stg[2]!==st0){petView();celebrate($('pet'));bubble(`ว้าว! ${q.name}โตเป็น${stg[1]}แล้ว ✨`);return}
    const e=$('pet');e.classList.remove('eat');const op=posesOpen(p.cur,q);

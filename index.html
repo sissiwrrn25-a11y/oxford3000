@@ -1470,6 +1470,7 @@ async function playBuf(k,id,text,cb,keep){
 const wk=()=>st.acc==='en-GB'?'uk':'us';
 const sayW=(d,rate,cb,keep)=>{d&&sound(wk(),d.i,d.w,rate??st.rate,cb,keep)};
 function sayPh(toks,cb,keep){let n=0;const run=()=>{if(n>=toks.length){cb&&cb();return}const t=toks[n++];playBuf('ph',t,PH[t]?.[2]||t,()=>setTimeout(run,90),n>1||keep)};run()}
+function sayPhFast(toks,cb,keep){let n=0;const run=()=>{if(n>=toks.length){cb&&cb();return}const t=toks[n++];playBuf('ph',t,PH[t]?.[2]||t,()=>setTimeout(run,20),n>1||keep)};run()}
 function sayAny(w){sayWord(w)}
 
 /* ---------- card contexts: MAIN (flashcards tab) and POP (popup) ---------- */
@@ -1575,7 +1576,7 @@ let stepping=0;
 function stepRead(c){
  const sg=segsOf(c);if(!sg)return;const run=++stepping;const items=sg.map((s,i)=>[s,i]).filter(([s])=>s[1]);let n=0;stop();
  const next=()=>{if(run!==stepping)return;c.root.querySelectorAll('.big .g').forEach(b=>b.classList.remove('hl'));
-  if(n>=items.length){sayW(c.d,st.rate,null,true);return}
+  if(n>=items.length){const toks=items.flatMap(([s])=>split(s[1]));setTimeout(()=>{if(run!==stepping)return;items.forEach(([s,i])=>c.root.querySelector(`.big .g[data-i="${i}"]`)?.classList.add('hl'));sayPhFast(toks,()=>{if(run!==stepping)return;setTimeout(()=>{if(run===stepping)sayW(c.d,st.rate,null,true)},300)},true)},350);return}
   const [s,i]=items[n++];c.root.querySelector(`.big .g[data-i="${i}"]`)?.classList.add('hl');pick(c,i);
   const go=()=>setTimeout(next,380);if(aligned(c))segPlay(c.d,i,i,go,n>1);else sayPh(split(s[1]),go,n>1)};
  next();
@@ -2103,7 +2104,7 @@ document.addEventListener('click',e=>{
   case 'setbtn':{const s=$('set');s.hidden=!s.hidden;t.setAttribute('aria-expanded',!s.hidden);break}
   case 'bback':B.pop();bAfterChange(true);break;
   case 'bclear':B=[];bAfterChange(false);stop();break;
-  case 'bplay':{const w=bWord();if(!B.length)break;stop();let i=0;const nx=()=>{if(i<B.length){const [g,x]=B[i++];tileSound(g,x,()=>setTimeout(nx,150),true)}else if(isWord(w))setTimeout(()=>sayWord(w,st.rate,null,true),250)};nx();break}
+  case 'bplay':{const w=bWord();if(!B.length)break;stop();const my=tok;const pass=(gap,done)=>{let i=0;const nx=()=>{if(my!==tok)return;if(i<B.length){const [g,x]=B[i++];tileSound(g,x,()=>setTimeout(nx,gap),true)}else done()};nx()};pass(300,()=>setTimeout(()=>{if(B.length>1)pass(30,()=>isWord(w)&&setTimeout(()=>my===tok&&sayWord(w,st.rate,null,true),350));else if(isWord(w))setTimeout(()=>sayWord(w,st.rate,null,true),350)},450));break}
   case 'bquest':if(BQ){BQ=null;B=[];bPaint();t.setAttribute('aria-pressed',false)}else{newQuest();t.setAttribute('aria-pressed',true)}break;
   case 'bskip':newQuest();break;
   case 'bhint':{if(!BQ)break;const cur=bWord();let k=0;while(k<cur.length&&cur[k]===BQ[k])k++;B=tokenize(BQ.slice(0,k+1));if(B.length&&BQ.startsWith(bWord()))bAfterChange(false);const L=B[B.length-1];L&&tileSound(L[0],L[1]);break}

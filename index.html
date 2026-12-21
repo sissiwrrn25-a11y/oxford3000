@@ -1643,7 +1643,7 @@ function dropCandy(from,lvl){
 function rnd(seed){let x=Math.sin(seed*9301+49297)*233280;return x-Math.floor(x)}
 const SUG=()=>st.sug||(st.sug={});
 const sugN=()=>Object.keys(SUG()).filter(w=>BYW[w]).length;
-const AUTO_N=30,REV_Q=10;const cardLocked=()=>sugN()>=AUTO_N;
+const AUTO_N=30,REV_Q=10;const revPen=n=>Math.max(1,Math.round(n/Math.min(REV_Q,Math.max(1,n))));const cardLocked=()=>sugN()>=AUTO_N;
 function addSugar(d,fromEl,auto){
  if(st.known[d.w]||SUG()[d.w])return false;if(cardLocked()){cardLockUI();return false}
  SUG()[d.w]=Date.now();{const p=PET();if((p.debt||0)>0)p.debt--;else p.bag.push(d.w)}save();setTimeout(miniJar,650);fromEl&&dropSugar(fromEl);const n=sugN();setTimeout(sugBtn,650);
@@ -1651,7 +1651,7 @@ function addSugar(d,fromEl,auto){
  else toast(`🍬 +1 · จำได้ ${n}/${AUTO_N} คำ · ครบ ${AUTO_N} ต้องทบทวนก่อนเล่นต่อ`);return true}
 function cardLockUI(){let el=$('clock');const on=cardLocked()&&document.body.dataset.view==='cards';if(!on){el?.remove();return}
  if(!el){el=document.createElement('div');el.id='clock';el.className='clock';document.body.appendChild(el)}
- el.innerHTML=`<div class="clbox" role="dialog" aria-label="แฟลชการ์ดล็อกอยู่"><div class="clico">🔒</div><h3>จำได้ครบ ${sugN()} คำแล้ว!</h3><p>ทบทวนคำที่จำได้ก่อนถึงจะเล่นแฟลชการ์ดต่อได้ · ข้อสอบสั้น ๆ ${Math.min(REV_Q,sugN())} ข้อ</p><p class="clwarn">⚠️ ตอบผิดข้อละ −1 ลูกอม (ติดลบได้) และคำนั้นกลับไปเรียนใหม่</p><button class="btn pri big" data-qzsug="1">เริ่มทบทวน →</button><a class="btn" href="#home">ไว้ทีหลัง</a></div>`}
+ el.innerHTML=`<div class="clbox" role="dialog" aria-label="แฟลชการ์ดล็อกอยู่"><div class="clico">🔒</div><h3>จำได้ครบ ${sugN()} คำแล้ว!</h3><p>ทบทวนคำที่จำได้ก่อนถึงจะเล่นแฟลชการ์ดต่อได้ · ข้อสอบสั้น ๆ ${Math.min(REV_Q,sugN())} ข้อ</p><p class="clwarn">⚠️ ตอบผิดข้อละ −${revPen(sugN())} ลูกอม (ติดลบได้) และคำนั้นกลับไปเรียนใหม่</p><button class="btn pri big" data-qzsug="1">เริ่มทบทวน →</button><a class="btn" href="#home">ไว้ทีหลัง</a></div>`}
 addEventListener('hashchange',()=>setTimeout(cardLockUI,60));setTimeout(cardLockUI,1600);
 function forget(w){if(!st.known[w])return;delete st.known[w];const p=PET();
  if(p.bag.length){const i=p.bag.lastIndexOf(w);p.bag.splice(i>=0?i:p.bag.length-1,1);toast('ลืมคำที่เคยสอบผ่าน · หักลูกอม 1 เม็ด')}else toast('ลืมคำที่เคยสอบผ่าน · กลับไปอยู่กลุ่ม "ยังไม่จำ"');save()}
@@ -2927,7 +2927,7 @@ function petView(){
   <div class="pbag"><div class="pbh"><b>ถุงลูกอม <span id="pbn" class="${candyN()<0?'neg':''}">${candyN()}</span> เม็ด</b><a href="#cards" class="btn">ฝึกการ์ด →</a></div>
    ${sugN()?`<div class="psug"><span>📝 คำรอทบทวน <b>${sugN()}</b>/${AUTO_N} คำ</span><button class="btn pri" id="psugt">ทบทวนเลย →</button></div>`:''}
    <div class="pcandies" id="pcandies">${candyHTML(bag)}</div>
-   <p class="pnote">กด "จำได้" ในแฟลชการ์ด ได้ลูกอมทันทีคำละ 1 เม็ด · ครบ 30 คำต้องทบทวน ตอบผิดข้อละ −1 เม็ด (ติดลบได้) และคำนั้นกลับไปเป็น "ยังไม่จำ" · ทำแบบทดสอบอื่น ๆ ได้ลูกอมตามคะแนน · ถุงลูกอม = ลูกอมที่เหลือใช้ ให้กินหรือซื้อของแล้วจะลดลง ส่วน "โหลคำที่จำได้" นับทุกคำที่เคยสอบผ่าน · แต่ละเม็ดมีคำศัพท์ที่ฝึกไว้ สัตว์เลี้ยงจะพูดคำนั้นตอนกิน</p></div>
+   <p class="pnote">กด "จำได้" ในแฟลชการ์ด ได้ลูกอมทันทีคำละ 1 เม็ด · ครบ 30 คำต้องทบทวน ตอบผิดข้อละ −3 เม็ด (ข้อสอบ 10 ข้อแทนคำ 30 คำ · ติดลบได้) และคำนั้นกลับไปเป็น "ยังไม่จำ" · ทำแบบทดสอบอื่น ๆ ได้ลูกอมตามคะแนน · ถุงลูกอม = ลูกอมที่เหลือใช้ ให้กินหรือซื้อของแล้วจะลดลง ส่วน "โหลคำที่จำได้" นับทุกคำที่เคยสอบผ่าน · แต่ละเม็ดมีคำศัพท์ที่ฝึกไว้ สัตว์เลี้ยงจะพูดคำนั้นตอนกิน</p></div>
   <div class="pgrow">${growHTML(q)}</div>
  </div>
  </div>`;
@@ -3027,7 +3027,7 @@ function homeView(){
   {ok:!!dm.s,t:'อ่านนิทาน 1 เรื่อง',s:`${sy.title} · ระดับ ${sy.level} · ตอบคำถามท้ายเรื่อง`,c:'#e67700',i:'❝',a:`href="#stories" data-story="${sy.id}" data-goto="stories"`}].filter(m=>!m.skip);
  const done=M.filter(m=>m.ok).length;
  $('hmx').innerHTML=`${st.intro?'':`<div class="intro" id="intro"><h2>ยินดีต้อนรับ! 👋</h2><ol>
-  <li><b>เรียน</b> · กด "เริ่มเรียน" แล้วปัดการ์ด รู้คำไหนกด "จำได้" ได้ลูกอมทันทีคำละ 1 เม็ด · จำได้ครบ 30 คำ แฟลชการ์ดจะล็อกจนกว่าจะทบทวน (สั้น ๆ 10 ข้อ ตอบผิดข้อละ −1 ลูกอม ติดลบได้)</li>
+  <li><b>เรียน</b> · กด "เริ่มเรียน" แล้วปัดการ์ด รู้คำไหนกด "จำได้" ได้ลูกอมทันทีคำละ 1 เม็ด · จำได้ครบ 30 คำ แฟลชการ์ดจะล็อกจนกว่าจะทบทวน (สั้น ๆ 10 ข้อ ตอบผิดข้อละ −3 ลูกอม ติดลบได้)</li>
   <li><b>เก็บลูกอม</b> · กด "จำได้" ในแฟลชการ์ด และทำแบบทดสอบต่าง ๆ (แกรมม่า นิทาน หาที่ผิด ทดสอบคำศัพท์ วัดระดับ CEFR) ได้ลูกอมตามคะแนน · ทำซ้ำได้คะแนนสูงขึ้นจะได้ลูกอมเพิ่มตามส่วนต่าง</li>
   <li><b>ใช้ลูกอม</b> · ให้สัตว์เลี้ยงกินจนโตและปลดล็อกตัวใหม่ ซื้อของแต่ง แปะหน้าคนบนหัวสัตว์ได้</li></ol>
   <button class="btn pri" data-intro="1">เข้าใจแล้ว เริ่มกันเลย</button></div>`}
@@ -3217,12 +3217,12 @@ function quizRender(){const Q=QV,box=$('qzx');if(!Q)return quizSetup();
 function quizAnswer(sel){const Q=QV,it=Q.items[Q.i];if(Q.pick!==null)return;let ok;
  if(it.opts){ok=sel===it.a;Q.sel=sel}else{const v=($('qzin')?.value||'').trim().toLowerCase().replace(/\s+/g,' ');if(sel!=='dk'&&!v){$('qzin')?.focus();return}Q.typed=sel==='dk'?'':v;ok=sel!=='dk'&&v===it.w.toLowerCase()}
  Q.pick=ok;if(ok)Q.right++;else Q.wrong.push(it.w);SFX.play(ok?'ok':'bad');
- if(Q.sug){practiced();if(!ok&&!Q.sug.bad[it.w]){Q.sug.bad[it.w]=1;Q.sug.pen++;candyTake(1,true);toast(`ตอบผิด −1 🍬 (เหลือ ${candyN()} เม็ด)`)}save()}
+ if(Q.sug){practiced();if(!ok&&!Q.sug.bad[it.w]){Q.sug.bad[it.w]=1;const k=Q.sug.k||1;Q.sug.pen+=k;candyTake(k,true);toast(`ตอบผิด −${k} 🍬 (เหลือ ${candyN()} เม็ด)`)}save()}
  else if(!Q.retry){srsHit(it.w,ok);if(!ok)forget(it.w);practiced();save()}
  quizRender();if(it.k!=='listen'||!ok)setTimeout(()=>sayWord(it.w),180);
  $('qzx').querySelector('[data-qznext]')?.focus({preventScroll:true})}
 function quizDone(){if(QV.sug)return sugDone();const Q=QV,n=Q.items.length,p=pct(Q.right,n);
- if(!Q.retry&&!Q.saved){const s=SK();(s.vq=s.vq||[]).push(p);if(s.vq.length>50)s.vq.shift();Q.saved=1;const q=QZST(),lv=(()=>{const c={};Q.items.forEach(it=>{const l=BYW[it.w]?.l;if(l)c[l]=(c[l]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'A1'})();Q.rw=testReward(`vq:${q.src}:${q.type}:${n}`,p/100,Math.max(3,Math.round(n/2)),lv);save()}
+ if(!Q.retry&&!Q.saved){const s=SK();(s.vq=s.vq||[]).push(p);if(s.vq.length>50)s.vq.shift();Q.saved=1;const q=QZST(),lv=(()=>{const c={};Q.items.forEach(it=>{const l=BYW[it.w]?.l;if(l)c[l]=(c[l]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'A1'})();Q.rw=testReward(`vq:${lv}:${q.type}`,p/100,Math.max(3,Math.round(n/2)),lv);save()}
  if(p>=80)setTimeout(()=>SFX.play('win'),150);
  const W=[...new Set(Q.wrong)];
  $('qzx').innerHTML=`<div class="qz qdone"><div class="qres ${p>=80?'hi':p>=50?'mid':'lo'}"><b>${p}%</b><span>ถูก ${Q.right} จาก ${n} ข้อ${Q.retry?' (ฝึกซ้ำ)':''}</span>${rewardHTML(Q.rw)}<em>${p===100?'เยี่ยมมาก จำได้ทุกคำ! 🌟':p>=80?'เก่งมาก! 🎉':p>=50?'ดีขึ้นเรื่อย ๆ ทบทวนคำที่ผิดอีกนิด':'ไม่เป็นไร ลองทบทวนในแฟลชการ์ดก่อนนะ'}</em></div>
@@ -3233,7 +3233,7 @@ const SUG_MAX=10;
 function sugStart(){$('clock')?.remove();const S=SUG(),W=Object.keys(S).filter(w=>BYW[w]);
  if(!W.length){toast('ยังไม่มีคำรอทบทวน · กด "จำได้" ในแฟลชการ์ดก่อนนะ');return}
  const A=shuffle(W).slice(0,REV_Q),items=A.map((w,i)=>{if(i%3===2){const it=qMake(w,'cloze');return it.k==='cloze'?it:qMake(w,'th2enm')}return qMake(w,i%3?'listen':'en2th')});
- QV={items,i:0,right:0,wrong:[],pick:null,typed:null,retry:false,hint:0,sug:{words:W,asked:A,bad:{},pen:0}};
+ QV={items,i:0,right:0,wrong:[],pick:null,typed:null,retry:false,hint:0,sug:{words:W,asked:A,bad:{},pen:0,k:revPen(W.length)}};
  if(location.hash!=='#quiz')location.hash='quiz';else quizRender();scrollTo(0,0);quizAuto()}
 function sugDone(){const Q=QV;if(!Q.saved){Q.saved=1;Q.pass=[];Q.fail=[];
   Q.sug.words.forEach(w=>{delete SUG()[w];if(Q.sug.bad[w]){Q.fail.push(w);srsHit(w,false);delete st.known[w]}else{if(Q.sug.asked.includes(w)){Q.pass.push(w);srsHit(w,true)}if(!st.known[w])st.known[w]=Date.now()}});

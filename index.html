@@ -2239,7 +2239,7 @@ function resetAsk(){document.querySelector('.fcm.rst')?.remove();const m=documen
  m.addEventListener('click',e=>{e.stopPropagation();if(e.target===m||e.target.closest('[data-rn]'))return done();const b=e.target.closest('[data-ra2]');if(!b)return;done();resetDo(b.dataset.ra2)});
  m.querySelector('[data-rn]').focus()}
 async function resetDo(k){stop();
- if(k==='all'){const keep={acc:st.acc,rate:st.rate,mv:st.mv,sv:st.sv,sfx:st.sfx,fz:st.fz,cloud:st.cloud};Object.keys(st).forEach(x=>delete st[x]);Object.assign(st,{lv:['A1'],f:'learn',m:'th',shuf:false,seed:1,known:{},cur:null,streak:0,day:'',dayN:0,jar:'all',sl:'all',tr:true,phs:'vowel',near:false},keep)}
+ if(k==='all'){const keep={acc:st.acc,rate:st.rate,mv:st.mv,sv:st.sv,sfx:st.sfx,fz:st.fz,cloud:st.cloud,owner:st.owner};Object.keys(st).forEach(x=>delete st[x]);Object.assign(st,{lv:['A1'],f:'learn',m:'th',shuf:false,seed:1,known:{},cur:null,streak:0,day:'',dayN:0,jar:'all',sl:'all',tr:true,phs:'vowel',near:false},keep)}
  else{['srs','sug','sk','sqa','cefr','best','dm','qz','bw'].forEach(x=>delete st[x]);Object.assign(st,{known:{},cur:null,streak:0,day:'',dayN:0})}
  try{localStorage.setItem('ox3k-phonics',JSON.stringify(st))}catch(_){}save();clearTimeout(CLT);try{if(CLOUD.ok&&st.cloud?.on)await cloudPush(true)}catch(_){}toast(k==='all'?'ล้างข้อมูลทั้งหมดแล้ว กำลังเปิดใหม่…':'ล้างความคืบหน้าการฝึกแล้ว กำลังเปิดใหม่…');setTimeout(()=>{location.hash='home';location.reload()},600)}
 const bkText=()=>JSON.stringify({app:'ox3k-phonics',ver:1,at:new Date().toISOString(),st});
@@ -2268,13 +2268,22 @@ const DEVID=(()=>{try{let d=localStorage.getItem('ox3k-dev');if(!d){d=Math.rando
 const cBase=()=>'data/users/'+CLOUD.uid;
 const cSum=o=>({k:Object.keys(o?.known||{}).length,c:o?.pet?.bag?.length||0,f:Object.values(o?.pet?.P||{}).reduce((a,q)=>a+(q.fed||0),0)});
 const cTime=t=>{if(!t)return '-';const d=new Date(t),p=n=>String(n).padStart(2,'0');return `${d.getDate()}/${d.getMonth()+1} ${p(d.getHours())}:${p(d.getMinutes())}`};
-function cMainStr(){const o={...st};delete o.cloud;delete o.face;delete o.face2;return JSON.stringify(o)}
+function cMainStr(){const o={...st};delete o.cloud;delete o.face;delete o.face2;delete o.owner;return JSON.stringify(o)}
+const KEEP_DEV=['acc','rate','mv','sv','sfx','fz','intro','fbHint'];
+function wipeLocal(){const k={};KEEP_DEV.forEach(x=>{if(st[x]!==undefined)k[x]=st[x]});try{localStorage.setItem('ox3k-phonics',JSON.stringify(k))}catch(_){}}
+async function fbSync(uid){try{const r=await cloudRemote();if(CLOUD.uid!==uid)return;CLOUD.remote=r;
+  if(r&&r.st){
+   if(st.owner!==uid||r.at>(st.cloud?.at||0)+1000){if(sessionStorage.getItem('ox3k-pulled')!==uid+':'+r.at){sessionStorage.setItem('ox3k-pulled',uid+':'+r.at);await cloudPull(1);return}}
+   st.owner=uid;st.cloud={on:1,at:st.cloud?.at||r.at};CLOUD.synced=true;save();cloudPush()}
+  else{st.owner=uid;st.cloud={on:1,at:0};CLOUD.synced=true;save();await cloudPush(true);if(!CLOUD.err)toast('☁️ เชื่อมบัญชีแล้ว ความคืบหน้าจะเก็บไว้ในบัญชีนี้')}
+ }catch(e){CLOUD.err='เชื่อมต่อบัญชีไม่ได้ตอนนี้ ลองรีเฟรชอีกครั้ง'}acctPaint()}
 function withTO(p,ms=10000){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))])}
 (async()=>{try{
  if(window.FBX){CLOUD.fb=1;CLOUD.state='wait';acctPaint();let first=1;
-  FBX.onUser(u=>{if(!u){CLOUD.ok=false;CLOUD.uid=null;CLOUD.state='signin';acctPaint();if(first&&!st.fbHint){st.fbHint=1;save();setTimeout(()=>toast('💡 ล็อกอินด้วย Google ได้ที่ปุ่ม ⚙️ เพื่อเก็บความคืบหน้าไว้ในบัญชี'),2500)}first=0;return}
-   first=0;CLOUD.db=FBX.db;CLOUD.uid=u.uid;CLOUD.name=u.displayName||u.email||'';CLOUD.mail=u.email||'';CLOUD.ok=true;CLOUD.state='ready';CLOUD.faceSig={};CLOUD.lastMain='';acctPaint();
-   cloudBoot().then(()=>{if(!st.cloud?.on&&!(CLOUD.remote&&CLOUD.remote.st)){st.cloud={on:1,at:0};save();cloudPush(true).then(()=>{if(!CLOUD.err)toast('☁️ เชื่อมบัญชีแล้ว ความคืบหน้าจะบันทึกอัตโนมัติ')})}})});return}
+  FBX.onUser(async u=>{if(!u){if(CLOUD.leaving)return;if(st.owner){await (CLOUD.pushP||Promise.resolve()).catch(()=>{});wipeLocal();location.reload();return}CLOUD.ok=false;CLOUD.uid=null;CLOUD.state='signin';acctPaint();if(first&&!st.fbHint){st.fbHint=1;save();setTimeout(()=>toast('💡 ล็อกอินด้วย Google ได้ที่ปุ่ม ⚙️ เพื่อเก็บความคืบหน้าไว้ในบัญชี'),2500)}first=0;return}
+   first=0;if(st.owner&&st.owner!==u.uid){CLOUD.synced=false;await (CLOUD.pushP||Promise.resolve()).catch(()=>{});wipeLocal();location.reload();return}
+   CLOUD.synced=false;CLOUD.db=FBX.db;CLOUD.uid=u.uid;CLOUD.name=u.displayName||u.email||'';CLOUD.mail=u.email||'';CLOUD.ok=true;CLOUD.state='ready';CLOUD.faceSig={};CLOUD.lastMain='';acctPaint();
+   fbSync(u.uid)});return}
  if(!window.claude?.use){CLOUD.state='none';acctPaint();return}
  const to=setTimeout(()=>{if(CLOUD.state==='wait'){CLOUD.state='none';acctPaint()}},20000);
  const [db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);clearTimeout(to);
@@ -2286,25 +2295,26 @@ async function cloudBoot(){try{const r=await cloudRemote();CLOUD.remote=r;
   if(st.cloud?.on){if(r&&r.at>(st.cloud.at||0)+1000&&r.dev!==DEVID&&st.cloudSkip!==r.at)cloudAsk('newer',r);else if(!r)cloudPush(true)}
   else if(r&&r.st&&st.cloudSkip!==r.at)cloudAsk('found',r);
  }catch(e){CLOUD.err='เชื่อมต่อบัญชีไม่ได้ตอนนี้';}acctPaint()}
-async function cloudPush(force){if(!CLOUD.ok||!st.cloud?.on||CLOUD.busy)return;const main=cMainStr();
+function cloudPush(force){const p=cloudPush0(force);CLOUD.pushP=p;return p}
+async function cloudPush0(force){if(!CLOUD.ok||!st.cloud?.on||CLOUD.busy||(CLOUD.fb&&!CLOUD.synced))return;const main=cMainStr(),B=cBase();
  const faces={};for(const id of new Set([...Object.keys(st.face||{}),...Object.keys(st.face2||{})])){const n=st.face?.[id]||'',s=st.face2?.[id]||'';faces[id]={n,s,sig:n.length+':'+n.slice(-16)+'|'+s.length+':'+s.slice(-16)}}
  const fch=Object.keys(faces).filter(id=>CLOUD.faceSig[id]!==faces[id].sig),gone=Object.keys(CLOUD.faceSig).filter(id=>!faces[id]);
  if(!force&&main===CLOUD.lastMain&&!fch.length&&!gone.length)return;
  CLOUD.busy=true;acctPaint();
  try{const at=Date.now();
-  for(const id of fch){await withTO(CLOUD.db.doc(cBase()+'/face_'+id).set({pet:id,n:faces[id].n,s:faces[id].s,at}));CLOUD.faceSig[id]=faces[id].sig}
-  for(const id of gone){await withTO(CLOUD.db.doc(cBase()+'/face_'+id).set({pet:id,n:'',s:'',at}));delete CLOUD.faceSig[id]}
-  await withTO(CLOUD.db.doc(cBase()+'/main').set({v:1,at,dev:DEVID,st:main}));CLOUD.lastMain=main;
+  for(const id of fch){await withTO(CLOUD.db.doc(B+'/face_'+id).set({pet:id,n:faces[id].n,s:faces[id].s,at}));CLOUD.faceSig[id]=faces[id].sig}
+  for(const id of gone){await withTO(CLOUD.db.doc(B+'/face_'+id).set({pet:id,n:'',s:'',at}));delete CLOUD.faceSig[id]}
+  await withTO(CLOUD.db.doc(B+'/main').set({v:1,at,dev:DEVID,st:main}));if(B!==cBase())throw 0;CLOUD.lastMain=main;
   st.cloud={...st.cloud,on:1,at};try{localStorage.setItem('ox3k-phonics',JSON.stringify(st))}catch(_){}CLOUD.err=''}
  catch(e){CLOUD.err='บันทึกขึ้นบัญชีไม่สำเร็จ จะลองใหม่อัตโนมัติ'}
  CLOUD.busy=false;acctPaint()}
 let CLT=0;function cloudSoon(){if(!CLOUD.ok||!st.cloud?.on)return;clearTimeout(CLT);CLT=setTimeout(()=>cloudPush(),8000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(CLT);cloudPush()}});
-async function cloudPull(){if(!CLOUD.ok)return;CLOUD.busy=true;acctPaint();
+async function cloudPull(silent){if(!CLOUD.ok)return;CLOUD.busy=true;acctPaint();
  try{const r=await cloudRemote();if(!r||!r.st){toast('ยังไม่มีข้อมูลในบัญชีนี้');CLOUD.busy=false;acctPaint();return}
   const o=r.st;o.face={};o.face2={};const qs=await withTO(CLOUD.db.collection(cBase()).get());
   for(const d of qs.docs||[]){const x=d.data();if(!x?.pet)continue;if(x.n)o.face[x.pet]=x.n;if(x.s)o.face2[x.pet]=x.s}
-  o.cloud={on:1,at:r.at};localStorage.setItem('ox3k-phonics',JSON.stringify(o));toast('โหลดข้อมูลจากบัญชีแล้ว กำลังเปิดใหม่…');setTimeout(()=>location.reload(),500)}
+  o.cloud={on:1,at:r.at};if(CLOUD.fb){o.owner=CLOUD.uid;KEEP_DEV.forEach(x=>{if(o[x]===undefined&&st[x]!==undefined)o[x]=st[x]})}localStorage.setItem('ox3k-phonics',JSON.stringify(o));toast(silent?'☁️ โหลดข้อมูลจากบัญชีแล้ว…':'โหลดข้อมูลจากบัญชีแล้ว กำลังเปิดใหม่…');setTimeout(()=>location.reload(),500)}
  catch(e){CLOUD.busy=false;CLOUD.err='โหลดจากบัญชีไม่สำเร็จ ลองใหม่อีกครั้ง';acctPaint()}}
 function cloudAsk(kind,r){const L=cSum(st),R=cSum(r.st);
  const m=bkModal(`<h3>☁️ ${kind==='found'?'พบข้อมูลในบัญชีของคุณ':'มีข้อมูลใหม่กว่าในบัญชี'}</h3>
@@ -2322,13 +2332,16 @@ function acctHTML(){const s=CLOUD.state;
  if(s==='none')return '<small class="rvh">สำรองขึ้นบัญชีได้เมื่อเปิดแอปใน claude.ai ที่ลงชื่อเข้าใช้แล้ว และได้รับเชิญจากเจ้าของแอป · ตอนนี้ใช้ "สำรองข้อมูล" เป็นไฟล์แทนได้</small>';
  const nm=CLOUD.name?esc(CLOUD.name):CLOUD.fb?'บัญชี Google ของคุณ':'บัญชี Claude ของคุณ';
  if(!st.cloud?.on)return `<p class="acc1">ลงทะเบียนด้วย <b>${nm}</b> แล้วความคืบหน้าจะสำรองขึ้นบัญชีให้อัตโนมัติ เปิดเครื่องไหนก็เรียนต่อได้</p><button class="btn pri acc2" data-cl="reg">☁️ ลงทะเบียน & เริ่มสำรอง</button>${CLOUD.err?`<small class="rvh cerr">${CLOUD.err}</small>`:''}`;
+ if(CLOUD.fb)return `<p class="acc1">☁️ ล็อกอินเป็น <b>${nm}</b>${CLOUD.mail&&CLOUD.mail!==CLOUD.name?`<br><small>${esc(CLOUD.mail)}</small>`:''}<br><small>${!CLOUD.synced?'กำลังโหลดข้อมูลจากบัญชี…':CLOUD.busy?'กำลังบันทึก…':`บันทึกลงบัญชีอัตโนมัติ · ล่าสุด ${cTime(st.cloud?.at)}`}</small></p>${CLOUD.err?`<small class="rvh cerr">${CLOUD.err}</small>`:''}
+  <div class="rseg"><button data-cl="push">⬆ บันทึกตอนนี้</button><button data-cl="switch">🔄 เปลี่ยนบัญชี</button></div><button class="lnk" data-cl="gout">ออกจากระบบ</button><small class="rvh">ข้อมูลเก็บในบัญชีเท่านั้น ออกจากระบบแล้วเครื่องนี้จะไม่เหลือข้อมูล</small>`;
  return `<p class="acc1">☁️ เชื่อมกับ <b>${nm}</b> แล้ว<br><small>${CLOUD.busy?'กำลังบันทึก…':`บันทึกล่าสุด ${cTime(st.cloud.at)} · บันทึกอัตโนมัติ`}</small></p>${CLOUD.err?`<small class="rvh cerr">${CLOUD.err}</small>`:''}
   <div class="rseg"><button data-cl="push">⬆ บันทึกตอนนี้</button><button data-cl="pull">⬇ โหลดจากบัญชี</button></div>${CLOUD.fb?'<button class="lnk" data-cl="gout">ออกจากระบบ</button>':'<button class="lnk" data-cl="off">หยุดสำรองขึ้นบัญชี</button>'}`}
-function acctPaint(){const el=document.getElementById('acct');if(el)el.innerHTML=acctHTML()}
+function acctPaint(){const el=document.getElementById('acct');if(el)el.innerHTML=acctHTML();const bf=document.getElementById('bkfile');if(bf)bf.hidden=!!(CLOUD.fb&&CLOUD.ok)}
 function acctClick(e){const b=e.target.closest('[data-cl]');if(!b)return;e.stopPropagation();const k=b.dataset.cl;
  if(k==='reg'){const r=CLOUD.remote;if(r&&r.st){cloudAsk('found',r);return}st.cloud={on:1,at:0};save();cloudPush(true).then(()=>{if(!CLOUD.err)toast('ลงทะเบียนแล้ว ความคืบหน้าจะสำรองขึ้นบัญชีอัตโนมัติ ☁️')});return}
  if(k==='gin'){CLOUD.err='';FBX.signIn().catch(e=>{const c=e?.code||'';if(/popup-closed|cancelled-popup/.test(c))return;CLOUD.err=/unauthorized-domain/.test(c)?'โดเมนนี้ยังไม่ได้อนุญาตใน Firebase (Authorized domains)':'ล็อกอินไม่สำเร็จ ลองใหม่อีกครั้ง';acctPaint()});return}
- if(k==='gout'){clearTimeout(CLT);cloudPush().finally(()=>{delete st.cloud;save();FBX.signOut();toast('ออกจากระบบแล้ว ความคืบหน้ายังอยู่ในบัญชี')});return}
+ if(k==='gout'){clearTimeout(CLT);CLOUD.leaving=1;CLOUD.busy=false;cloudPush(true).finally(()=>{wipeLocal();sessionStorage.removeItem('ox3k-pulled');Promise.resolve(FBX.signOut()).finally(()=>{toast('ออกจากระบบแล้ว ข้อมูลอยู่ในบัญชี');setTimeout(()=>location.reload(),400)})});return}
+ if(k==='switch'){clearTimeout(CLT);cloudPush(true);CLOUD.err='';FBX.signIn().catch(e=>{const c=e?.code||'';if(/popup-closed|cancelled-popup/.test(c))return;CLOUD.err='เปลี่ยนบัญชีไม่สำเร็จ ลองใหม่อีกครั้ง';acctPaint()});return}
  if(k==='push'){cloudPush(true).then(()=>{if(!CLOUD.err)toast('บันทึกขึ้นบัญชีแล้ว ✓')});return}
  if(k==='pull'){const m=bkModal(`<h3>⬇ โหลดจากบัญชี</h3><p>ข้อมูลในเครื่องนี้จะถูกแทนที่ด้วยข้อมูลที่บันทึกในบัญชีล่าสุด</p><div class="acts"><button class="btn" data-x>ยกเลิก</button><button class="btn pri" data-go>โหลดเลย</button></div>`);m.querySelector('[data-go]').onclick=()=>{m.remove();cloudPull()};return}
  if(k==='off'){delete st.cloud;save();acctPaint();toast('หยุดสำรองขึ้นบัญชีแล้ว ข้อมูลที่บันทึกไว้ยังอยู่ในบัญชี')}}
@@ -2337,7 +2350,7 @@ function acctClick(e){const b=e.target.closest('[data-cl]');if(!b)return;e.stopP
  save();toast(st.unl?'🔓 โหมดทดลอง: ปลดล็อกทุกอย่าง (แตะโลโก้ 5 ครั้งเพื่อปิด)':'ปิดโหมดทดลองแล้ว');if(location.hash==='#pet')petView();else location.hash='pet'}})})();
 function railInit(){
  const host=document.querySelector('.hact'),r=document.createElement('div');r.className='rpop';r.id='rpop';r.hidden=true;r.setAttribute('role','dialog');r.setAttribute('aria-label','ตั้งค่าเสียง');
- r.innerHTML=`<h4 class="rgh">🔊 เสียง</h4><h5>สำเนียง</h5><div class="rseg"><button data-ra="en-US">US อเมริกัน</button><button data-ra="en-GB">UK อังกฤษ</button></div><h5>ความเร็วเสียงอ่าน</h5><div class="rseg sp">${SPEEDS.map(v=>`<button data-rs="${v}">${v}×</button>`).join('')}</div><h5>ระดับเสียง</h5><label class="rvol"><span>🎵 เพลง</span><input type="range" id="rmv" min="0" max="100" step="5" aria-label="ระดับเสียงเพลงพื้นหลัง"><b id="rmvn"></b></label><label class="rvol"><span>🔔 เอฟเฟกต์</span><input type="range" id="rsv" min="0" max="100" step="5" aria-label="ระดับเสียงเอฟเฟกต์"><b id="rsvn"></b></label><h4 class="rgh">🔤 การแสดงผล</h4><h5>ขนาดตัวอักษร</h5><div class="rseg">${[['1','ปกติ'],['1.08','ใหญ่'],['1.16','ใหญ่มาก']].map(([v,t])=>`<button data-rz="${v}">${t}</button>`).join('')}</div><h4 class="rgh">☁️ บัญชีและข้อมูล</h4><h5>บัญชีของฉัน</h5><div id="acct"></div><h5>ไฟล์สำรอง</h5><div class="rseg"><button data-bk="out">⬇ สำรองข้อมูล</button><button data-bk="in">⬆ นำเข้า</button></div><small class="rvh">เก็บความคืบหน้าเป็นไฟล์ ไว้ย้ายไปเครื่องอื่นหรือกันข้อมูลหาย</small><h5>ล้างข้อมูล</h5><div class="rseg"><button data-bk="reset">🗑 ล้างข้อมูลการฝึก</button></div>`;
+ r.innerHTML=`<h4 class="rgh">🔊 เสียง</h4><h5>สำเนียง</h5><div class="rseg"><button data-ra="en-US">US อเมริกัน</button><button data-ra="en-GB">UK อังกฤษ</button></div><h5>ความเร็วเสียงอ่าน</h5><div class="rseg sp">${SPEEDS.map(v=>`<button data-rs="${v}">${v}×</button>`).join('')}</div><h5>ระดับเสียง</h5><label class="rvol"><span>🎵 เพลง</span><input type="range" id="rmv" min="0" max="100" step="5" aria-label="ระดับเสียงเพลงพื้นหลัง"><b id="rmvn"></b></label><label class="rvol"><span>🔔 เอฟเฟกต์</span><input type="range" id="rsv" min="0" max="100" step="5" aria-label="ระดับเสียงเอฟเฟกต์"><b id="rsvn"></b></label><h4 class="rgh">🔤 การแสดงผล</h4><h5>ขนาดตัวอักษร</h5><div class="rseg">${[['1','ปกติ'],['1.08','ใหญ่'],['1.16','ใหญ่มาก']].map(([v,t])=>`<button data-rz="${v}">${t}</button>`).join('')}</div><h4 class="rgh">☁️ บัญชีและข้อมูล</h4><h5>บัญชีของฉัน</h5><div id="acct"></div><div id="bkfile"><h5>ไฟล์สำรอง</h5><div class="rseg"><button data-bk="out">⬇ สำรองข้อมูล</button><button data-bk="in">⬆ นำเข้า</button></div><small class="rvh">เก็บความคืบหน้าเป็นไฟล์ ไว้ย้ายไปเครื่องอื่นหรือกันข้อมูลหาย</small></div><h5>ล้างข้อมูล</h5><div class="rseg"><button data-bk="reset">🗑 ล้างข้อมูลการฝึก</button></div>`;
  document.body.appendChild(r);railPaint();acctPaint();const hb=$('hset');
  const tog=o=>{r.hidden=!o;hb.setAttribute('aria-expanded',o)};
  hb.addEventListener('click',e=>{e.stopPropagation();tog(r.hidden)});

@@ -1162,6 +1162,7 @@ u.gap{min-width:4em}
 .ltsc em{font:700 16px Lexend,sans-serif;font-style:normal;text-align:right;display:flex;flex-direction:column;line-height:1.1}.ltsc em small{font-size:11px;color:var(--acc)}
 .qzhead .back-l{white-space:nowrap}
 .gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;font-weight:600}
+.pfeed{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}.pfeed .btn{min-height:44px}.pfeed small{color:var(--mute);font-size:12.5px}
 
 </style>
 </head>
@@ -2927,6 +2928,7 @@ function petView(){
   <div class="pacts" id="pacts">${actsHTML()}</div>
   <div class="pbag"><div class="pbh"><b>ถุงลูกอม <span id="pbn" class="${candyN()<0?'neg':''}">${candyN()}</span> เม็ด</b><a href="#cards" class="btn">ฝึกการ์ด →</a></div>
    ${sugN()?`<div class="psug"><span>📝 คำรอทบทวน <b>${sugN()}</b>/${AUTO_N} คำ</span><button class="btn pri" id="psugt">ทบทวนเลย →</button></div>`:''}
+   <div class="pfeed" id="pfeed">${feedBtns()}</div>
    <div class="pcandies" id="pcandies">${candyHTML(bag)}</div>
    <p class="pnote">กด "จำได้" ในแฟลชการ์ด ได้ลูกอมทันทีคำละ 1 เม็ด · ครบ 30 คำต้องทบทวน ตอบผิดข้อละ −3 เม็ด (ข้อสอบ 10 ข้อแทนคำ 30 คำ · ติดลบได้) และคำนั้นกลับไปเป็น "ยังไม่จำ" · ทำแบบทดสอบอื่น ๆ ได้ลูกอมตามคะแนน · ถุงลูกอม = ลูกอมที่เหลือใช้ ให้กินหรือซื้อของแล้วจะลดลง ส่วน "โหลคำที่จำได้" นับทุกคำที่เคยสอบผ่าน · แต่ละเม็ดมีคำศัพท์ที่ฝึกไว้ สัตว์เลี้ยงจะพูดคำนั้นตอนกิน</p></div>
   <div class="pgrow">${growHTML(q)}</div>
@@ -2993,6 +2995,27 @@ function petBind(){
 function bubble(t){const b=$('pbub');if(!b)return;b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 document.addEventListener('pointerup',()=>setTimeout(()=>document.querySelectorAll('.pcfly').forEach(g=>{if(!g._feed&&(!PB||PB.g!==g))g.remove()}),450),true);
 addEventListener('hashchange',()=>{PB=null;document.querySelectorAll('.pcfly').forEach(g=>g.remove())});
+function feedBtns(){const n=PET().bag.length;if(!n)return '';return `<button class="btn pri" data-feed="1">🍬 ป้อน 1</button>${n>1?`<button class="btn" data-feed="${Math.min(10,n)}">ป้อน ${Math.min(10,n)}</button>`:''}${n>10?`<button class="btn" data-feed="${n}">ป้อนหมด (${n})</button>`:''}<small>หรือแตะลูกอมแต่ละเม็ด</small>`}
+let FEEDING=0;
+function feedMany(n){const p=PET(),q=CUR(),pet=$('pet');if(!pet||FEEDING)return;n=Math.min(n,p.bag.length);
+ if(n<=0){bubble('ไม่มีลูกอมแล้ว ไปกด "จำได้" ในแฟลชการ์ดหรือทำแบบทดสอบนะ');return}
+ if(q.tmp){bubble(`ยังป้อนไม่ได้ ตัวนี้แค่ทดลองดู ปลดล็อกจริงเมื่อให้ลูกอมรวมครบ ${PETS[p.cur].need} เม็ด`);return}
+ if(n===1)return feed(p.bag.length-1,null);
+ FEEDING=1;clearInterval(PANIM);const wasEgg=!q.fed,st0=petStage()[2],locked0=PORD.filter(id=>!p.P[id]),np0=posesOpen(p.cur,q).length,na0=sigOpen(p.cur,q).length;
+ const ws=p.bag.splice(p.bag.length-n,n);q.fed+=n;q.t=Date.now();p.tot=(p.tot||0)+n;PET();save();
+ const jr=$('pcandies')?.getBoundingClientRect(),pr=pet.getBoundingClientRect(),tx=pr.left+pr.width/2-15,ty=pr.top+pr.height*0.6-15;
+ pet.classList.add('open');SFX.play('candy',{n:Math.min(6,n)});setTimeout(()=>SFX.play('munch'),450);setTimeout(()=>PSND.voice(p.cur),900);
+ if(jr&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let k=0;k<Math.min(8,n);k++)setTimeout(()=>{const g=document.createElement('div');g.className='pcfly';g._feed=1;g.style.setProperty('--c',CANDY[BYW[ws[k]]?.l]||'#ffab4a');g.style.left=(jr.left+20+Math.random()*(jr.width-60))+'px';g.style.top=(jr.top+8)+'px';document.body.appendChild(g);
+  g.style.transition='left .32s ease-in,top .32s ease-in,transform .32s';requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.left=tx+'px';g.style.top=ty+'px';g.style.transform='scale(.4)'}));setTimeout(()=>g.remove(),380)},k*70);
+ setTimeout(()=>{FEEDING=0;if(!$('pet'))return;petView();const e=$('pet'),stg=petStage(),unl=locked0.find(id=>p.P[id]);
+  if(wasEgg){e.innerHTML=petSVG('love');e.classList.add('hatch');celebrate(e);bubble(`เย้! สวัสดีน้า~ ฉันชื่อ${q.name} 💛 กินไป ${n} เม็ด`);return}
+  if(unl){celebrate(e);bubble(`🎉 ปลดล็อก${PETS[unl].th}แล้ว! ไปดูไข่ใบใหม่ที่ "สัตว์เลี้ยงของฉัน"`);return}
+  if(stg[2]!==st0){celebrate(e);bubble(`ว้าว! ${q.name}โตเป็น${stg[1]}แล้ว ✨`);return}
+  const so=sigOpen(p.cur,q),op=posesOpen(p.cur,q);
+  if(so.length>na0){bubble(`🎬 ปลดล็อกท่าประจำตัว: ${so[so.length-1].t}!`);return}
+  if(op.length>np0){bubble(`✨ ปลดล็อกท่าใหม่! (${op.length}/15)`);return}
+  e.innerHTML=petSVG('love');hearts(e);bubble(`${PETS[p.cur].v} งั่ม ๆ กินไป ${n} เม็ด อร่อยจัง~ 💛`);sayWord(ws[ws.length-1]);PFT=setTimeout(()=>{const x=$('pet');if(x)x.innerHTML=petSVG()},1400)},Math.min(8,n)*70+450)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-feed]');if(!b)return;feedMany(+b.dataset.feed)});
 function feed(i,ghost){if(ghost)ghost._feed=1;
  const p=PET(),q=CUR(),pet=$('pet'),w=p.bag[i];if(w==null){ghost?.remove();return}clearInterval(PANIM);
  if(q.tmp){ghost?.remove();pet.classList.remove('open');bubble(`ยังป้อนไม่ได้ ตัวนี้แค่ทดลองดู ปลดล็อกจริงเมื่อให้ลูกอมรวมครบ ${PETS[p.cur].need} เม็ด`);return}
@@ -3001,7 +3024,7 @@ function feed(i,ghost){if(ghost)ghost._feed=1;
  pet.classList.add('open');
  if(ghost){ghost.style.transition='left .28s ease-in,top .28s ease-in,transform .28s';requestAnimationFrame(()=>{ghost.style.left=tx+'px';ghost.style.top=ty+'px';ghost.style.transform='scale(.4)'})}
  const wasEgg=!q.fed,st0=petStage()[2],locked0=PORD.filter(id=>!p.P[id]),np0=posesOpen(p.cur,q).length,na0=sigOpen(p.cur,q).length;
- setTimeout(()=>{ghost?.remove();p.bag.splice(i,1);q.full=Math.min(100,f+10);q.t=Date.now();q.fed++;p.tot=(p.tot||0)+1;PET();save();
+ setTimeout(()=>{ghost?.remove();p.bag.splice(i,1);{const f=$('pfeed');if(f)f.innerHTML=feedBtns()}const pc=$('pcandies');if(pc)pc.innerHTML=candyHTML(p.bag);q.full=Math.min(100,f+10);q.t=Date.now();q.fed++;p.tot=(p.tot||0)+1;PET();save();
   const stg=petStage(),unl=locked0.find(id=>p.P[id]),P=PETS[p.cur];
   if(wasEgg){petView();const pt=$('pet');pt.innerHTML=petSVG('love');pt.classList.add('hatch');celebrate(pt);bubble(`เย้! สวัสดีน้า~ ฉันชื่อ${q.name} 💛`);sayWord(w);setTimeout(()=>{const e=$('pet');if(e)e.innerHTML=petSVG()},1800);return}
   pet.classList.remove('open');pet.classList.add('eat');pet.innerHTML=petSVG('eat');
@@ -3017,7 +3040,7 @@ function feed(i,ghost){if(ghost)ghost._feed=1;
    else PFT=setTimeout(()=>{const x=$('pet');if(x)x.innerHTML=petSVG()},700);
    $('palb').innerHTML=albumHTML();$('pbn').textContent=candyN();
    const m=$('hx').querySelector('.pmeter'),fu=petFull();if(m){m.querySelector('i b').style.width=fu+'%';m.querySelector('em').textContent=fu+'%'}
-   $('hx').querySelector('.pgrow').innerHTML=growHTML(q);$('pcandies').innerHTML=candyHTML(p.bag);$('pzh').innerHTML=zooHead();$('pslots').innerHTML=slotsHTML();
+   $('hx').querySelector('.pgrow').innerHTML=growHTML(q);$('pcandies').innerHTML=candyHTML(p.bag);{const f=$('pfeed');if(f)f.innerHTML=feedBtns()}$('pzh').innerHTML=zooHead();$('pslots').innerHTML=slotsHTML();
   },1000)},ghost?300:0);
 }
 function hearts(el){const r=el.getBoundingClientRect();for(let i=0;i<5;i++){const h=document.createElement('i');h.className='heart';h.textContent=['♥','💕','✨','♥','💛'][i];h.style.left=(r.left+r.width*(0.3+Math.random()*0.4))+'px';h.style.top=(r.top+r.height*0.3)+'px';document.body.appendChild(h);

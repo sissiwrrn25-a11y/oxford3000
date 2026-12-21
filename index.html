@@ -1179,6 +1179,7 @@ u.gap{min-width:4em}
 .pqm:hover{border-color:#7048e8}.pqm .ico{grid-row:1/4;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#7048e81a;color:#7048e8;font:700 18px Lexend,sans-serif}
 .pqm small{color:var(--mute);font-size:12.5px}.pqm em{font-style:normal;font-size:12.5px;color:var(--mute)}
 @media (max-width:560px){.pqans{grid-template-columns:1fr}.pqbig .pqw{font-size:34px}}
+.phcred{margin:18px 0 6px;color:var(--mute);font-size:12px;line-height:1.6}.phcred a{color:inherit}
 
 </style>
 </head>
@@ -1824,6 +1825,7 @@ function phonicsView(){
  const S=C.phonics.find(s=>s.id===cur)||C.phonics[0];
  $('phx').innerHTML=`<div class="phhead" style="--sc:${S.col}"><span class="ico">${esc(S.icon)}</span><div><h3>${esc(S.title)} <small>${esc(S.en)}</small></h3><p>${esc(S.intro)}</p></div></div>
  ${S.lessons.map(L=>`<div class="lesson" style="--sc:${S.col}"><h3>${esc(L.title)}</h3><p>${esc(L.intro)}</p><div class="tiles">${L.items.map(tileHTML).join('')}</div></div>`).join('')}
+ <p class="phcred">🎙️ เสียงสระ พยัญชนะ และเสียงควบ เป็นเสียงคนจริง จาก <a href="https://github.com/hellodeborahuk/buzzphonics" target="_blank" rel="noopener">buzzphonics</a> (MIT License, © 2022 Debbie Dann) · เสียง /ð/ และ /ʒ/: Peter Isotalo, Wikimedia Commons (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>) · <a href="audio-credits.txt" target="_blank">รายละเอียด</a></p>
  <div class="phnext">${(()=>{const all=PHSEC(),i=all.findIndex(s=>s.id===S.id),n=all[i+1];return n?`<button class="btn pri" data-phsec="${n.id}">ต่อไป: ${esc(n.title)} →</button>`:''})()}</div>`;
 }
 /* ---------- phonics quiz ---------- */

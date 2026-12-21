@@ -1,0 +1,35 @@
+Audio credits — phonics sounds (a-ph2.mp3, a-bl.mp3)
+
+1) Single sounds and blends: recordings from "buzzphonics"
+   https://github.com/hellodeborahuk/buzzphonics  (public/sounds/*.m4a)
+   Processed: high-pass filter, light noise reduction, trimmed to the sound,
+   loudness matched; blends are made by joining the single sounds.
+
+   MIT License
+
+   Copyright (c) 2022 Debbie Dann
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+2) /ð/ and /ʒ/: Wikimedia Commons, by Peter Isotalo, CC BY-SA 3.0
+   https://commons.wikimedia.org/wiki/File:Voiced_dental_fricative.ogg
+   https://commons.wikimedia.org/wiki/File:Voiced_palato-alveolar_sibilant.ogg
+   License: https://creativecommons.org/licenses/by-sa/3.0/
+   Changes: first sound token cut out, filtered, noise-reduced, loudness matched.
+   The changed clips are shared under the same license (CC BY-SA 3.0).

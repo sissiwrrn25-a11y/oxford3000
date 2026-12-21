@@ -119,7 +119,7 @@ stories:[
 {id:'cat',level:'A1',title:'Mia and the Small Cat',th:'มีอากับแมวตัวเล็ก',paras:[
 {en:['Mia is eight years old.','She lives in a small house with her mother and father.','One morning, she hears a sound in the garden.'],th:'มีอาอายุแปดขวบ เธออาศัยอยู่ในบ้านหลังเล็กกับแม่และพ่อ เช้าวันหนึ่ง เธอได้ยินเสียงในสวน'},
 {en:['She opens the door and looks outside.','There is a small cat under a tree.','The cat is wet and very hungry.'],th:'เธอเปิดประตูแล้วมองออกไปข้างนอก มีแมวตัวเล็กอยู่ใต้ต้นไม้ แมวเปียกและหิวมาก'},
-{en:['Mia gives the cat some milk and a warm towel.','"Can we keep it?" she asks her mother.','Her mother smiles and says, "Yes, but you must take care of it."'],th:'มีอาให้นมแมว และเอาผ้าขนหนูอุ่น ๆ มาห่มให้มัน "เราเลี้ยงมันได้ไหมคะ" เธอถามแม่ แม่ยิ้มแล้วพูดว่า "ได้จ้ะ แต่หนูต้องดูแลมันนะ"'},
+{en:['Mia gives the cat some water, some food and a warm towel.','"Can we keep it?" she asks her mother.','Her mother smiles and says, "Yes, but you must take care of it."'],th:'มีอาให้น้ำและอาหารแมว แล้วเอาผ้าขนหนูอุ่น ๆ มาห่มให้มัน "เราเลี้ยงมันได้ไหมคะ" เธอถามแม่ แม่ยิ้มแล้วพูดว่า "ได้จ้ะ แต่หนูต้องดูแลมันนะ"'},
 {en:['Now the cat sleeps on Mia\'s bed every night.','Its name is Lucky.'],th:'ตอนนี้แมวนอนบนเตียงของมีอาทุกคืน มันชื่อลัคกี้'}]},
 {id:'market',level:'A1',title:'A Busy Day at the Market',th:'วันที่วุ่นวายที่ตลาด',paras:[
 {en:['On Saturday, Tom goes to the market with his grandmother.','The market is big and very busy.','People sell fruit, fish, bread and flowers.'],th:'วันเสาร์ ทอมไปตลาดกับคุณยาย ตลาดใหญ่และคนเยอะมาก ผู้คนขายผลไม้ ปลา ขนมปัง และดอกไม้'},

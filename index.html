@@ -1188,6 +1188,14 @@ u.gap{min-width:4em}
 .trp{margin-top:8px;font:inherit;font-size:13px;padding:4px 12px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--mute);cursor:pointer}
 .trp:hover{color:var(--ink);border-color:var(--mute)}
 .introsm{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+.nw{white-space:nowrap}
+.gdone{text-align:center}.gdone .gdi{font-size:48px;line-height:1;margin:4px 0 8px;animation:gdpop .5s ease-out}
+.gdone .acts{justify-content:center;flex-wrap:wrap}
+@keyframes gdpop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.tipw .tipl{max-width:120px;opacity:1;padding:3px 10px}
+.qmute{display:block;margin:10px auto 0;border:1px dashed var(--line);background:none;color:var(--mute);font:inherit;font-size:13px;padding:5px 14px;border-radius:999px;cursor:pointer}
+.qmute:hover{color:var(--ink)}
+.reader{margin-inline:auto}
 
 </style>
 </head>
@@ -1234,7 +1242,7 @@ u.gap{min-width:4em}
    <p class="srsinfo" id="srsinfo" hidden></p>
    <div class="layout">
     <section>
-     <div class="hud2"><span class="tdy">คำใหม่วันนี้ <b id="today">0/10</b></span><span>จำได้ทั้งหมด <b id="kn">0</b></span><span>รอทบทวน <b id="qn">0</b></span><span class="fire">ถูกติดกัน <b id="streak">0</b></span><b id="count" hidden></b></div>
+     <div class="hud2"><span class="tdy">คำใหม่วันนี้ <b id="today">0/10</b></span><span>จำได้ทั้งหมด <b id="kn">0</b></span><span>รอสอบ <b id="qn">0</b></span><span class="fire">ถูกติดกัน <b id="streak">0</b></span><b id="count" hidden></b></div>
      <div class="prog" id="tprog" title="คำใหม่วันนี้ (เป้าหมาย 10 คำ)"><i id="bar"></i></div>
      <div class="table"><div class="slot" id="slot"></div></div>
      <div class="play">
@@ -1323,7 +1331,7 @@ const split=p=>{const o=[];let i=0;while(i<p.length){const m=TOK.find(x=>p.start
 const LETTERNAME={a:'A',b:'B',c:'C',d:'D',e:'E',f:'F',g:'G',h:'H',i:'I',j:'J',k:'K',l:'L',m:'M',n:'N',o:'O',p:'P',q:'Q',r:'R',s:'S',t:'T',u:'U',v:'V',w:'W',x:'X',y:'Y',z:'Z'};
 
 /* ---------- rule explanations ---------- */
-const KIND={cons:'cons',hard_c:'cons',soft_c:'cons',hard_g:'cons',soft_g:'cons',soft_e:'cons',s_z:'cons',s_sh:'cons',x:'cons',y_cons:'cons',n_ng:'cons',t_sh:'cons',d_j:'cons',d_t:'cons',syll:'cons',double:'cons',dg:'cons',th:'cons',th_voiced:'cons',ch_k:'cons',ch_sh:'cons',silent_in:'cons',tch:'cons',que:'cons',c_sh:'cons',letter:'cons',
+const KIND={glide:'cons',cons:'cons',hard_c:'cons',soft_c:'cons',hard_g:'cons',soft_g:'cons',soft_e:'cons',s_z:'cons',s_sh:'cons',x:'cons',y_cons:'cons',n_ng:'cons',t_sh:'cons',d_j:'cons',d_t:'cons',syll:'cons',double:'cons',dg:'cons',th:'cons',th_voiced:'cons',ch_k:'cons',ch_sh:'cons',silent_in:'cons',tch:'cons',que:'cons',c_sh:'cons',letter:'cons',
 short:'short',long:'long',magic_v:'long',y_ai:'long',y_end:'short',y_i:'short',vother:'team',team:'team',rcon:'r',rcon_schwa:'r',schwa:'schwa',
 silent:'silent',silent_e:'silent',magic_e:'silent',silent_gh:'silent',suffix:'team',ed_d:'cons',ed_t:'cons',ed_id:'cons',le:'schwa',irr:'team',sep:'silent'};
 const KCOL={cons:'var(--c-cons)',short:'var(--c-short)',long:'var(--c-long)',team:'var(--c-team)',r:'var(--c-r)',schwa:'var(--c-schwa)',silent:'var(--c-silent)'};
@@ -1401,7 +1409,8 @@ function explain(seg,word,segs,i){
   case 'silent_e':return ['e ไม่ออกเสียง',`e ตรงนี้<b>ไม่ออกเสียง</b> (silent e) — ในภาษาอังกฤษ e ท้ายคำหรือท้ายส่วนของคำมักไม่ออกเสียง`];
   case 'silent_gh':return ['gh ไม่ออกเสียง',`gh ตรงนี้ไม่ออกเสียง (เป็นตัวอักษรที่เคยออกเสียงในภาษาอังกฤษโบราณ)`];
   case 'silent':return ['ตัวอักษรไม่ออกเสียง',`${G} ตรงนี้<b>ไม่ออกเสียง</b> (silent letter) — คำนี้สะกดตามประวัติของคำ ต้องจำว่าข้ามตัวนี้ไป`];
-  case 'schwa':return ['Schwa: เสียงเบา /ə/',`${G} อยู่ใน<b>พยางค์ที่ไม่ลงเสียงหนัก</b> สระจึงถูกลดเหลือเสียงสั้นเบา ${P} ${p==='ə'?'(เออะ) — เป็นเสียงที่พบบ่อยที่สุดในภาษาอังกฤษ สระตัวไหนก็กลายเป็น /ə/ ได้':'(อิ เบา ๆ)'} เช่น about, banana, problem`];
+  case 'schwa':return [p==='ə'?'Schwa: เสียงเบา /ə/':`สระเสียงเบา /${esc(p)}/`,`${G} อยู่ใน<b>พยางค์ที่ไม่ลงเสียงหนัก</b> สระจึงถูกลดเหลือเสียงสั้นเบา ${P} ${p==='ə'?'(เออะ) — เป็นเสียงที่พบบ่อยที่สุดในภาษาอังกฤษ สระตัวไหนก็กลายเป็น /ə/ ได้ เช่น about, banana, problem':'(อิ เบา ๆ) — พยางค์เบาบางคำลดเป็น /ɪ/ แทน /ə/ เช่น exam, village, decide'}`];
+  case 'glide':return [p==='j'?'อ่านเป็นเสียงพยัญชนะ /j/ (ย)':'อ่านเป็นเสียงพยัญชนะ /w/ (ว)',p==='j'?`${G} ตรงนี้ไม่ได้เป็นสระ แต่อ่านเป็น<b>เสียงพยัญชนะ /j/</b> (ย) เชื่อมกับสระถัดไป — i ก่อนสระอีกตัวมักเป็นแบบนี้ เช่น onion, million, opinion`:`${G} ตรงนี้อ่านเป็น<b>เสียงพยัญชนะ /w/</b> (ว) ต้องจำเป็นคำ เช่น one, once, anyone`];
   case 'team':{const t=TEAM[g];return [t?'Vowel team: สระคู่':'กลุ่มตัวอักษร',`${G} อ่านเป็นเสียงเดียว ${P}. ${t||''}${!t?'':''}`]}
   case 'vother':return ['เสียงสระพิเศษ',VO[g+'>'+p]?`${VO[g+'>'+p]}`:`${G} ตรงนี้อ่าน ${P} ซึ่งไม่ใช่เสียงสั้นหรือยาวตามปกติ ต้องจำเป็นคำ`];
   case 'rcon':return ['R-controlled: สระ + r',`r ข้างหลังเปลี่ยนเสียงสระ ทำให้ ${G} อ่านเป็น ${P} — สำเนียง US ม้วนลิ้นออกเสียง r ชัด ส่วน UK มักไม่ออกเสียง r ${{ar:'(ar ≈ อาร์ เช่น car, park)',er:'(er ≈ เออร์ เช่น her, person)',ir:'(ir ≈ เออร์ เช่น bird, first)',ur:'(ur ≈ เออร์ เช่น turn, nurse)',or:'(or ≈ ออร์ เช่น for, short)'}[g]||''}`];
@@ -1506,7 +1515,7 @@ function cardHTML(c){
   :d.d.map(x=>`<div class="sense"><div class="h">${esc(x[0])} · ${esc(x[1])}</div><p>${esc(x[2])}</p></div>`).join('');
  return `<div class="flip" style="transform:rotateY(${c.rot}deg)">
  <div class="face front" ${c.flipped?'aria-hidden="true"':''}>
-  <div class="top"><span class="lv ${d.l}">${d.l}</span><span class="pos">${esc(types)}</span>${st.known[d.w]?'<span class="known">✓ อยู่ในโหล</span>':SUG()[d.w]?'<span class="known sug">📝 รอทบทวน</span>':'<span></span>'}</div>
+  <div class="top"><span class="lv ${d.l}">${d.l}</span><span class="pos">${esc(types)}</span>${st.known[d.w]?'<span class="known">✓ อยู่ในโหล</span>':SUG()[d.w]?'<span class="known sug">📝 รอสอบ</span>':'<span></span>'}</div>
   <div class="word">
    ${pic(d.w,'cpic')}
    <div class="big" aria-label="${esc(d.w)}">${word}</div>
@@ -1682,13 +1691,13 @@ function addSugar(d,fromEl,auto){
  if(st.known[d.w]||SUG()[d.w])return false;if(cardLocked()){cardLockUI();return false}
  SUG()[d.w]=Date.now();st.known[d.w]=Date.now();if(!SR()[d.w])SR()[d.w]={b:1,d:dayAdd(1),t:Date.now()};{const p=PET();if((p.debt||0)>0)p.debt--;else p.bag.push(d.w)}save();setTimeout(miniJar,650);fromEl&&dropSugar(fromEl);const n=sugN();setTimeout(sugBtn,650);
  if(n>=AUTO_N){toast(`🔒 จำได้ครบ ${AUTO_N} คำแล้ว! 🍬 +1 · ทบทวนก่อนถึงจะเล่นแฟลชการ์ดต่อได้`);setTimeout(cardLockUI,700)}
- else toast(`🍬 +1 · รอทบทวน ${n}/${AUTO_N} คำ`);return true}
+ else toast(`🍬 +1 · คำรอสอบ ${n}/${AUTO_N}`);return true}
 function cardLockUI(){let el=$('clock');const on=cardLocked()&&document.body.dataset.view==='cards';if(!on){el?.remove();return}
  if(!el){el=document.createElement('div');el.id='clock';el.className='clock';document.body.appendChild(el)}
  el.innerHTML=`<div class="clbox" role="dialog" aria-label="แฟลชการ์ดล็อกอยู่"><div class="clico">🔒</div><h3>จำได้ครบ ${sugN()} คำแล้ว!</h3><p>ทบทวนคำที่จำได้ก่อนถึงจะเล่นแฟลชการ์ดต่อได้ · ข้อสอบสั้น ๆ ${Math.min(REV_Q,sugN())} ข้อ</p><p class="clwarn">⚠️ ตอบผิดข้อละ −${revPen(sugN())} ลูกอม (ติดลบได้) และคำนั้นกลับไปเรียนใหม่</p><button class="btn pri big" data-qzsug="1">เริ่มทบทวน →</button><a class="btn" href="#home">ไว้ทีหลัง</a></div>`}
 addEventListener('hashchange',()=>setTimeout(cardLockUI,60));setTimeout(cardLockUI,1600);
 function forget(w){if(!st.known[w])return;delete st.known[w];const p=PET();
- if(p.bag.length){const i=p.bag.lastIndexOf(w);p.bag.splice(i>=0?i:p.bag.length-1,1);toast('ลืมคำที่เคยสอบผ่าน · หักลูกอม 1 เม็ด')}else toast('ลืมคำที่เคยสอบผ่าน · กลับไปอยู่กลุ่ม "ยังไม่จำ"');save()}
+ if(p.bag.length){const i=p.bag.lastIndexOf(w);p.bag.splice(i>=0?i:p.bag.length-1,1);toast('ลืมคำที่เคยสอบผ่าน · หักลูกอม 1 เม็ด')}else{p.debt=(p.debt||0)+1;toast('ลืมคำที่เคยสอบผ่าน · หักลูกอม 1 เม็ด (ติดไว้ หักจากเม็ดถัดไป)')}save()}
 function dropSugar(from){setTimeout(()=>SFX.play('tap'),600);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const tg=[$('qn'),$('mjar')].find(e=>e&&e.offsetParent!==null);if(!tg)return;const t=tg.getBoundingClientRect(),s=from.getBoundingClientRect();
  const c=document.createElement('div');c.className='drop sugar';c.style.left=(s.left+s.width/2-9)+'px';c.style.top=(s.top+s.height/2-9)+'px';document.body.appendChild(c);
@@ -1746,8 +1755,12 @@ function decide(ok){
  el.classList.add('fly');el.style.transform=`translateX(${ok?140:-140}%) rotate(${ok?18:-18}deg)`;el.style.opacity=0;
  setTimeout(()=>{busy=false;mark(ok,isNew)},330);
 }
+function goalDone(){if(document.body.dataset.view!=='cards')return;SFX.play('ok');const dm=DM(),g=dayNo()%2,sy=nextStory(),gr=nextGrammar();
+ const m=bkModal(`<div class="gdone"><div class="gdi">🎉</div><h3>ครบ 10 คำใหม่ของวันนี้แล้ว!</h3><p>เก่งมาก ภารกิจคำศัพท์เสร็จแล้ว ${g?(dm.g?'':'ต่อด้วยแกรมม่าสั้น ๆ ไหม?'):(dm.s?'':'ไปอ่านนิทานต่อไหม?')}</p>
+ <div class="acts"><button class="btn" data-x>เรียนคำต่อ</button>${g?(dm.g?'':`<button class="btn pri" data-gd="g">✎ ${esc(gr.title)} →</button>`):(dm.s?'':`<button class="btn pri" data-gd="s">❝ ${esc(sy.title)} →</button>`)}<a class="btn" href="#home" data-x>กลับหน้าแรก</a></div></div>`);
+ m.querySelector('[data-gd]')?.addEventListener('click',e=>{m.remove();if(e.currentTarget.dataset.gd==='s'){curStory=sy.id;SQ=null;SQP='read';SQY=0;st.sl=sy.level;location.hash='stories'}else{T=null;curG=gr.id;location.hash='grammar'}})}
 function mark(ok,isNew){
- const d=MAIN.d,S0=SR()[d.w],dm=DM();if(st.known[d.w]&&S0&&S0.d<=today())dm.rev=(dm.rev||0)+1;else if(isNew??(!st.known[d.w]&&!SUG()[d.w]))dm.neu=(dm.neu||0)+1;srsHit(d.w,ok);if(!ok){forget(d.w);setKnown(d,false)}
+ const d=MAIN.d,S0=SR()[d.w],dm=DM();if(st.known[d.w]&&S0&&S0.d<=today())dm.rev=(dm.rev||0)+1;else if(isNew??(!st.known[d.w]&&!SUG()[d.w])){dm.neu=(dm.neu||0)+1;if(dm.neu===10)setTimeout(goalDone,450)}srsHit(d.w,ok);if(!ok){forget(d.w);setKnown(d,false)}
  st.streak=ok?st.streak+1:0;if(st.day!==today()){st.day=today();st.dayN=0}st.dayN++;practiced();save();
  if(st.f!=='all'){const n0=list.length;build('\u0000',pos);if(list.length>1&&list[pos]?.w===d.w){pos=(pos+1)%list.length;show()}MAIN.root.classList.add('enter');if(st.f==='learn'&&n0&&dueKnown().length===0&&S0&&S0.d<=today()&&st.known[d.w])toast('🎉 ทบทวนคำที่ถึงรอบครบแล้ว ต่อด้วยคำใหม่');return}
  pos=(pos+1)%list.length;show(true);
@@ -1782,7 +1795,7 @@ function quickHTML(d){
  ${QCTX?`<div class="qsec qctx"><h4>ในเรื่องนี้</h4><p>${QCTX.html}</p>${QCTX.sent?`<button class="btn" data-sent="${esc(QCTX.sent)}" data-say="${esc(QCTX.say)}">${SPK}ฟังประโยค</button>`:''}</div>`:''}
  ${ex>=0?`<div class="qsec"><h4>ตัวอย่าง</h4><p class="qex">${esc(d.d[ex][3])}</p><button class="btn" data-qa="ex" data-j="${ex}">${SPK}ฟังตัวอย่าง</button></div>`:''}`;
 }
-function renderQuick(){const d=POP.d;if(!d)return;$('qbody').innerHTML=quickHTML(d);$('pyes').textContent=st.known[d.w]?'✓ อยู่ในโหลแล้ว · กดเพื่อเอาออก':SUG()[d.w]?'📝 รอทบทวน · กดเพื่อเอาออก':'จำได้แล้ว';$('pyes').classList.toggle('on',!!(st.known[d.w]||SUG()[d.w]))}
+function renderQuick(){const d=POP.d;if(!d)return;$('qbody').innerHTML=quickHTML(d);$('pyes').textContent=st.known[d.w]?'✓ อยู่ในโหลแล้ว · กดเพื่อเอาออก':SUG()[d.w]?'📝 รอสอบ · กดเพื่อเอาออก':'จำได้แล้ว';$('pyes').classList.toggle('on',!!(st.known[d.w]||SUG()[d.w]))}
 function openPop(w,from){loadPics();
  const d=BYW[w];if(!d)return;lastFocus=from||document.activeElement;
  POP.d=d;qsel=-1;QCTX=ctxOf(from);pre(wk(),d.i);
@@ -2035,7 +2048,11 @@ function celebrate(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').ma
 const IRR={went:'go',gone:'go',was:'be',were:'be',is:'be',am:'be',are:'be',been:'be',being:'be',had:'have',has:'have',did:'do',does:'do',done:'do',saw:'see',seen:'see',took:'take',taken:'take',got:'get',made:'make',said:'say',told:'tell',felt:'feel',ran:'run',bought:'buy',taught:'teach',found:'find',thought:'think',came:'come',gave:'give',knew:'know',known:'know',left:'leave',grew:'grow',grown:'grow',ate:'eat',eaten:'eat',wrote:'write',written:'write',children:'child',better:'good',best:'good',worse:'bad',worst:'bad',began:'begin',stolen:'steal',stole:'steal',won:'win',heard:'hear',kept:'keep',met:'meet',slept:'sleep',sold:'sell',spoke:'speak',spoken:'speak',stood:'stand',understood:'understand',paid:'pay',brought:'bring',caught:'catch',chose:'choose',drove:'drive',fell:'fall',forgot:'forget',forgotten:'forget',held:'hold',lost:'lose',meant:'mean',sent:'send',sat:'sit',built:'build',men:'man',women:'woman',feet:'foot',teeth:'tooth',"i'm":'i',"i'll":'i',"you're":'you',"it's":'it',"don't":'do',"doesn't":'do',"didn't":'do',"isn't":'be',"aren't":'be',"wasn't":'be',"weren't":'be',"won't":'will',"can't":'can',"mustn't":'must',"hasn't":'have',"haven't":'have',"we're":'we',"they're":'they',"he's":'he',"she's":'she',"that's":'that',"what's":'what',"let's":'let',further:'far',me:'i',him:'he',us:'we',them:'they'};
 const LR=[[/ies$/,'y'],[/es$/,''],[/s$/,''],[/ied$/,'y'],[/ed$/,''],[/ed$/,'e'],[/(.)\1ed$/,'$1'],[/ing$/,''],[/ing$/,'e'],[/(.)\1ing$/,'$1'],[/ier$/,'y'],[/iest$/,'y'],[/er$/,''],[/est$/,''],[/er$/,'e'],[/est$/,'e'],[/(.)\1er$/,'$1'],[/(.)\1est$/,'$1'],[/ily$/,'y'],[/ly$/,''],[/ally$/,'al']];
 function lem(w0){const w=w0.toLowerCase().replace(/’/g,"'");if(BYW[w])return w;if(IRR[w]&&BYW[IRR[w]])return IRR[w];const b=w.replace(/'s$/,'');if(BYW[b])return b;for(const [r,s] of LR)if(r.test(b)){const x=b.replace(r,s);if(BYW[x])return x}return null}
-function linkify(text){return text.split(/([A-Za-zÀ-ÿ]+(?:['’][a-z]+)?)/).map((p,i)=>{if(i%2===0)return esc(p);const l=lem(p);return l?`<button class="wd${st.known[l]?' k':''}" data-pop="${esc(l)}">${esc(p)}</button>`:esc(p)}).join('')}
+function linkify(text){const P=text.split(/([A-Za-zÀ-ÿ]+(?:['’][a-z]+)?)/);let out='';
+ for(let i=0;i<P.length;i++){const p=P[i];if(i%2===0){out+=esc(p);continue}const l=lem(p);if(!l){out+=esc(p);continue}
+  const nx=P[i+1]||'',m=nx.match(/^[.,!?;:'"’”)…]+/),tail=m?m[0]:'';if(tail)P[i+1]=nx.slice(tail.length);
+  const b=`<button class="wd${st.known[l]?' k':''}" data-pop="${esc(l)}">${esc(p)}</button>`;out+=tail?`<span class="nw">${b}${esc(tail)}</span>`:b}
+ return out}
 function playStory(){
  const s=C.stories.find(x=>x.id===curStory);if(!s)return;const run=++playing;const q=[];s.paras.forEach((p,pi)=>p.en.forEach((t,si)=>q.push([pi,si,t])));let n=0;
  const next=()=>{document.querySelectorAll('.sent.now').forEach(e=>e.classList.remove('now'));if(run!==playing||n>=q.length)return;const [pi,si,t]=q[n++];const el=$(`s-${pi}-${si}`);el?.classList.add('now');el?.scrollIntoView({block:'center',behavior:'smooth'});
@@ -2447,7 +2464,14 @@ function practiced(){const t=today();if(st.pd===t)return;const y=new Date();y.se
 function markDay(k){DM()[k]=1;practiced();save()}
 function wod(){const pool=DATA.filter(d=>hasPic(d.w));if(!pool.length)return DATA[0];let h=0;for(const ch of today())h=(h*31+ch.charCodeAt(0))>>>0;return pool[h%pool.length]}
 function nextGrammar(){const s=SK().g;const order=LVL.flatMap(l=>C.grammar.filter(g=>g.level===l));return order.find(g=>s[g.id]==null)||order.filter(g=>s[g.id]<90).sort((a,b)=>s[a.id]-s[b.id])[0]||order[Math.floor(Math.random()*order.length)]}
-function nextStory(){const R=SK().r,lv=LVL.includes(st.sl)?st.sl:'A1';const order=[...C.stories.filter(s=>s.level===lv),...C.stories.filter(s=>s.level!==lv)];return order.find(s=>R[s.id]==null)||order[0]}
+const FUNCP=new Set(['determiner','pronoun','preposition','conjunction','indefinite article','definite article','auxiliary verb','modal verb','number','ordinal number','exclamation']);
+const BASIC0=new Set(['be','have','do','not','yes','no','there','here','very','too','also','so','then','now','when','where','what','who','how','why']);
+const basicW=w=>{const d=BYW[w];return BASIC0.has(w)||!!(d&&d.l==='A1'&&d.d.length&&d.d.every(x=>FUNCP.has(x[0])))};
+const SWC={};function storyWords(s){if(SWC[s.id])return SWC[s.id];const ws=new Set();s.paras.forEach(p=>p.en.forEach(t=>(t.match(/[A-Za-z]+(?:'[a-z]+)?/g)||[]).forEach(w=>{const l=lem(w);l&&ws.add(l)})));return SWC[s.id]=[...ws]}
+const storyKnown=s=>{const ws=storyWords(s);return ws.length?ws.filter(w=>st.known[w]||basicW(w)).length/ws.length:0};
+function nextStory(){const R=SK().r,lv=LVL.includes(st.sl)?st.sl:'A1';const fresh=C.stories.filter(s=>R[s.id]==null);const same=fresh.filter(s=>s.level===lv);const pool=same.length?same:fresh.length?fresh:C.stories;return [...pool].sort((a,b)=>storyKnown(b)-storyKnown(a))[0]}
+function nextGrammar(){const G=SK().g||{},lv=LVL.includes(st.sl)?st.sl:'A1';const todo=C.grammar.filter(g=>G[g.id]==null);return todo.find(g=>g.level===lv)||todo[0]||C.grammar[0]}
+const dayNo=()=>Math.floor(new Date(today()+'T00:00:00').getTime()/864e5);
 function oldHomeView(){
  const n=knownList().length,dm=DM(),g=nextGrammar(),sy=nextStory(),d=wod(),S=skills(),weak=S.filter(s=>s.has).sort((a,b)=>a.v-b.v)[0],todo=S.find(s=>!s.has);
  const cardsN=Math.min(10,st.day===today()?st.dayN:0);
@@ -2554,7 +2578,7 @@ function storiesView(){
  const list=C.stories.filter(s=>s.level===st.sl),R=SK().r;
  $('stx').innerHTML=`<h2 class="sec">นิทาน · บทความ</h2><p class="lead">เลือกระดับก่อน ยิ่งระดับสูง ศัพท์ยิ่งยาก และคำถามจะให้ตีความมากขึ้น อ่านจบแล้วตอบคำถามท้ายเรื่อง (ปรนัย 5 ข้อ · เขียน 2 ข้อ)</p>
  <div class="slv" role="group" aria-label="เลือกระดับ">${LVL.map(l=>`<button data-sl="${l}" aria-pressed="${st.sl===l}" style="--lc:${LCOL[l]}"><b>${l}</b><span>${LVDESC[l][0]}</span><small>${LVDESC[l][1]}</small></button>`).join('')}</div>
- <div class="slist">${list.map(s=>{const ws=new Set();s.paras.forEach(p=>p.en.forEach(t=>(t.match(/[A-Za-z]+(?:'[a-z]+)?/g)||[]).forEach(w=>{const l=lem(w);l&&ws.add(l)})));const k=[...ws].filter(w=>st.known[w]).length;
+ <div class="slist">${list.map(s=>{const ws=new Set();s.paras.forEach(p=>p.en.forEach(t=>(t.match(/[A-Za-z]+(?:'[a-z]+)?/g)||[]).forEach(w=>{const l=lem(w);l&&ws.add(l)})));const k=[...ws].filter(w=>st.known[w]||basicW(w)).length;
   return `<button class="scard" data-story="${s.id}"><span class="lv ${s.level}" style="align-self:flex-start">${s.level}</span><b>${esc(s.title)}</b><span>${esc(s.th)}</span><div class="meta"><span>${s.paras.reduce((a,p)=>a+p.en.length,0)} ประโยค · ${storyWC(s)} คำ · ~${Math.max(1,Math.round(storyWC(s)/80))} นาที</span><span>รู้แล้ว ${k}/${ws.size} คำ</span>${R[s.id]!=null?`<span class="done">ตอบถูก ${R[s.id]}%</span>`:''}</div></button>`}).join('')}</div>`;
 }
 let SQ=null,SQP='read',SQY=0;// SQ = saved answers {id, mc:[pick|null], w:[{txt,score,fb}]}; SQP = 'read' | 'q'
@@ -3076,7 +3100,7 @@ function petView(){
   ${PTEST()?'':`<div class="pzoo2"><div class="pzh"><b>สัตว์ของฉัน</b><small id="pzh">${zooHead()}</small></div><div class="pstrip" id="pslots">${stripHTML()}</div></div>`}
   <div class="pacts" id="pacts">${actsHTML()}</div>
   <div class="pbag"><div class="pbh"><b>ถุงลูกอม <span id="pbn" class="${candyN()<0?'neg':''}">${candyN()}</span> เม็ด</b><a href="#cards" class="btn">ฝึกการ์ด →</a></div>
-   ${sugN()?`<div class="psug"><span>📝 คำรอทบทวน <b>${sugN()}</b>/${AUTO_N} คำ</span><button class="btn pri" id="psugt">ทบทวนเลย →</button></div>`:''}
+   ${sugN()?`<div class="psug"><span>📝 คำรอสอบ <b>${sugN()}</b>/${AUTO_N} คำ <small>(ครบ ${AUTO_N} ต้องสอบก่อนเรียนต่อ)</small></span><button class="btn pri" id="psugt">สอบเลย →</button></div>`:''}
    <div class="pfeed" id="pfeed">${feedBtns()}</div>
    <div class="pcandies" id="pcandies">${candyHTML(bag)}</div>
    <p class="pnote">กด "จำได้" ในแฟลชการ์ด ได้ลูกอมทันทีคำละ 1 เม็ด · ครบ 30 คำต้องทบทวน ตอบผิดข้อละ −3 เม็ด (ข้อสอบ 10 ข้อแทนคำ 30 คำ · ติดลบได้) และคำนั้นกลับไปเป็น "ยังไม่จำ" · ทำแบบทดสอบอื่น ๆ ได้ลูกอมตามคะแนน · ถุงลูกอม = ลูกอมที่เหลือใช้ ให้กินหรือซื้อของแล้วจะลดลง ส่วน "โหลคำที่จำได้" นับทุกคำที่เคยสอบผ่าน · แต่ละเม็ดมีคำศัพท์ที่ฝึกไว้ สัตว์เลี้ยงจะพูดคำนั้นตอนกิน</p></div>
@@ -3088,13 +3112,13 @@ function petView(){
 }
 /* pet page extras live in a slide-up sheet, opened from small buttons */
 function actsHTML(){const id=PET().cur,q=CUR(),A=ANIMS[id],op=q.fed||PTEST()?sigOpen(id,q).length:0,W=wearOf(id).length;
- const B=[['pose','🎬','ท่าทาง',`${op}/5`],['face','👑','หัวไอดอล',faceOK(id)?(st.face?.[id]&&faceOn(id)?'ใส่อยู่':''):'—'],['shop','🛍️','ร้านของแต่ง',W?`ใส่ ${W}`:''],['jar','🫙','คำที่จำได้',String(knownList().length)]];
+ const B=[['pose','🎬','ท่าทาง',`${op}/5`],['face','👑','หัวไอดอล',faceOK(id)?(st.face?.[id]&&faceOn(id)?'ใส่อยู่':''):'—'],['shop','🛍️','ร้านของแต่ง',W?`ใส่ ${W}`:''],['jar','🍯','คำที่จำได้',String(knownList().length)]];
  return B.map(([k,i,t,n])=>`<button class="pact" data-sheet="${k}"><span>${i}</span><b>${t}</b>${n?`<small>${n}</small>`:''}</button>`).join('')}
 function stripHTML(){const p=PET();return PORD.map(id=>{const P=PETS[id],q=p.P[id]||(PTEST()?TQ(id):null),on=p.cur===id;
  if(!q)return `<button class="pchip lock" data-pslot="${id}" aria-label="${P.th} ล็อกอยู่ ต้องให้ลูกอมรวม ${P.need} เม็ด">${sprHTML(id,0,'mini sil')}<small>🔒 ${Math.min(p.tot,P.need)}/${P.need}</small></button>`;
  return `<button class="pchip${on?' on':''}" data-pslot="${id}" aria-pressed="${on}" aria-label="${esc(q.name)} ${P.th}">${q.fed||PTEST()?sprHTML(id,P.f[MOODF[petMood(q)]],'mini'):`<span class="mini">${eggSVG(id)}</span>`}<small>${esc(q.name)}</small></button>`}).join('')}
 let SHEET=null;
-const SHT={pose:'🎬 ท่าทาง',face:'👑 หัวไอดอล',shop:'🛍️ ร้านของแต่ง',jar:'🫙 คำที่จำได้'};
+const SHT={pose:'🎬 ท่าทาง',face:'👑 หัวไอดอล',shop:'🛍️ ร้านของแต่ง',jar:'🍯 คำที่จำได้'};
 function sheetOpen(k){SHEET=k;let m=$('psheet');if(!m){m=document.createElement('div');m.id='psheet';m.className='psh';m.innerHTML='<div class="pshbg" data-shx></div><div class="pshp" role="dialog" aria-modal="true"><div class="pshgr"></div><div class="pshhd"><b></b><button class="pshx" data-shx aria-label="ปิด">✕</button></div><div class="pshb"></div></div>';document.body.appendChild(m);
   m.addEventListener('click',e=>{if(e.target.closest('[data-shx]'))sheetClose()});
   let y0=null;const hd=m.querySelector('.pshgr');hd.addEventListener('pointerdown',e=>{y0=e.clientY;hd.setPointerCapture(e.pointerId)});hd.addEventListener('pointerup',e=>{if(y0!=null&&e.clientY-y0>40)sheetClose();y0=null})}
@@ -3199,6 +3223,7 @@ function homeView(){
  const M=[
   {skip:revGoal===0,ok:rev>=revGoal,t:revGoal?`ทบทวน ${revGoal} คำ`:'ทบทวนคำที่ถึงรอบ',s:revGoal?`วันนี้ ${rev}/${revGoal} คำ`:'วันนี้ยังไม่มีคำถึงรอบ',c:'#7048e8',i:'🔁',a:'href="#cards" data-learn="1"',p:revGoal?rev/revGoal:null},
   {ok:neu>=10,t:'ฝึกคำใหม่ 10 คำ',s:`วันนี้ ${neu}/10 คำ`,c:'#1971c2',i:'⇄',a:'href="#cards" data-learn="1"',p:neu/10},
+  dayNo()%2?(()=>{const g=nextGrammar();return {ok:!!dm.g,t:'ฝึกแกรมม่า 1 หัวข้อ',s:`${g.title} · ${g.th} · ทำแบบทดสอบท้ายบท`,c:'#2b8a3e',i:'✎',a:`href="#grammar" data-g="${g.id}" data-goto="grammar"`}})():
   {ok:!!dm.s,t:'อ่านนิทาน 1 เรื่อง',s:`${sy.title} · ระดับ ${sy.level} · ตอบคำถามท้ายเรื่อง`,c:'#e67700',i:'❝',a:`href="#stories" data-story="${sy.id}" data-goto="stories"`}].filter(m=>!m.skip);
  const done=M.filter(m=>m.ok).length;
  $('hmx').innerHTML=`${st.intro?'':`<div class="intro" id="intro"><h2>ยินดีต้อนรับ! 👋</h2><ol>
@@ -3210,7 +3235,7 @@ function homeView(){
   <div class="ring" style="--p:${done/M.length*100}"><b>${done}/${M.length}</b><small>เสร็จแล้ว</small></div></div>
   <div class="msn">${M.map(m=>`<a class="mi${m.ok?' ok':''}" ${m.a} style="--hc:${m.c}"><span class="chk">${m.ok?'✓':m.i}</span><span class="hb"><b>${esc(m.t)}</b><span>${esc(m.s)}</span>${m.p!=null&&!m.ok?`<i class="mp"><b style="width:${m.p*100}%"></b></i>`:''}</span><em>${m.ok?'เสร็จแล้ว':'เริ่ม →'}</em></a>`).join('')}</div>
   <div class="hstart"><a class="btn pri big" href="#cards" data-learn="1">เริ่มเรียน →</a><span>${nw?`เรียนต่อที่คำว่า <b>${esc(nw)}</b>`:'เรียนครบทุกคำในระดับที่เลือกแล้ว'}${due?` · มีคำถึงรอบทบทวน ${due} คำ (ขึ้นก่อน)`:''}</span><a class="hph" href="#phonics">อ่านภาษาอังกฤษยังไม่คล่อง? เริ่มที่ฝึกออกเสียงก่อน →</a></div>
-  ${qn?`<div class="hq${qn>=AUTO_N?' lock':''}">${qn>=AUTO_N?'🔒':'📝'} คำรอทบทวน <b>${qn}</b>/${AUTO_N} คำ <button class="btn sm" data-qzsug="1">ทบทวนเลย</button></div>`:''}
+  ${qn?`<div class="hq${qn>=AUTO_N?' lock':''}">${qn>=AUTO_N?'🔒':'📝'} คำรอสอบ <b>${qn}</b>/${AUTO_N} คำ <small>(ครบ ${AUTO_N} ต้องสอบก่อนเรียนต่อ)</small> <button class="btn sm" data-qzsug="1">สอบเลย</button></div>`:''}
   ${st.pdn?`<p class="pstreak">🔥 ฝึกต่อเนื่อง <b>${st.pdn}</b> วัน</p>`:''}</div>
  <a class="hcard hpet" href="#pet"><span class="hpspr">${q.fed?sprHTML(p.cur,PETS[p.cur].f.idle,'mini'):eggSVG(p.cur)}</span><div><small>สัตว์เลี้ยงของฉัน</small><b>${esc(q.name)}</b><span>🍬 ${p.bag.length} เม็ด · ${q.fed?`กินไปแล้ว ${q.fed} เม็ด`:'ยังเป็นไข่ ให้ลูกอม 1 เม็ดเพื่อฟัก'}</span><span class="hl">ไปหาสัตว์เลี้ยง →</span></div></a>
  <h3 class="sec2">ระดับภาษาอังกฤษของฉัน (CEFR)</h3><div id="cefr">${cefrResult()}</div><details class="hprog"><summary>ความคืบหน้าการฝึกในแอป</summary><div id="radar"></div></details></div>`;
@@ -3359,7 +3384,7 @@ function quizAuto(){const it=QV?.items[QV.i];if(!it||QV.pick!==null)return;if(it
 function quizView(){$('qzsub').innerHTML=subnav('quiz');if(QV)return quizRender();quizSetup()}
 function quizSetup(){const q=QZST(),dw=dueWords(),dS=new Set(dw),dn=dw.length,knA=Object.keys(st.known).filter(w=>BYW[w]&&!dS.has(w)),kn=knA.length,nwA=DATA.filter(d=>st.lv.includes(d.l)&&!st.known[d.w]).map(d=>d.w),nw=nwA.length,cnt={auto:new Set([...dw,...knA,...nwA]).size,due:dn,known:kn,new:nw},last=(SK().vq||[]).slice(-5);
  $('qzx').innerHTML=`<h2 class="sec">ทดสอบคำศัพท์</h2><p class="lead">ทดสอบว่าจำได้จริงไหม ตอบถูกคำนั้นจะเว้นรอบทบทวนนานขึ้น ตอบผิดจะกลับมาให้ทบทวนวันนี้</p>
- ${sugN()?`<div class="qzdue qzsug">📝 คำรอทบทวน <b>${sugN()}</b>/${AUTO_N} คำ <button class="btn sm pri" data-qzsug="1">ทบทวนเลย</button></div>`:''}
+ ${sugN()?`<div class="qzdue qzsug">📝 คำรอสอบ <b>${sugN()}</b>/${AUTO_N} คำ <small>(ครบ ${AUTO_N} ต้องสอบก่อนเรียนต่อ)</small> <button class="btn sm pri" data-qzsug="1">สอบเลย</button></div>`:''}
  ${dn?`<div class="qzdue">🔁 วันนี้มี <b>${dn}</b> คำถึงรอบทบทวน <button class="btn sm" data-qzgo="due">ทดสอบคำที่ถึงรอบเลย</button></div>`:''}
  <div class="qzset"><h4>เลือกคำจาก</h4><div class="qopts">${Object.keys(QSRC).map(k=>`<button class="qopt" data-qzsrc="${k}" aria-pressed="${q.src===k}" ${cnt[k]?'':'disabled'}><b>${QSRC[k]}</b><small>${cnt[k]} คำ${k==='new'?' · ระดับ '+st.lv.join(', '):''}</small></button>`).join('')}</div>
  <h4>รูปแบบคำถาม</h4><div class="qopts">${Object.keys(QTYPES).map(k=>`<button class="qopt" data-qztype="${k}" aria-pressed="${q.type===k}"><b>${{mix:'🎲',listen:'🔊',en2th:'👀',th2en:'⌨️',cloze:'✏️'}[k]} ${QTYPES[k]}</b></button>`).join('')}</div>
@@ -3378,7 +3403,7 @@ function quizRender(){const Q=QV,box=$('qzx');if(!Q)return quizSetup();
  const head=`<div class="qzhead"><button class="back-l" data-qzquit="1">← ออก</button><span>${Q.sug?`📝 ทบทวนคำที่จำได้ · `:Q.retry?'ฝึกซ้ำข้อที่ผิด · ':''}ข้อ ${Q.i+1}/${Q.items.length}</span><span class="qzsc">✓ ${Q.right}</span></div><div class="prog"><i style="width:${Q.i/Q.items.length*100}%"></i></div>`;
  const pos=d.t?.[0]?.[0],posT=pos?`<span class="qpos">${esc(POSTH[pos]||pos)}</span>`:'';
  let prompt='',body='';
- if(it.k==='listen')prompt=`<div class="qk">🔊 ฟังแล้วเลือกความหมาย</div><button class="qplay" data-qsay="${esc(it.w)}" aria-label="ฟังอีกครั้ง">${SPK}<span>ฟังอีกครั้ง</span></button>${done?`<div class="qword">${esc(it.w)}</div>`:''}`;
+ if(it.k==='listen')prompt=`<div class="qk">🔊 ฟังแล้วเลือกความหมาย</div><button class="qplay" data-qsay="${esc(it.w)}" aria-label="ฟังอีกครั้ง">${SPK}<span>ฟังอีกครั้ง</span></button>${done?`<div class="qword">${esc(it.w)}</div>`:'<button class="qmute" data-qmute="1">🔇 ตอนนี้ฟังไม่ได้</button>'}`;
  if(it.k==='en2th')prompt=`<div class="qk">👀 คำนี้แปลว่าอะไร</div><div class="qword">${esc(it.w)} <button class="qmini" data-qsay="${esc(it.w)}" aria-label="ฟัง">${SPK}</button></div>${posT}`;
  if(it.k==='cloze')prompt=`<div class="qk">✏️ เลือกคำที่เติมในช่องว่างได้ถูกต้อง</div><p class="qsent">${esc(it.s).replace('_____','<u>'+(done?esc(it.w):'&nbsp;'.repeat(10))+'</u>')}</p>${done?`<small class="qth">${esc(thOf(d))}</small>`:''}`;
  if(it.k==='th2enm')prompt=`<div class="qk">🧠 คำนี้ภาษาอังกฤษคือคำไหน</div><div class="qthai">${esc(thOf(d))}</div>${posT}`;
@@ -3406,7 +3431,7 @@ function quizDone(){if(QV.sug)return sugDone();const Q=QV,n=Q.items.length,p=pct
  if(p>=80)celebrate($('qzx').querySelector('.qres'))}
 const SUG_MAX=10;
 function sugStart(){$('clock')?.remove();const S=SUG(),W=Object.keys(S).filter(w=>BYW[w]);
- if(!W.length){toast('ยังไม่มีคำรอทบทวน · กด "จำได้" ในแฟลชการ์ดก่อนนะ');return}
+ if(!W.length){toast('ยังไม่มีคำรอสอบ · กด "จำได้" ในแฟลชการ์ดก่อนนะ');return}
  const A=shuffle(W).slice(0,REV_Q),items=A.map((w,i)=>{if(i%3===2){const it=qMake(w,'cloze');return it.k==='cloze'?it:qMake(w,'th2enm')}return qMake(w,i%3?'listen':'en2th')});
  QV={items,i:0,right:0,wrong:[],pick:null,typed:null,retry:false,hint:0,sug:{words:W,asked:A,bad:{},pen:0,k:revPen(W.length)}};
  if(location.hash!=='#quiz')location.hash='quiz';else quizRender();scrollTo(0,0);quizAuto()}
@@ -3432,6 +3457,7 @@ function quizClick(t){const D=t.dataset,q=QZST();
  if(D.qznext){QV.i++;QV.pick=null;QV.typed=null;QV.sel=null;QV.hint=0;quizRender();quizAuto();return true}
  if(D.qzretry){const W=[...new Set(QV.wrong)];quizStart(shuffle(W),1);return true}
  if(D.qzagain){const w=qPool(q.src,q.n);if(!w.length){QV=null;quizSetup();return true}quizStart(w);return true}
+ if(D.qmute){if(QV){QV.items.forEach((x,j)=>{if(j>=QV.i&&x.k==='listen')x.k='en2th'});stop();quizRender();toast('เปลี่ยนเป็นอ่านคำแทนการฟังแล้ว ไม่หักลูกอม')}return true}
  if(D.qzquit){QV=null;quizSetup();scrollTo(0,0);return true}
  return false}
 document.addEventListener('keydown',e=>{if(!QV||$('v-quiz').hidden||e.metaKey||e.ctrlKey||e.altKey)return;const it=QV.items[QV.i];if(!it)return;
@@ -3446,7 +3472,7 @@ async function load(){
  const res=await fetch('words.json');const rd=res.body?.getReader();let txt='';
  if(rd){const dec=new TextDecoder();let got=0;for(;;){const {done,value}=await rd.read();if(done)break;got+=value.length;txt+=dec.decode(value,{stream:true});$('load').textContent=`กำลังโหลดคำศัพท์… ${(got/1024).toFixed(0)} KB`}txt+=dec.decode()}
  else txt=await res.text();
- DATA=JSON.parse(txt);DATA.forEach((d,i)=>{d.i=i;BYW[d.w]=d});
+ DATA=JSON.parse(txt);DATA.forEach((d,i)=>{d.i=i;BYW[d.w]=d;d.pr.forEach(p=>p.seg?.forEach(x=>{if(x[2]==='vother'&&(x[1]==='j'||x[1]==='w'))x[2]='glide'}))});
  DATA.forEach(d=>{const sg=d.pr[0]?.seg;if(sg)sg.forEach(s=>{if(s[2]==='sep'||s[2]==='cons')return;const k=s[0].toLowerCase()+'|'+s[1]+'|'+s[2];(IDX[k]||(IDX[k]=[])).push(d.w)})});
  $('load').hidden=true;
  MAIN=mk($('slot'));POP={d:null};bindCard(MAIN,true);
@@ -3713,9 +3739,14 @@ function ed3Open(tab){if(!faceOn(PET().cur)&&!st.face?.[PET().cur])return;ed3Clo
  m.addEventListener('input',e=>{const t=e.target.closest('[data-e3]');if(!t)return;const [g,k]=t.dataset.e3.split('.'),o=f3grp(F3(id),g);o[k]=t.type==='checkbox'?t.checked:+t.value;const em=$(`e3_${g}_${k}`);if(em)em.textContent=t.value;img3Apply(id);clearTimeout(ed3Open.t);ed3Open.t=setTimeout(save,400)});
  m.addEventListener('change',()=>save())}
 function ed3Close(){if(!ED3)return;ED3.I?.destroy();ED3.el.remove();ED3=null;save()}
+/* ---------- confirm before leaving a running quiz ---------- */
+let QXOK=0;
+document.addEventListener('click',e=>{const t=e.target.closest('.back-l[data-qzquit],.back-l[data-tback],.back-l[data-pqquit]');if(!t||QXOK)return;
+ e.stopImmediatePropagation();e.preventDefault();
+ const m=bkModal(`<h3>ออกจากแบบทดสอบ?</h3><p>ถ้าออกตอนนี้ รอบนี้จะไม่ถูกนับคะแนนและไม่ได้ลูกอม</p><div class="acts"><button class="btn pri" data-x>ทำต่อ</button><button class="btn" data-qxgo>ออก</button></div>`);
+ m.querySelector('[data-qxgo]').onclick=()=>{m.remove();QXOK=1;try{t.click()}finally{QXOK=0}}},true);
 load().catch(e=>{$('load').textContent='โหลดคำศัพท์ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง';console.error(e)});
 }
 </script>
 </body>
 </html>
-

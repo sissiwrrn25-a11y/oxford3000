@@ -1645,9 +1645,9 @@ const sugN=()=>Object.keys(SUG()).filter(w=>BYW[w]).length;
 const AUTO_N=30,REV_Q=10;const cardLocked=()=>sugN()>=AUTO_N;
 function addSugar(d,fromEl,auto){
  if(st.known[d.w]||SUG()[d.w])return false;if(cardLocked()){cardLockUI();return false}
- SUG()[d.w]=Date.now();save();fromEl&&dropSugar(fromEl);const n=sugN();setTimeout(sugBtn,650);
- if(n>=AUTO_N){toast(`🔒 จำได้ครบ ${AUTO_N} คำแล้ว! ทบทวนก่อนถึงจะเล่นแฟลชการ์ดต่อได้`);setTimeout(cardLockUI,700)}
- else toast(`📝 จำได้ ${n}/${AUTO_N} คำ · ครบ ${AUTO_N} ต้องทบทวนก่อนเล่นต่อ`);return true}
+ SUG()[d.w]=Date.now();{const p=PET();if((p.debt||0)>0)p.debt--;else p.bag.push(d.w)}save();setTimeout(miniJar,650);fromEl&&dropSugar(fromEl);const n=sugN();setTimeout(sugBtn,650);
+ if(n>=AUTO_N){toast(`🔒 จำได้ครบ ${AUTO_N} คำแล้ว! 🍬 +1 · ทบทวนก่อนถึงจะเล่นแฟลชการ์ดต่อได้`);setTimeout(cardLockUI,700)}
+ else toast(`🍬 +1 · จำได้ ${n}/${AUTO_N} คำ · ครบ ${AUTO_N} ต้องทบทวนก่อนเล่นต่อ`);return true}
 function cardLockUI(){let el=$('clock');const on=cardLocked()&&document.body.dataset.view==='cards';if(!on){el?.remove();return}
  if(!el){el=document.createElement('div');el.id='clock';el.className='clock';document.body.appendChild(el)}
  el.innerHTML=`<div class="clbox" role="dialog" aria-label="แฟลชการ์ดล็อกอยู่"><div class="clico">🔒</div><h3>จำได้ครบ ${sugN()} คำแล้ว!</h3><p>ทบทวนคำที่จำได้ก่อนถึงจะเล่นแฟลชการ์ดต่อได้ · ข้อสอบสั้น ๆ ${Math.min(REV_Q,sugN())} ข้อ</p><p class="clwarn">⚠️ ตอบผิดข้อละ −1 ลูกอม (ติดลบได้) และคำนั้นกลับไปเรียนใหม่</p><button class="btn pri big" data-qzsug="1">เริ่มทบทวน →</button><a class="btn" href="#home">ไว้ทีหลัง</a></div>`}
@@ -1661,7 +1661,7 @@ function dropSugar(from){setTimeout(()=>SFX.play('tap'),600);if(matchMedia('(pre
 function sugBtn(){const b=$('qn');if(b)b.textContent=sugN()}
 function setKnown(d,ok,fromEl){
  if(ok&&!st.known[d.w]){st.known[d.w]=Date.now();fromEl&&dropCandy(fromEl,d.l);if(!SR()[d.w])SR()[d.w]={b:1,d:dayAdd(1),t:Date.now()}}
- if(!ok){delete st.known[d.w];delete SUG()[d.w];setTimeout(sugBtn,0)}
+ if(!ok){delete st.known[d.w];if(SUG()[d.w]){delete SUG()[d.w];const p=PET(),i=p.bag.lastIndexOf(d.w);if(i>=0)p.bag.splice(i,1);else candyTake(1,true)}setTimeout(sugBtn,0)}
  save();setTimeout(miniJar,ok?650:0);
 }
 
@@ -2926,7 +2926,7 @@ function petView(){
   <div class="pbag"><div class="pbh"><b>ถุงลูกอม <span id="pbn" class="${candyN()<0?'neg':''}">${candyN()}</span> เม็ด</b><a href="#cards" class="btn">ฝึกการ์ด →</a></div>
    ${sugN()?`<div class="psug"><span>📝 คำรอทบทวน <b>${sugN()}</b>/${AUTO_N} คำ</span><button class="btn pri" id="psugt">ทบทวนเลย →</button></div>`:''}
    <div class="pcandies" id="pcandies">${candyHTML(bag)}</div>
-   <p class="pnote">กด "จำได้" ในแฟลชการ์ด แล้วสอบให้ผ่านเพื่อรับลูกอม · ได้ลูกอมเมื่อสอบผ่าน: ต้องตอบถูกครบ 2 รอบ (ความหมาย · เติมคำ) ถ้าพลาด ไม่หักลูกอม แต่คำนั้นกลับไปเป็น "ยังไม่จำ" · ถ้าทบทวนแล้วลืมคำที่เคยผ่าน หัก 1 เม็ด · ถุงลูกอม = ลูกอมที่เหลือใช้ ให้กินหรือซื้อของแล้วจะลดลง ส่วน "โหลคำที่จำได้" นับทุกคำที่เคยสอบผ่าน · แต่ละเม็ดมีคำศัพท์ที่ฝึกไว้ สัตว์เลี้ยงจะพูดคำนั้นตอนกิน</p></div>
+   <p class="pnote">กด "จำได้" ในแฟลชการ์ด ได้ลูกอมทันทีคำละ 1 เม็ด · ครบ 30 คำต้องทบทวน ตอบผิดข้อละ −1 เม็ด (ติดลบได้) และคำนั้นกลับไปเป็น "ยังไม่จำ" · ทำแบบทดสอบอื่น ๆ ได้ลูกอมตามคะแนน · ถุงลูกอม = ลูกอมที่เหลือใช้ ให้กินหรือซื้อของแล้วจะลดลง ส่วน "โหลคำที่จำได้" นับทุกคำที่เคยสอบผ่าน · แต่ละเม็ดมีคำศัพท์ที่ฝึกไว้ สัตว์เลี้ยงจะพูดคำนั้นตอนกิน</p></div>
   <div class="pgrow">${growHTML(q)}</div>
  </div>
  </div>`;
@@ -3026,8 +3026,8 @@ function homeView(){
   {ok:!!dm.s,t:'อ่านนิทาน 1 เรื่อง',s:`${sy.title} · ระดับ ${sy.level} · ตอบคำถามท้ายเรื่อง`,c:'#e67700',i:'❝',a:`href="#stories" data-story="${sy.id}" data-goto="stories"`}].filter(m=>!m.skip);
  const done=M.filter(m=>m.ok).length;
  $('hmx').innerHTML=`${st.intro?'':`<div class="intro" id="intro"><h2>ยินดีต้อนรับ! 👋</h2><ol>
-  <li><b>เรียน</b> · กด "เริ่มเรียน" แล้วปัดการ์ด รู้คำไหนกด "จำได้" · จำได้ครบ 30 คำ แฟลชการ์ดจะล็อกจนกว่าจะทบทวน (สั้น ๆ 10 ข้อ ตอบผิดข้อละ −1 ลูกอม ติดลบได้)</li>
-  <li><b>เก็บลูกอม</b> · ทำแบบทดสอบต่าง ๆ (แกรมม่า นิทาน หาที่ผิด ทดสอบคำศัพท์ วัดระดับ CEFR) ได้ลูกอมตามคะแนน · ทำซ้ำได้คะแนนสูงขึ้นจะได้ลูกอมเพิ่มตามส่วนต่าง</li>
+  <li><b>เรียน</b> · กด "เริ่มเรียน" แล้วปัดการ์ด รู้คำไหนกด "จำได้" ได้ลูกอมทันทีคำละ 1 เม็ด · จำได้ครบ 30 คำ แฟลชการ์ดจะล็อกจนกว่าจะทบทวน (สั้น ๆ 10 ข้อ ตอบผิดข้อละ −1 ลูกอม ติดลบได้)</li>
+  <li><b>เก็บลูกอม</b> · กด "จำได้" ในแฟลชการ์ด และทำแบบทดสอบต่าง ๆ (แกรมม่า นิทาน หาที่ผิด ทดสอบคำศัพท์ วัดระดับ CEFR) ได้ลูกอมตามคะแนน · ทำซ้ำได้คะแนนสูงขึ้นจะได้ลูกอมเพิ่มตามส่วนต่าง</li>
   <li><b>ใช้ลูกอม</b> · ให้สัตว์เลี้ยงกินจนโตและปลดล็อกตัวใหม่ ซื้อของแต่ง แปะหน้าคนบนหัวสัตว์ได้</li></ol>
   <button class="btn pri" data-intro="1">เข้าใจแล้ว เริ่มกันเลย</button></div>`}
  <div class="home3"><div class="today"><div class="tdh"><div><h2>ภารกิจวันนี้</h2><p>${done===M.length?'ทำครบทุกภารกิจแล้ว เก่งมาก! 🎉':`ทำให้ครบ ${M.length} อย่าง ใช้เวลาประมาณ ${M.length*5} นาที`}</p></div>

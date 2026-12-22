@@ -1201,6 +1201,33 @@ u.gap{min-width:4em}
 .sqsub span{color:var(--mute);font-size:14px}.sqsub .btn[disabled]{opacity:.45;cursor:not-allowed}
 .sqres{display:flex;flex-direction:column;gap:4px;margin:14px 0 22px;padding:14px 16px;border-radius:14px;background:light-dark(#ebfbee,#12301c);border:1px solid light-dark(#b2f2bb,#2b8a3e)}
 .sqres b{font:700 18px Lexend,sans-serif}.sqres span{font-size:14px;color:var(--mute)}
+/* ear training */
+.earw{max-width:760px;margin:0 auto}
+.earhd h3{margin:4px 0 6px;font-size:20px}.earhd p{margin:0 0 12px;color:var(--mute);line-height:1.6}
+.eargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0}
+.earc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.earc:hover{border-color:#0c8599;box-shadow:0 4px 14px #0c859922}.earc b{font-size:15px}.earc span{font-size:13px;color:var(--mute)}
+.earc em{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#eef2f6;color:var(--mute)}
+.earc em.hi{background:#d3f9d8;color:#2b8a3e}.earc em.mid{background:#fff3bf;color:#a66b00}.earc em.lo{background:#ffe3e3;color:#c92a2a}
+.ehow{background:#e3fafc;border:1px solid #99e9f2;border-radius:16px;padding:12px 16px;margin:8px 0 14px}.ehow b{color:#0b7285}.ehow p{margin:6px 0 0;line-height:1.6}
+.eh4{margin:14px 0 8px}.eh4 small{display:block;font-weight:400;color:var(--mute);font-size:12px;margin-top:2px}
+.epairs{display:flex;flex-direction:column;gap:8px}
+.epr{display:grid;grid-template-columns:1fr auto 1fr 48px;align-items:center;gap:8px}
+.ew{display:flex;flex-direction:column;align-items:center;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;font:inherit;color:inherit;min-height:52px}
+.ew b{font-size:18px}.ew small{color:var(--mute);font-family:'Noto Sans','Lexend',sans-serif}.ew:active{transform:scale(.97)}
+.evs{color:var(--mute);font-size:12px}
+.erb{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card,#fff);font-size:20px;cursor:pointer}.erb[aria-pressed=true]{background:#ffe3e3;border-color:#ff8787}
+.erec{background:#fff5f5;border:1px solid #ffc9c9;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ewsel{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ewsel button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:36px}.ewsel button[aria-pressed=true]{background:#fa5252;color:#fff;border-color:#fa5252}
+.eracts{display:flex;gap:6px;flex-wrap:wrap}.eracts .btn.bad{background:#fa5252;color:#fff;border-color:#fa5252}
+.erhint{color:var(--mute)}
+.eopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.eo{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px;border-radius:16px;border:2px solid var(--line);background:var(--card,#fff);font:inherit;color:inherit;cursor:pointer;position:relative;min-height:72px}
+.eo b{font-size:24px}.eo small{color:var(--mute)}.eo kbd{position:absolute;top:6px;left:8px;font-size:11px;color:var(--mute)}
+.eo.right{border-color:#40c057;background:#ebfbee}.eo.wrong{border-color:#fa5252;background:#fff5f5}.eo.dim{opacity:.55}
+.evline{margin-top:8px;font-size:13px;color:var(--mute)}.evt{background:#eef2f6;border-radius:999px;padding:2px 8px;font-weight:600;color:var(--ink)}
+.ecmp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.ecmp small{color:var(--mute)}
+@media (max-width:520px){.epr{grid-template-columns:1fr auto 1fr 44px;gap:5px}.erb{width:44px;height:44px}.ew b{font-size:16px}}
 
 </style>
 </head>
@@ -1212,8 +1239,9 @@ u.gap{min-width:4em}
   <nav class="tabs" id="tabs" aria-label="เมนูหลัก">
    <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg><span class="lg">หน้าแรก</span><span class="sm">หน้าแรก</span></a>
    <a href="#cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L9 5h2l5 14M6 14h8"/><path d="M17 9c2 1 3 3 3 5s-1 4-3 5"/></svg><span class="lg">ศัพท์</span><span class="sm">ศัพท์</span></a>
+   <a href="#phonics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3z"/><path d="M19 11a7 7 0 01-14 0M12 18v3"/></svg><span class="lg">ฝึกอ่าน</span><span class="sm">ฝึกอ่าน</span></a>
    <a href="#grammar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="2"/></svg><span class="lg">แกรมม่า</span><span class="sm">แกรมม่า</span></a>
-   <a href="#stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg><span class="lg">อ่าน</span><span class="sm">อ่าน</span></a>
+   <a href="#stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg><span class="lg">บทความ</span><span class="sm">บทความ</span></a>
    <a href="#pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-6 4-6 7a2 2 0 002 2c1.5 0 2.5-1 4-1s2.5 1 4 1a2 2 0 002-2c0-3-3-7-6-7z"/></svg><span class="lg">สัตว์เลี้ยง</span><span class="sm">สัตว์เลี้ยง</span></a>
   </nav>
  </div>
@@ -1228,7 +1256,7 @@ u.gap{min-width:4em}
 
   <section class="view" id="v-phonics" hidden>
    <div id="phsub"></div>
-   <h2 class="sec">โฟนิกส์พื้นฐาน</h2>
+   <h2 class="sec">ฝึกอ่าน ฝึกออกเสียง</h2>
    <nav class="phnav" id="phnav" aria-label="หมวดโฟนิกส์"></nav>
    <div id="phx"></div>
   </section>
@@ -1846,7 +1874,7 @@ function sayWord(w,rate,cb,keep){const d=BYW[w];if(d)sayW(d,rate,cb,keep);else s
 let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1600)}
 
 /* ---------- phonics sections ---------- */
-const PHSEC=()=>[...C.phonics.map(s=>({id:s.id,title:s.title,en:s.en,col:s.col,icon:s.icon})),{id:'build',title:'สร้างคำ',en:'Word builder',col:'#ff5a36',icon:'✦'},{id:'ptest',title:'แบบทดสอบเสียง',en:'Sound quiz',col:'#7048e8',icon:'🎯'}];
+const PHSEC=()=>[...C.phonics.map(s=>({id:s.id,title:s.title,en:s.en,col:s.col,icon:s.icon})),{id:'build',title:'สร้างคำ',en:'Word builder',col:'#ff5a36',icon:'✦'},{id:'ptest',title:'แบบทดสอบเสียง',en:'Sound quiz',col:'#7048e8',icon:'🎯'},{id:'ear',title:'ฝึกหูคู่เสียง',en:'Minimal pairs',col:'#0c8599',icon:'👂'}];
 function phNav(){
  const cur=st.phs||'vowel';
  $('phnav').innerHTML=PHSEC().map(s=>`<button data-phsec="${s.id}" aria-pressed="${cur===s.id}" style="--sc:${s.col}"><span class="ico">${esc(s.icon)}</span><span><b>${esc(s.title)}</b><small>${esc(s.en)}</small></span></button>`).join('');
@@ -1860,8 +1888,9 @@ function tileHTML(it){
 }
 const BL_IPA={bl:'bl',cl:'kl',fl:'fl',gl:'ɡl',pl:'pl',sl:'sl',br:'br',cr:'kr',dr:'dr',fr:'fr',gr:'ɡr',pr:'pr',tr:'tr',thr:'θr',sk:'sk',sm:'sm',sn:'sn',sp:'sp',st:'st',sw:'sw',tw:'tw',str:'str',spr:'spr',scr:'skr',spl:'spl',squ:'skw',nd:'nd',nt:'nt',mp:'mp',ft:'ft',lt:'lt',sk_:'sk',st_:'st',s_s:'s',s_z:'z',es:'ɪz',ed_t:'t',ed_d:'d',ed_id:'ɪd',ing:'ɪŋ',tion:'ʃən',le:'əl',er:'ə(r)'};
 function phonicsView(){
- phNav();const cur=st.phs||'vowel';$('phsub').innerHTML=subnav(cur==='build'?'build':'ph');
+ phNav();const cur=st.phs||'vowel';$('phsub').innerHTML='';
  if(cur==='build'){builderView();return}
+ if(cur==='ear'){earView();return}
  if(cur==='ptest'){PQ?pqRender():pqSetup();return}
  const S=C.phonics.find(s=>s.id===cur)||C.phonics[0];
  $('phx').innerHTML=`<div class="phhead" style="--sc:${S.col}"><span class="ico">${esc(S.icon)}</span><div><h3>${esc(S.title)} <small>${esc(S.en)}</small></h3><p>${esc(S.intro)}</p></div></div>
@@ -2073,7 +2102,7 @@ function playStory(){
 }
 
 /* ---------- routing ---------- */
-const VIEWS=['home','cards','phonics','quiz','grammar','errors','stories','pet','level'];const VALIAS={learn:'cards',jar:'pet'};const TABOF={phonics:'cards',quiz:'cards',errors:'grammar',level:'home'};
+const VIEWS=['home','cards','phonics','quiz','grammar','errors','stories','pet','level'];const VALIAS={learn:'cards',jar:'pet'};const TABOF={quiz:'cards',errors:'grammar',level:'home'};
 function route(){
  let v=location.hash.slice(1);v=VALIAS[v]||v;if(v&&!VIEWS.includes(v)&&document.body.dataset.view&&document.getElementById(v)){document.getElementById(v).scrollIntoView({block:'start'});return}if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;if(!['home','pet','grammar','errors'].includes(v)){loadAU();loadPics()}
  VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
@@ -2082,7 +2111,7 @@ function route(){
  setTimeout(()=>{try{cardLockUI()}catch(_){}},80);
  if(v==='phonics')phonicsView();
  if(v==='errors'){$('ersub').innerHTML=gsub('e');errorsView()}
- if(v==='cards'){$('cdsub').innerHTML=subnav('cards');if(st.f==='learn'&&MAIN)build(nextLearnWord())}
+ if(v==='cards'){$('cdsub').innerHTML='';if(st.f==='learn'&&MAIN)build(nextLearnWord())}
  if(v==='quiz')quizView();
  if(v==='level'){levelView();loadExt()}
  if(v==='home')homeView();
@@ -3773,6 +3802,106 @@ document.addEventListener('click',e=>{const t=e.target.closest('.back-l[data-qzq
  e.stopImmediatePropagation();e.preventDefault();
  const m=bkModal(`<h3>ออกจากแบบทดสอบ?</h3><p>ถ้าออกตอนนี้ รอบนี้จะไม่ถูกนับคะแนนและไม่ได้ลูกอม</p><div class="acts"><button class="btn pri" data-x>ทำต่อ</button><button class="btn" data-qxgo>ออก</button></div>`);
  m.querySelector('[data-qxgo]').onclick=()=>{m.remove();QXOK=1;try{t.click()}finally{QXOK=0}}},true);
+/* ---------- ear training: high-variability minimal pairs (HVPT) ---------- */
+const EARV=[['🇺🇸','หญิง'],['🇺🇸','ชาย'],['🇺🇸','หญิง 2'],['🇬🇧','หญิง'],['🇬🇧','ชาย'],['🇬🇧','หญิง 2']];
+const MPS=[{"id": "vw", "t": "/v/ กับ /w/", "tip": ["/v/ ฟันบนแตะริมฝีปากล่างเบา ๆ แล้วเป่าลมให้คอสั่น (แตะคอจะรู้สึกสั่น) ห้ามห่อปาก", "/w/ ห่อปากกลมแบบ \"ว\" ฟันไม่แตะปาก แล้วคลายปากออก", "ส่องกระจก: very ต้องเห็นฟันบนแตะปากล่าง wary ต้องเห็นปากกลม"], "p": [["vest", "west"], ["vine", "wine"], ["vet", "wet"], ["verse", "worse"], ["veal", "wheel"], ["vow", "wow"], ["vary", "wary"], ["vent", "went"]]}, {"id": "tht", "t": "/θ/ กับ /t/", "tip": ["/θ/ ปลายลิ้นแตะฟันบน (ยื่นออกมาเล็กน้อย) แล้วเป่าลมผ่านต่อเนื่อง ลากเสียงได้ยาว", "/t/ ปลายลิ้นแตะปุ่มเหงือกหลังฟันบน ปิดลมแล้วปล่อยทีเดียว เหมือน \"ท\"", "ท้ายคำ bath ต้องได้ยินลมเสียดต่อท้าย ส่วน bat หยุดสั้น"], "p": [["thin", "tin"], ["three", "tree"], ["thank", "tank"], ["thought", "taught"], ["bath", "bat"], ["both", "boat"], ["faith", "fate"], ["path", "pat"]]}, {"id": "ths", "t": "/θ/ กับ /s/", "tip": ["/θ/ เห็นปลายลิ้นอยู่ที่ฟัน ลมเบาและแบน", "/s/ ลิ้นอยู่หลังฟัน มองไม่เห็นลิ้น ฉีกยิ้มเล็กน้อย ลมแหลมคมแบบ \"ซ\"", "ส่องกระจก: think ต้องเห็นปลายลิ้น sink ต้องไม่เห็น"], "p": [["think", "sink"], ["thick", "sick"], ["thumb", "sum"], ["mouth", "mouse"], ["faith", "face"], ["path", "pass"], ["thing", "sing"], ["theme", "seem"]]}, {"id": "dhd", "t": "/ð/ กับ /d/", "tip": ["/ð/ ท่าเดียวกับ /θ/ (ลิ้นแตะฟัน) แต่คอสั่น ลากเสียงได้ เหมือนผึ้งบินที่ปลายลิ้น", "/d/ ปลายลิ้นแตะปุ่มเหงือก ปิดแล้วปล่อยทีเดียว เหมือน \"ด\"", "they ไม่ใช่ \"เด\" ต้องเริ่มจากลิ้นที่ฟัน"], "p": [["they", "day"], ["then", "den"], ["though", "dough"], ["there", "dare"], ["those", "doze"], ["breathe", "breed"], ["lather", "ladder"], ["worthy", "wordy"]]}, {"id": "rl", "t": "/r/ กับ /l/", "tip": ["/r/ ห่อปากเล็กน้อย ม้วนหรือดึงลิ้นถอยหลัง ปลายลิ้นไม่แตะอะไรเลย", "/l/ ปลายลิ้นแตะปุ่มเหงือกค้างไว้ ลมออกข้างลิ้น", "ในเสียงควบ grass/glass ต้องออกสองเสียงติดกัน ไม่แทรกสระ และไม่ตัดทิ้ง"], "p": [["rice", "lice"], ["right", "light"], ["road", "load"], ["rock", "lock"], ["wrong", "long"], ["grass", "glass"], ["fry", "fly"], ["pray", "play"]]}, {"id": "shch", "t": "/ʃ/ กับ /tʃ/", "tip": ["/ʃ/ ปากยื่น ลมไหลต่อเนื่อง ลากยาวได้ เหมือนเสียงบอกให้เงียบ \"ชชช\"", "/tʃ/ ลิ้นแตะปิดลมก่อน แล้วปล่อยออกสั้น ๆ เหมือน \"ช\" ไทย", "ท้ายคำ wash ลากลมได้ watch หยุดแล้วปล่อยทีเดียว"], "p": [["ship", "chip"], ["shoe", "chew"], ["wash", "watch"], ["cash", "catch"], ["share", "chair"], ["sheep", "cheap"], ["wish", "witch"], ["shop", "chop"]]}, {"id": "shs", "t": "/ʃ/ กับ /s/", "tip": ["/ʃ/ ปากยื่นกลม ลิ้นถอยหลังเล็กน้อย ลมทุ้ม \"ชชช\"", "/s/ ฉีกยิ้ม ลิ้นชิดหลังฟัน ลมแหลม \"ซซซ\"", "she ปากยื่น see ปากยิ้ม"], "p": [["she", "see"], ["ship", "sip"], ["shoe", "sue"], ["shell", "sell"], ["short", "sort"], ["shave", "save"], ["sheet", "seat"], ["mesh", "mess"]]}, {"id": "zs", "t": "/z/ กับ /s/ ท้ายคำ", "tip": ["/z/ คือ /s/ ที่คอสั่น (เสียงผึ้ง zzz) แตะคอจะรู้สึกสั่น", "สระก่อน /z/ ยาวกว่า: rise ลากยาว rice สั้นกว่า", "คนไทยมักออกท้ายเป็น \"ส\" หรือไม่ออกเลย ต้องได้ยินเสียง zzz ต่อท้าย"], "p": [["rise", "rice"], ["eyes", "ice"], ["prize", "price"], ["peas", "peace"], ["lose", "loose"], ["buzz", "bus"], ["raise", "race"], ["his", "hiss"]]}, {"id": "fvd", "t": "เสียงท้ายก้อง /g d b/ กับไม่ก้อง /k t p/", "tip": ["ท้ายคำ /b d g/ ก้อง (คอสั่น) ส่วน /p t k/ ไม่ก้อง", "ตัวช่วยที่ได้ยินชัดที่สุด: สระก่อนเสียงก้องจะยาวกว่า bag ลากยาว back สั้นห้วน", "คนไทยมักออกทั้งคู่เป็น \"ก/ด/บ สะกด\" เหมือนกัน ต้องตั้งใจยืดสระก่อนเสียงก้อง"], "p": [["bag", "back"], ["bug", "buck"], ["bed", "bet"], ["card", "cart"], ["cab", "cap"], ["robe", "rope"], ["pig", "pick"], ["feed", "feet"]]}, {"id": "fin", "t": "มีเสียงท้าย กับ ไม่มีเสียงท้าย", "tip": ["ภาษาไทยมีเสียงสะกดน้อยกว่า ทำให้ seat กับ sea ฟังเหมือนกัน ต้องปิดท้ายคำให้ได้ยิน", "/l/ ท้ายคำ ลิ้นแตะปุ่มเหงือกค้างไว้ ไม่ใช่ \"ว\" หรือ \"น\" และ /ld/ /nd/ /lt/ ต้องได้ยินทั้งสองเสียง", "ฝึกช้า ๆ: col-d แล้วค่อยเร็วขึ้นเป็น cold"], "p": [["seat", "sea"], ["cold", "coal"], ["mind", "mine"], ["belt", "bell"], ["tent", "ten"], ["bike", "buy"], ["hold", "hole"], ["build", "bill"]]}, {"id": "cl", "t": "เสียงควบ กับ ไม่ควบ", "tip": ["ออกพยัญชนะสองตัวติดกันโดยไม่แทรกสระ: play ไม่ใช่ \"พะเล\"", "อย่าตัดตัวที่สองทิ้ง: play ไม่ใช่ pay, bread ไม่ใช่ bed", "ฝึกช้า ๆ p-l-ay แล้วเร็วขึ้นจนเป็นเสียงเดียว"], "p": [["play", "pay"], ["bread", "bed"], ["black", "back"], ["flight", "fight"], ["crash", "cash"], ["trip", "tip"], ["glass", "gas"], ["true", "two"]]}, {"id": "ii", "t": "/iː/ ยาว กับ /ɪ/ สั้น", "tip": ["/iː/ ยาว ฉีกยิ้ม ลิ้นสูง แบบ \"อี\" ยาว", "/ɪ/ สั้นและผ่อนกว่า ปากไม่ยิ้มมาก อยู่ระหว่าง \"อิ\" กับ \"เอะ\"", "sheep ลากยาว ship สั้นห้วน"], "p": [["sheep", "ship"], ["feet", "fit"], ["seat", "sit"], ["heel", "hill"], ["eat", "it"], ["green", "grin"], ["feel", "fill"], ["leak", "lick"]]}, {"id": "ae", "t": "/æ/ กับ /e/", "tip": ["/æ/ อ้าปากกว้าง ลิ้นต่ำ แบบ \"แอ\" ที่อ้ากว้างเกือบเป็น \"อา\"", "/e/ อ้าปากน้อยกว่า แบบ \"เอะ\"", "man อ้าปากกว้าง men อ้าปากน้อย"], "p": [["bad", "bed"], ["man", "men"], ["sad", "said"], ["pan", "pen"], ["bat", "bet"], ["sat", "set"], ["had", "head"], ["band", "bend"]]}];
+const EARIPA={"back": "bæk", "bad": "bæd", "bag": "bæg", "band": "bænd", "bat": "bæt", "bath": "bæθ", "bed": "bɛd", "bell": "bɛl", "belt": "bɛlt", "bend": "bɛnd", "bet": "bɛt", "bike": "baɪk", "bill": "bɪl", "black": "blæk", "boat": "boʊt", "both": "boʊθ", "bread": "brɛd", "breathe": "briːð", "breed": "briːd", "buck": "bʌk", "bug": "bʌg", "build": "bɪld", "bus": "bʌs", "buy": "baɪ", "buzz": "bʌz", "cab": "kæb", "cap": "kæp", "card": "kɑːrd", "cart": "kɑːrt", "cash": "kæʃ", "catch": "kætʃ", "chair": "tʃɛr", "cheap": "tʃiːp", "chew": "tʃuː", "chip": "tʃɪp", "chop": "tʃɑːp", "coal": "koʊl", "cold": "koʊld", "crash": "kræʃ", "dare": "dɛr", "day": "deɪ", "den": "dɛn", "dough": "doʊ", "doze": "doʊz", "eat": "iːt", "eyes": "aɪz", "face": "feɪs", "faith": "feɪθ", "fate": "feɪt", "feed": "fiːd", "feel": "fiːl", "feet": "fiːt", "fight": "faɪt", "fill": "fɪl", "fit": "fɪt", "flight": "flaɪt", "fly": "flaɪ", "fry": "fraɪ", "gas": "gæs", "glass": "glæs", "grass": "græs", "green": "griːn", "grin": "grɪn", "had": "hæd", "head": "hɛd", "heel": "hiːl", "hill": "hɪl", "his": "hɪz", "hiss": "hɪs", "hold": "hoʊld", "hole": "hoʊl", "ice": "aɪs", "it": "ɪt", "ladder": "lædɚ", "lather": "læðɚ", "leak": "liːk", "lice": "laɪs", "lick": "lɪk", "light": "laɪt", "load": "loʊd", "lock": "lɑːk", "long": "lɔŋ", "loose": "luːs", "lose": "luːz", "man": "mæn", "men": "mɛn", "mesh": "mɛʃ", "mess": "mɛs", "mind": "maɪnd", "mine": "maɪn", "mouse": "maʊs", "mouth": "maʊθ", "pan": "pæn", "pass": "pæs", "pat": "pæt", "path": "pæθ", "pay": "peɪ", "peace": "piːs", "peas": "piːz", "pen": "pɛn", "pick": "pɪk", "pig": "pɪg", "play": "pleɪ", "pray": "preɪ", "price": "praɪs", "prize": "praɪz", "race": "reɪs", "raise": "reɪz", "rice": "raɪs", "right": "raɪt", "rise": "raɪz", "road": "roʊd", "robe": "roʊb", "rock": "rɑːk", "rope": "roʊp", "sad": "sæd", "said": "sɛd", "sat": "sæt", "save": "seɪv", "sea": "siː", "seat": "siːt", "see": "siː", "seem": "siːm", "sell": "sɛl", "set": "sɛt", "share": "ʃɛr", "shave": "ʃeɪv", "she": "ʃiː", "sheep": "ʃiːp", "sheet": "ʃiːt", "shell": "ʃɛl", "ship": "ʃɪp", "shoe": "ʃuː", "shop": "ʃɑːp", "short": "ʃɔːrt", "sick": "sɪk", "sing": "sɪŋ", "sink": "sɪŋk", "sip": "sɪp", "sit": "sɪt", "sort": "sɔːrt", "sue": "suː", "sum": "sʌm", "tank": "tæŋk", "taught": "tɔːt", "ten": "tɛn", "tent": "tɛnt", "thank": "θæŋk", "theme": "θiːm", "then": "ðɛn", "there": "ðɛr", "they": "ðeɪ", "thick": "θɪk", "thin": "θɪn", "thing": "θɪŋ", "think": "θɪŋk", "those": "ðoʊz", "though": "ðoʊ", "thought": "θɔːt", "three": "θriː", "thumb": "θʌm", "tin": "tɪn", "tip": "tɪp", "tree": "triː", "trip": "trɪp", "true": "truː", "two": "tuː", "vary": "vɛri", "veal": "viːl", "vent": "vɛnt", "verse": "vɜːs", "vest": "vɛst", "vet": "vɛt", "vine": "vaɪn", "vow": "vaʊ", "wary": "wɛri", "wash": "wɑːʃ", "watch": "wɑːtʃ", "went": "wɛnt", "west": "wɛst", "wet": "wɛt", "wheel": "wiːl", "wine": "waɪn", "wish": "wɪʃ", "witch": "wɪtʃ", "wordy": "wɜːdi", "worse": "wɜːs", "worthy": "wɜːði", "wow": "waʊ", "wrong": "rɔŋ"};
+let EAR=null,EARV0=-1,REC=null;
+const EST=()=>st.ear||(st.ear={best:{},n:{}});
+const MPBAD=new Set(["chew_4", "chip_3", "face_2", "faith_0", "faith_2", "sat_5", "sea_4", "seat_5", "see_4", "set_5", "share_4", "she_4", "shoe_4", "sick_3", "sit_0", "sit_5", "taught_4", "two_4"]);
+const earVoice=(...ws)=>{const ok=[...EARV.keys()].filter(v=>ws.every(w=>!MPBAD.has(w.toLowerCase()+'_'+v)));const pool=ok.length?ok:[...EARV.keys()];const c=pool.filter(v=>v!==EARV0);const L=c.length?c:pool;return EARV0=L[Math.floor(Math.random()*L.length)]};
+function earSay(w,vi,cb,keep){sound('mp',w.toLowerCase()+'_'+vi,w,1,cb,keep)}
+const vtag=vi=>`<span class="evt">${EARV[vi][0]} ${EARV[vi][1]}</span>`;
+function earHome(){const B=EST().best;
+ return `<div class="earhd"><h3>👂 ฝึกหูคู่เสียง</h3><p>ฟังคำที่ต่างกันแค่เสียงเดียว แล้วเลือกคำที่ได้ยิน แต่ละข้อสุ่มผู้พูด 6 คน (อเมริกัน/อังกฤษ ชาย/หญิง) ทำให้หูจับเสียงได้จริง ไม่ใช่จำเสียงคนเดียว · คัดคู่เสียงที่คนไทยสับสนบ่อยตามงานวิจัย</p>
+ <button class="btn pri big" data-earmix="1">🎯 ฝึกรวม 10 ข้อ (เน้นคู่ที่ยังพลาด)</button></div>
+ <div class="eargrid">${MPS.map(s=>{const b=B[s.id];return `<button class="earc" data-earset="${s.id}"><b>${esc(s.t)}</b><span>${esc(s.p[0][0])} / ${esc(s.p[0][1])} · ${esc(s.p[1][0])} / ${esc(s.p[1][1])}</span><em class="${b==null?'':b>=80?'hi':b>=50?'mid':'lo'}">${b==null?'ยังไม่ได้ฝึก':`ดีที่สุด ${b}%`}</em></button>`}).join('')}</div>
+ <p class="phcred">เสียงสังเคราะห์จาก Kokoro TTS (Apache-2.0) ตรวจทุกคู่ด้วยพจนานุกรมการออกเสียง CMUdict ว่าต่างกันแค่เสียงเป้าหมาย</p>`}
+function earSetHTML(s){const R=REC&&REC.sid===s.id?REC:null;
+ return `<button class="back-l" data-earhome="1">← คู่เสียงทั้งหมด</button>
+ <div class="earhd"><h3>${esc(s.t)}</h3></div>
+ <div class="ehow"><b>👄 วิธีออกเสียง</b>${s.tip.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+ <h4 class="eh4">ฟังเทียบทีละคู่ <small>กดคำเพื่อฟัง (สุ่มผู้พูด) · 🎙️ อัดเสียงตัวเองแล้วฟังเทียบ</small></h4>
+ <div class="epairs">${s.p.map(([a,b],i)=>`<div class="epr"><button class="ew" data-earw="${esc(a)}"><b>${esc(a)}</b><small>/${esc(EARIPA[a.toLowerCase()]||'')}/</small></button><span class="evs">vs</span><button class="ew" data-earw="${esc(b)}"><b>${esc(b)}</b><small>/${esc(EARIPA[b.toLowerCase()]||'')}/</small></button><button class="erb" data-earrec="${i}" aria-label="อัดเสียงคู่ ${esc(a)} ${esc(b)}" aria-pressed="${!!(R&&R.i===i)}">🎙️</button></div>${R&&R.i===i?recHTML(s):''}`).join('')}</div>
+ <div class="tacts"><button class="btn pri big" data-earstart="${s.id}">เริ่มฝึกหู 10 ข้อ →</button></div>`}
+function recHTML(s){const R=REC,w=s.p[R.i][R.k];
+ return `<div class="erec"><div class="ewsel">พูดคำว่า ${s.p[R.i].map((x,k)=>`<button data-reck="${k}" aria-pressed="${k===R.k}">${esc(x)}</button>`).join('')}</div>
+ ${R.err?`<p class="why">${esc(R.err)}</p>`:''}
+ <div class="eracts"><button class="btn ${R.on?'bad':'pri'}" data-recgo="1">${R.on?'⏹ หยุดอัด':'● อัดเสียง'}</button>
+ <button class="btn" data-recmodel="1">${SPK}ต้นแบบ</button>
+ <button class="btn" data-recmine="1" ${R.url&&R.uw===w?'':'disabled'}>▶ เสียงฉัน</button>
+ <button class="btn" data-reccmp="1" ${R.url&&R.uw===w?'':'disabled'}>🔁 สลับฟัง</button></div>
+ <small class="erhint">${R.on?'กำลังอัด… พูดคำว่า "'+esc(w)+'" (หยุดเองใน 3 วินาที)':R.url&&R.uw===w?'ฟังสลับ: ต้นแบบ → เสียงฉัน → ต้นแบบ แล้วสังเกตเสียงที่ต่างกัน':'อัดได้ทุกครั้งที่ต้องการ เสียงเก็บไว้ในเครื่องนี้ชั่วคราว ไม่ส่งไปไหน'}</small></div>`}
+async function recStart(s){const R=REC;R.err='';
+ try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw {name:'NotSupported'};
+  const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});stop();
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm',''].find(t=>!t||MediaRecorder.isTypeSupported?.(t));
+  const mr=new MediaRecorder(ms,mt?{mimeType:mt}:undefined),ch=[];R.mr=mr;R.on=1;const w=s.p[R.i][R.k];
+  mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  mr.onstop=()=>{ms.getTracks().forEach(t=>t.stop());R.on=0;if(R.url)URL.revokeObjectURL(R.url);R.url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));R.uw=w;earPaint();setTimeout(()=>recCmp(s),250)};
+  mr.start();R.tm=setTimeout(()=>mr.state==='recording'&&mr.stop(),3000);earPaint()}
+ catch(e){R.on=0;R.err=e?.name==='NotAllowedError'||e?.name==='SecurityError'?'ใช้ไมโครโฟนไม่ได้: กดอนุญาตไมโครโฟนแล้วลองใหม่ (ในแอป Claude บนมือถืออัดเสียงไม่ได้ ให้เปิดเว็บไซต์ของแอปใน Chrome หรือ Safari แทน)':e?.name==='NotFoundError'?'ไม่พบไมโครโฟนในเครื่องนี้':'เบราว์เซอร์นี้อัดเสียงไม่ได้ ลองเปิดในเว็บไซต์ของแอปด้วย Chrome หรือ Safari';earPaint()}}
+function recMine(cb){const R=REC;if(!R?.url)return;stop();const my=tok;player.src=R.url;player.playbackRate=1;player.onended=()=>{if(my===tok&&cb)cb()};player.play().catch(()=>{})}
+function recCmp(s){const R=REC,w=s.p[R.i][R.k],vi=R.vi??(R.vi=earVoice(w));earSay(w,vi,()=>setTimeout(()=>{const t0=tok;recMine(()=>setTimeout(()=>{if(t0===tok)earSay(w,vi,null,1)},350))},350))}
+function earItems(ids){const B=EST().best,out=[];
+ const pool=ids.length>1?ids.flatMap(id=>{const b=B[id];return Array(b==null?3:b>=90?1:b>=70?2:4).fill(id)}):ids;
+ let last='';for(let n=0;n<10;n++){let sid,pr,tries=0;do{sid=pool[Math.floor(Math.random()*pool.length)];const S=MPS.find(x=>x.id===sid);pr=S.p[Math.floor(Math.random()*S.p.length)]}while(pr.join()===last&&tries++<9);last=pr.join();
+  const a=Math.random()<.5?0:1,sw=Math.random()<.5;out.push({sid,o:sw?[pr[1],pr[0]]:pr.slice(),a:sw?1-a:a,w:pr[a],vi:earVoice(pr[0],pr[1])})}
+ return out}
+function earStart(ids,mix){ids.forEach(id=>{const S0=MPS.find(x=>x.id===id);S0&&S0.p.forEach(p=>p.forEach(w=>pre('mp',w.toLowerCase()+'_0')))});EAR={q:1,mix,sid:mix?'mix':ids[0],items:earItems(ids),i:0,sel:null,right:0,wrong:[]};earPaint();$('phx')?.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>earPlay(),250)}
+function earPlay(){const it=EAR?.items[EAR.i];if(it)earSay(it.w,it.vi)}
+function earQuizHTML(){const Q=EAR,n=Q.items.length;
+ if(Q.i>=n)return earDoneHTML();
+ const it=Q.items[Q.i],done=Q.sel!=null,ok=done&&Q.sel===it.a,S=MPS.find(x=>x.id===it.sid),ot=it.o[1-it.a];
+ return `<div class="qz pq ear"><div class="qzhead"><button class="back-l" data-earquit="1">← ออก</button><span>${Q.mix?'ฝึกรวม':esc(S.t)} · ข้อ ${Q.i+1}/${n}</span><span class="qzsc">✓ ${Q.right}</span></div><div class="prog"><i style="width:${Q.i/n*100}%"></i></div>
+ <div class="qcard ${done?(ok?'is-ok':'is-no'):''}"><div class="qk">👂 ฟังแล้วเลือกคำที่ได้ยิน${Q.mix?` <small>(${esc(S.t)})</small>`:''}</div>
+  <button class="qplay" data-earplay="1">${SPK}<span>ฟังอีกครั้ง</span></button>${done?`<div class="evline">ผู้พูด: ${vtag(it.vi)}</div>`:''}
+  <div class="eopts">${it.o.map((w,i)=>`<button class="eo ${done?(i===it.a?'right':i===Q.sel?'wrong':'dim'):''}" data-earans="${i}" ${done?'disabled':''}><kbd>${i+1}</kbd><b>${esc(w)}</b>${done?`<small>/${esc(EARIPA[w.toLowerCase()]||'')}/</small>`:''}</button>`).join('')}</div></div>
+ ${done?`<div class="qfb ${ok?'ok':'no'}"><b>${ok?'ถูกต้อง! 🎉':`ยังไม่ถูก คำที่ได้ยินคือ "${esc(it.w)}"`}</b>
+  <div class="ecmp"><button class="btn" data-earw2="${esc(it.w)}">${SPK}${esc(it.w)}</button><button class="btn" data-earw2="${esc(ot)}">${SPK}${esc(ot)}</button><small>ฟังเทียบด้วยเสียงผู้พูดคนเดิม</small></div>
+  <small class="qwhy">${esc(S.tip[0])}</small>
+  <button class="btn pri" data-earnext="1">${Q.i+1<n?'ข้อต่อไป →':'ดูผล →'}</button></div>`:''}
+ <p class="qkeys">คีย์ลัด: 1–2 เลือก · Space ฟังอีกครั้ง · Enter ข้อต่อไป</p></div>`}
+function earDoneHTML(){const Q=EAR,n=Q.items.length,p=pct(Q.right,n);
+ if(!Q.saved){Q.saved=1;const E=EST();if(!Q.mix){E.best[Q.sid]=Math.max(E.best[Q.sid]??0,p);E.n[Q.sid]=(E.n[Q.sid]||0)+1}else{const per={};Q.items.forEach((it,i)=>{const r=per[it.sid]||(per[it.sid]=[0,0]);r[1]++;if(!Q.wrong.includes(i))r[0]++});E.mixl=per}
+  Q.rw=testReward('ear:'+Q.sid,p/100,Q.mix?8:6,null,1);markDay('pq');save();if(p>=80)setTimeout(()=>SFX.play('win'),150)}
+ const W=Q.wrong.map(i=>Q.items[i]);
+ return `<div class="qz qdone"><div class="qres ${p>=80?'hi':p>=50?'mid':'lo'}"><b>${p}%</b><span>ถูก ${Q.right} จาก ${n} ข้อ</span>${rewardHTML(Q.rw)}<em>${p===100?'หูดีมาก! 🌟':p>=80?'เก่งมาก! 🎉':p>=50?'ดีขึ้นเรื่อย ๆ ฟังคู่ที่ผิดซ้ำอีกนิด':'ไม่เป็นไร เสียงพวกนี้คนไทยสับสนบ่อย ฝึกทุกวันวันละรอบจะดีขึ้นชัดเจน'}</em></div>
+ ${W.length?`<h4>ข้อที่ตอบผิด (${W.length})</h4><div class="qwrong">${W.map(it=>`<div><button class="qmini" data-earw2="${esc(it.w)}" data-vi="${it.vi}" aria-label="ฟัง">${SPK}</button><b>${esc(it.w)}</b><span>ไม่ใช่ ${esc(it.o[1-it.a])}</span></div>`).join('')}</div>`:''}
+ <div class="tacts"><button class="btn pri" data-earagain="1">ทำอีกรอบ</button>${Q.mix?'':`<button class="btn" data-earset="${Q.sid}">กลับไปฝึกฟัง/พูด</button>`}<button class="btn" data-earhome="1">คู่เสียงทั้งหมด</button></div></div>`}
+function earPaint(){const box=$('phx');if(!box||st.phs!=='ear')return;
+ if(EAR?.q){box.innerHTML=earQuizHTML();if(EAR.i>=EAR.items.length&&pct(EAR.right,EAR.items.length)>=80)celebrate(box.querySelector('.qres'));return}
+ const s=EAR?.set&&MPS.find(x=>x.id===EAR.set);box.innerHTML=`<div class="earw">${s?earSetHTML(s):earHome()}</div>`}
+function earView(){earPaint()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-earmix],[data-earset],[data-earhome],[data-earw],[data-earrec],[data-reck],[data-recgo],[data-recmodel],[data-recmine],[data-reccmp],[data-earstart],[data-earplay],[data-earans],[data-earnext],[data-earw2],[data-earquit],[data-earagain]');if(!t||!$('phx')?.contains(t))return;const D=t.dataset;
+ const S=EAR?.set&&MPS.find(x=>x.id===EAR.set);
+ if(D.earmix){earStart(MPS.map(s=>s.id),1);return}
+ if(D.earset){if(REC?.mr?.state==='recording')REC.mr.stop();REC=null;EAR={set:D.earset};const S0=MPS.find(x=>x.id===D.earset);S0&&S0.p.forEach(p=>p.forEach(w=>pre('mp',w.toLowerCase()+'_0')));earPaint();scrollTo(0,0);return}
+ if(D.earhome){REC=null;EAR=null;stop();earPaint();scrollTo(0,0);return}
+ if(D.earw){earSay(D.earw,earVoice(D.earw));return}
+ if(D.earrec!=null&&S){const i=+D.earrec;if(REC?.mr?.state==='recording')REC.mr.stop();REC=REC&&REC.i===i?null:{sid:S.id,i,k:0};earPaint();return}
+ if(D.reck!=null&&REC){REC.k=+D.reck;REC.vi=null;earPaint();earSay(S.p[REC.i][REC.k],earVoice(S.p[REC.i][REC.k]));return}
+ if(D.recgo&&REC&&S){if(REC.on){clearTimeout(REC.tm);REC.mr?.state==='recording'&&REC.mr.stop()}else recStart(S);return}
+ if(D.recmodel&&REC&&S){earSay(S.p[REC.i][REC.k],REC.vi??(REC.vi=earVoice(S.p[REC.i][REC.k])));return}
+ if(D.recmine){recMine();return}
+ if(D.reccmp&&S){recCmp(S);return}
+ if(D.earstart){earStart([D.earstart],0);return}
+ if(!EAR?.q)return;
+ const it=EAR.items[EAR.i];
+ if(D.earplay){earPlay();return}
+ if(D.earw2){earSay(D.earw2,D.vi!=null?+D.vi:it?.vi??earVoice(D.earw2));return}
+ if(D.earans!=null&&EAR.sel==null){EAR.sel=+D.earans;const ok=EAR.sel===it.a;if(ok)EAR.right++;else EAR.wrong.push(EAR.i);SFX.play(ok?'ok':'bad');earPaint();
+  if(!ok)setTimeout(()=>earSay(it.w,it.vi,()=>setTimeout(()=>earSay(it.o[1-it.a],it.vi,null,1),400)),350);
+  $('phx').querySelector('[data-earnext]')?.focus({preventScroll:true});return}
+ if(D.earnext){EAR.i++;EAR.sel=null;earPaint();if(EAR.i<EAR.items.length)setTimeout(earPlay,200);else stop();return}
+ if(D.earquit){EAR=EAR.mix?null:{set:EAR.sid};stop();earPaint();return}
+ if(D.earagain){const ids=EAR.mix?MPS.map(s=>s.id):[EAR.sid];earStart(ids,EAR.mix);return}
+});
+document.addEventListener('keydown',e=>{if(!EAR?.q||location.hash!=='#phonics'||st.phs!=='ear'||e.target.closest?.('input,textarea'))return;
+ if(EAR.i>=EAR.items.length)return;
+ if((e.key==='1'||e.key==='2')&&EAR.sel==null){$('phx').querySelector(`[data-earans="${+e.key-1}"]`)?.click();e.preventDefault()}
+ else if(e.key===' '){earPlay();e.preventDefault()}
+ else if(e.key==='Enter'&&EAR.sel!=null){$('phx').querySelector('[data-earnext]')?.click();e.preventDefault()}});
 load().catch(e=>{$('load').textContent='โหลดคำศัพท์ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง';console.error(e)});
 }
 </script>

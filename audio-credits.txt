@@ -33,3 +33,8 @@ Audio credits — phonics sounds (a-ph2.mp3, a-bl.mp3)
    License: https://creativecommons.org/licenses/by-sa/3.0/
    Changes: first sound token cut out, filtered, noise-reduced, loudness matched.
    The changed clips are shared under the same license (CC BY-SA 3.0).
+
+Word, sentence and minimal-pair audio (US/UK, 6 speakers in the ear-training section):
+  generated with Kokoro-82M TTS (Apache License 2.0), https://github.com/hexgrad/kokoro
+Minimal pairs checked against the CMU Pronouncing Dictionary (BSD-style license),
+  http://www.speech.cs.cmu.edu/cgi-bin/cmudict

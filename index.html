@@ -1196,6 +1196,11 @@ u.gap{min-width:4em}
 .qmute{display:block;margin:10px auto 0;border:1px dashed var(--line);background:none;color:var(--mute);font:inherit;font-size:13px;padding:5px 14px;border-radius:999px;cursor:pointer}
 .qmute:hover{color:var(--ink)}
 .reader{margin-inline:auto}
+.topts button.sel{background:light-dark(#e7f5ff,#16324d);border-color:#228be6;color:light-dark(#1864ab,#a5d8ff);font-weight:700}
+.sqsub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 22px;padding:14px;border-radius:14px;background:light-dark(#f8f9fa,#16202d)}
+.sqsub span{color:var(--mute);font-size:14px}.sqsub .btn[disabled]{opacity:.45;cursor:not-allowed}
+.sqres{display:flex;flex-direction:column;gap:4px;margin:14px 0 22px;padding:14px 16px;border-radius:14px;background:light-dark(#ebfbee,#12301c);border:1px solid light-dark(#b2f2bb,#2b8a3e)}
+.sqres b{font:700 18px Lexend,sans-serif}.sqres span{font-size:14px;color:var(--mute)}
 
 </style>
 </head>
@@ -2589,7 +2594,7 @@ function storiesView(){
   return `<button class="scard" data-story="${s.id}"><span class="lv ${s.level}" style="align-self:flex-start">${s.level}</span><b>${esc(s.title)}</b><span>${esc(s.th)}</span><div class="meta"><span>${s.paras.reduce((a,p)=>a+p.en.length,0)} ประโยค · ${storyWC(s)} คำ · ~${Math.max(1,Math.round(storyWC(s)/80))} นาที</span><span>รู้แล้ว ${k}/${ws.size} คำ</span>${R[s.id]!=null?`<span class="done">ตอบถูก ${R[s.id]}%</span>`:''}</div></button>`}).join('')}</div>`;
 }
 let SQ=null,SQP='read',SQY=0;// SQ = saved answers {id, mc:[pick|null], w:[{txt,score,fb}]}; SQP = 'read' | 'q'
-function sqState(id){const A=st.sqa||(st.sqa={});const x=A[id]||(A[id]={mc:[],w:[{},{}]});x.id=id;x.w.forEach(w=>{w.busy=0;delete w.err});return x}
+function sqState(id){const A=st.sqa||(st.sqa={});const x=A[id]||(A[id]={mc:[],w:[{},{}]});x.id=id;x.busy=0;x.w.forEach(w=>{w.busy=0;delete w.err});if(x.sub==null){const Q=QZ.s[id];x.sub=Q&&x.mc.filter(v=>v!=null).length>=Q.mc.length?1:0}return x}
 function sqProg(s){const Q=QZ.s[s.id];if(!Q)return null;return {mc:SQ.mc.filter(x=>x!=null).length,nm:Q.mc.length,w:SQ.w.filter(w=>w.score!=null).length,nw:Q.w.length,txt:SQ.w.some(w=>w.txt&&w.score==null)}}
 function readStory(s){
  if(!SQ||SQ.id!==s.id)SQ=sqState(s.id);
@@ -2607,27 +2612,38 @@ const TT={fact:'ข้อมูลในเรื่อง',vocab:'ความ�
 function sqPaint(s){
  const Q=QZ.s[s.id];const el=$('sq');if(!Q||!el){if(el)el.innerHTML='';return}
  const showTh=st.tr&&(s.level==='A1'||s.level==='A2');
- const mc=Q.mc.map(([q,th,o,a,tp,why],i)=>{const p=SQ.mc[i];return `<div class="sqq"><p><b>${i+1}.</b> ${esc(q)} <span class="tt">${TT[tp]||''}</span>${showTh&&th?`<small>${esc(th)}</small>`:''}</p><div class="topts">${o.map((x,j)=>`<button data-sqm="${i}_${j}" class="${p==null?'':j===a?'ok':j===p?'bad':''}" ${p!=null?'disabled':''}>${esc(x)}</button>`).join('')}</div>${p!=null?`<p class="why">${p===a?'✓ ถูกต้อง · ':'✗ คำตอบคือ "'+esc(o[a])+'" · '}${esc(why)}</p>`:''}</div>`}).join('');
+ const sub=!!SQ.sub,busy=!!SQ.busy,nm=Q.mc.length,nw=Q.w.length;
  const done=SQ.mc.filter(x=>x!=null).length,right=Q.mc.filter((q,i)=>SQ.mc[i]===q[3]).length;
- const wr=Q.w.map(([q,th,m,k],i)=>{const W=SQ.w[i];return `<div class="sqw"><p><b>${i+6}.</b> ${esc(q)}${showTh&&th?`<small>${esc(th)}</small>`:''}</p>
-  <textarea id="sqt${i}" rows="3" placeholder="เขียนคำตอบเป็นภาษาอังกฤษ" ${W.score!=null?'readonly':''}>${esc(W.txt||'')}</textarea>
-  ${W.score==null?`<div class="acts" style="justify-content:flex-start">${W.busy?'<span class="busy">กำลังตรวจ…</span>':`<button class="btn pri" data-sqw="${i}">ส่งตรวจ</button>`}${W.self?'':`<button class="btn" data-sqshow="${i}">ดูแนวคำตอบ</button>`}</div>`:''}
-  ${W.self&&W.score==null?`<div class="sqm"><b>แนวคำตอบ:</b> ${esc(m)}<br><small>${esc(k)}</small><p>คำตอบของคุณเป็นอย่างไร?</p><div class="acts" style="justify-content:flex-start"><button class="btn ok" data-sqs="${i}_2">ตอบได้ครบ</button><button class="btn" data-sqs="${i}_1">ได้บางส่วน</button><button class="btn" data-sqs="${i}_0">ยังไม่ได้</button></div></div>`:''}
-  ${W.score!=null?`<div class="sqm ${W.score===2?'ok':W.score===1?'mid':'bad'}"><b>${W.score}/2 คะแนน</b>${W.fb?`<p>${esc(W.fb)}</p>`:''}${W.fix?`<p><b>ปรับให้ถูก:</b> ${esc(W.fix)}</p>`:''}<p><b>แนวคำตอบ:</b> ${esc(m)}</p><button class="btn" data-sqre="${i}">เขียนใหม่</button></div>`:''}
-  ${W.err?`<p class="why">${esc(W.err)}</p>`:''}</div>`}).join('');
- el.innerHTML=`<div class="sqbox"><h3>คำถามท้ายเรื่อง</h3><p class="lead">ปรนัย 5 ข้อ แล้วเขียนตอบ 2 ข้อ${SAMP?' · AI ช่วยตรวจคำตอบที่เขียน':''}</p>
-  <h4>ปรนัย <span class="tcount">${done}/5 · ถูก ${right}</span></h4>${mc}
-  <h4>เขียนตอบ</h4>${wr}
-  <div class="sqfoot"><button class="btn" data-sqpage="read">← กลับไปทวนบทความ</button>${done||SQ.w.some(w=>w.txt||w.score!=null)?'<button class="btn" data-sqreset="1">ล้างคำตอบ ทำใหม่</button>':''}</div></div>`;
+ const mc=Q.mc.map(([q,th,o,a,tp,why],i)=>{const p=SQ.mc[i];return `<div class="sqq${sub?(p===a?' r':' w'):''}"><p><b>${i+1}.</b> ${esc(q)} <span class="tt">${TT[tp]||''}</span>${showTh&&th?`<small>${esc(th)}</small>`:''}</p><div class="topts">${o.map((x,j)=>`<button data-sqm="${i}_${j}" class="${sub?(j===a?'ok':j===p?'bad':''):(j===p?'sel':'')}" ${sub||busy?'disabled':''} aria-pressed="${j===p}">${esc(x)}</button>`).join('')}</div>${sub?`<p class="why">${p===a?'✓ ถูกต้อง · ':'✗ คำตอบคือ "'+esc(o[a])+'" · '}${esc(why)}</p>`:''}</div>`}).join('');
+ const wr=Q.w.map(([q,th,m,k],i)=>{const W=SQ.w[i]||(SQ.w[i]={});return `<div class="sqw"><p><b>${nm+i+1}.</b> ${esc(q)}${showTh&&th?`<small>${esc(th)}</small>`:''}</p>
+  <textarea id="sqt${i}" rows="3" placeholder="เขียนคำตอบเป็นภาษาอังกฤษ" ${sub||busy?'readonly':''}>${esc(W.txt||'')}</textarea>
+  ${sub&&W.score!=null?`<div class="sqm ${W.score===2?'ok':W.score===1?'mid':'bad'}"><b>${W.score}/2 คะแนน</b>${W.fb?`<p>${esc(W.fb)}</p>`:''}${W.fix?`<p><b>ปรับให้ถูก:</b> ${esc(W.fix)}</p>`:''}<p><b>แนวคำตอบ:</b> ${esc(m)}</p><small>${esc(k)}</small></div>`:''}</div>`}).join('');
+ const wsum=SQ.w.reduce((a,W)=>a+(W?.score||0),0),tot=nm+2*nw,got=right+wsum;
+ const res=sub?`<div class="sqres"><b>ได้ ${got}/${tot} คะแนน (${pct(got,tot)}%)</b><span>ปรนัย ${right}/${nm} · เขียนตอบ ${wsum}/${2*nw}</span>${SQ.rw!=null?`<span>🍬 +${SQ.rw}${SQ.rw?'':' (ทำให้ได้คะแนนมากกว่าเดิมเพื่อรับเพิ่ม)'}</span>`:''}<span>ดูเฉลยและคำอธิบายใต้แต่ละข้อด้านล่าง</span></div>`:'';
+ const wfill=Q.w.filter((_,i)=>(SQ.w[i]?.txt||'').trim()).length;
+ const subBox=sub?'':`<div class="sqsub">${busy?'<span class="busy">กำลังตรวจคำตอบ…</span>':`<button class="btn pri big" data-sqsub="1" ${done<nm?'disabled':''}>ส่งตรวจ</button>`}<span>${done<nm?`ตอบปรนัยแล้ว ${done}/${nm} ข้อ · ตอบให้ครบก่อนส่งตรวจ`:`ปรนัยครบแล้ว · เขียนตอบ ${wfill}/${nw} ข้อ${wfill<nw?' (ข้อที่เว้นว่างได้ 0 คะแนน)':''} · เฉลยจะขึ้นหลังส่งตรวจ`}</span></div>`;
+ el.innerHTML=`<div class="sqbox"><h3>คำถามท้ายเรื่อง</h3><p class="lead">ปรนัย ${nm} ข้อ แล้วเขียนตอบ ${nw} ข้อ ทำให้ครบแล้วกดส่งตรวจทีเดียว${SAMP?' · AI ช่วยตรวจข้อเขียน':' · ข้อเขียนตรวจจากคำสำคัญในแนวคำตอบ'}</p>
+  ${res}<h4>ปรนัย <span class="tcount">${sub?`ถูก ${right}/${nm}`:`ตอบแล้ว ${done}/${nm}`}</span></h4>${mc}
+  <h4>เขียนตอบ</h4>${wr}${subBox}
+  <div class="sqfoot"><button class="btn" data-sqpage="read">← กลับไปทวนบทความ</button>${sub?'<button class="btn" data-sqreset="1">ล้างคำตอบ ทำใหม่</button>':''}</div></div>`;
+ if(!sub)el.querySelectorAll('textarea').forEach((ta,i)=>ta.addEventListener('input',()=>{SQ.w[i]=SQ.w[i]||{};SQ.w[i].txt=ta.value;clearTimeout(ta._t);ta._t=setTimeout(save,600)}));
 }
+/* written answers without AI: score by the model answer's key words (lemmas) */
+const SQSTOP=new Set('a an the is are was were be been am do does did to of in on at and or but so because it its this that these those he she they we you i his her their our your my me him them us with for from by as not have has had will would can could should there here what why how who when where which then than very just also some any'.split(' '));
+function kwGrade(m,txt){const toks=t=>(t.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[]).map(w=>lem(w)||w.replace(/'s$/,'')).filter(w=>!SQSTOP.has(w)&&w.length>1);
+ const key=[...new Set(toks(m))],ans=new Set(toks(txt)),en=(txt.match(/[a-z]/gi)||[]).length,th=(txt.match(/[\u0E00-\u0E7F]/g)||[]).length;
+ if(!txt.trim())return {score:0,fb:'ยังไม่ได้เขียนคำตอบ'};
+ if(th>en)return {score:key.some(w=>ans.has(w))?1:0,fb:'ลองเขียนตอบเป็นภาษาอังกฤษนะ ข้อนี้ฝึกเขียน'};
+ const hit=key.filter(w=>ans.has(w)),r=key.length?hit.length/key.length:0,miss=key.filter(w=>!ans.has(w)).slice(0,4);
+ const words=(txt.match(/[a-z]+/gi)||[]).length;
+ const sc=r>=.6&&words>=3?2:r>=.3?1:0;
+ return {score:sc,fb:sc===2?'ดีมาก ตอบได้ครบประเด็น':sc===1?`ตอบได้บางส่วน ลองใส่ประเด็นนี้ด้วย: ${miss.join(', ')}`:`ยังไม่ตรงคำถาม ลองกลับไปอ่านเรื่องอีกครั้ง คำสำคัญคือ: ${miss.join(', ')}`}}
 let SAMP=null;
 (async()=>{try{if(window.claude?.use)SAMP=await window.claude.use('sample')}catch(e){SAMP=null}})();
 async function gradeW(s,i){
- const Q=QZ.s[s.id],[q,th,m,k]=Q.w[i],W=SQ.w[i],txt=($('sqt'+i)?.value||'').trim();W.txt=txt;
- if(!txt){W.err='พิมพ์คำตอบก่อนส่งตรวจ';sqPaint(s);return}
- W.err='';
- if(!SAMP){W.self=1;sqPaint(s);return}
- W.busy=1;sqPaint(s);
+ const Q=QZ.s[s.id],[q,th,m,k]=Q.w[i],W=SQ.w[i]||(SQ.w[i]={}),txt=(W.txt||'').trim();
+ const kw=()=>{const r=kwGrade(m,txt);Object.assign(W,{score:r.score,fb:r.fb,fix:''})};
+ if(!txt||!SAMP){kw();saveW(s,i,W.score);return}
  const story=s.paras.map(p=>p.en.join(' ')).join('\n');
  const prompt=`You are a kind English teacher grading a Thai learner (CEFR ${s.level}). Grade only the student's answer to the question about the story.
 STORY:
@@ -2641,20 +2657,25 @@ STUDENT ANSWER: ${txt.slice(0,800)}
 Scoring: 2 = content is correct and complete, English is understandable (small mistakes OK). 1 = partly correct, or correct idea with serious grammar problems, or written in Thai. 0 = wrong, off-topic or empty.
 Reply with only JSON: {"score":0|1|2,"feedback":"1-2 short encouraging sentences in Thai that name one specific thing to improve","corrected":"the student's answer rewritten in correct, natural English (keep their idea)"}`;
  try{const r=await SAMP.json(prompt,{modelTier:'quick'});const sc=Math.max(0,Math.min(2,Math.round(+r?.score||0)));
-  Object.assign(W,{busy:0,score:sc,fb:String(r?.feedback||''),fix:String(r?.corrected||'')});saveW(s,i,sc)}
- catch(e){W.busy=0;if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code)){SAMP=null;W.self=1}else W.err=e?.code==='rate_limited'?'ใช้ AI ตรวจบ่อยเกินไป รอสักครู่แล้วลองใหม่ หรือกด "ดูแนวคำตอบ" เพื่อตรวจเอง':'ตรวจไม่สำเร็จ ลองกดส่งตรวจอีกครั้ง หรือกด "ดูแนวคำตอบ" เพื่อตรวจเอง'}
- if(curStory===s.id)sqPaint(s);
-}
+  Object.assign(W,{score:sc,fb:String(r?.feedback||''),fix:String(r?.corrected||'')})}
+ catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))SAMP=null;kw()}
+ saveW(s,i,W.score)}
 function saveW(s,i,sc){SK().w[s.id+'_'+i]=Math.max(SK().w[s.id+'_'+i]??0,sc*50);save()}
 function storyClick(t){
  const D=t.dataset,s=C.stories.find(x=>x.id===curStory);if(!s)return false;const Q=QZ.s[s.id];
- if(D.sqm){const [i,j]=D.sqm.split('_').map(Number);if(SQ.mc[i]!=null)return true;SQ.mc[i]=j;save();SFX.play(Q.mc[i][3]===j?'ok':'bad');
-  if(SQ.mc.filter(x=>x!=null).length===Q.mc.length){const p=pct(Q.mc.filter((q,k)=>SQ.mc[k]===q[3]).length,Q.mc.length);const R=SK().r;if(R[s.id]==null||p>R[s.id])R[s.id]=p;markDay('s');const rw=testReward('s:'+s.id,p/100,8,s.level);save();toast(`ปรนัยได้ ${p}% · 🍬 +${rw.gain}${rw.gain?'':rw.old?' (ทำให้ได้คะแนนมากกว่าเดิมเพื่อรับเพิ่ม)':''}`)}
-  sqPaint(s);return true}
- if(D.sqw!==undefined){gradeW(s,+D.sqw);return true}
+ if(D.sqm){if(SQ.sub)return true;const [i,j]=D.sqm.split('_').map(Number);SQ.mc[i]=j;save();SFX.play('tap');sqPaint(s);return true}
+ if(D.sqsub){if(SQ.sub||SQ.busy||SQ.mc.filter(x=>x!=null).length<Q.mc.length)return true;
+  Q.w.forEach((_,i)=>{const ta=$('sqt'+i);SQ.w[i]=SQ.w[i]||{};if(ta)SQ.w[i].txt=ta.value.trim()});
+  SQ.busy=1;sqPaint(s);
+  Promise.all(Q.w.map((_,i)=>gradeW(s,i))).then(()=>{
+   const right=Q.mc.filter((q,k)=>SQ.mc[k]===q[3]).length,ws=SQ.w.reduce((a,W)=>a+(W?.score||0),0),tot=Q.mc.length+2*Q.w.length,p=pct(right+ws,tot);
+   const R=SK().r;if(R[s.id]==null||p>R[s.id])R[s.id]=p;markDay('s');
+   const rw=testReward('s:'+s.id,p/100,10,s.level);SQ.rw=rw.gain;SQ.sub=1;SQ.busy=0;save();SFX.play(p>=60?'ok':'bad');toast(`ได้ ${right+ws}/${tot} คะแนน · 🍬 +${rw.gain}`);
+   if(curStory===s.id){sqPaint(s);document.querySelector('.sqres')?.scrollIntoView({block:'center',behavior:'smooth'})}});
+  return true}
  if(D.sqshow!==undefined){const W=SQ.w[+D.sqshow];W.txt=($('sqt'+D.sqshow)?.value||'').trim();W.self=1;sqPaint(s);return true}
  if(D.sqs){const [i,sc]=D.sqs.split('_').map(Number);const W=SQ.w[i];W.txt=($('sqt'+i)?.value||'').trim();Object.assign(W,{score:sc,fb:'ตรวจเองจากแนวคำตอบ',fix:''});saveW(s,i,sc);sqPaint(s);return true}
- if(D.sqreset){if(!confirm('ล้างคำตอบทั้งหมดของเรื่องนี้แล้วทำใหม่?'))return true;SQ.mc=[];SQ.w=[{},{}];save();sqPaint(s);scrollTo(0,0);return true}
+ if(D.sqreset){const m=bkModal(`<h3>ล้างคำตอบแล้วทำใหม่?</h3><p>คำตอบทั้งหมดของเรื่องนี้จะถูกล้าง ลูกอมจะได้เพิ่มก็ต่อเมื่อทำได้คะแนนมากกว่าเดิม</p><div class="acts"><button class="btn" data-x>ยกเลิก</button><button class="btn pri" data-go>ล้างแล้วทำใหม่</button></div>`);m.querySelector('[data-go]').onclick=()=>{m.remove();SQ.mc=[];SQ.w=[{},{}];SQ.sub=0;delete SQ.rw;save();sqPaint(s);scrollTo(0,0)};return true}
  if(D.sqre!==undefined){SQ.w[+D.sqre]={txt:SQ.w[+D.sqre].txt};sqPaint(s);$('sqt'+D.sqre)?.focus();return true}
  return false;
 }
@@ -3100,12 +3121,12 @@ function petView(){
  const p=PET(),q=CUR(),f=petFull(),stg=petStage(),bag=p.bag;
  $('hx').innerHTML=`<div class="pethome">
  <div class="pcard">
+  ${PTEST()?'':`<div class="pzoo2"><div class="pzh"><b>สัตว์ของฉัน</b><small id="pzh">${zooHead()}</small></div><div class="pstrip" id="pslots">${stripHTML()}</div></div>`}
+  <div class="pacts" id="pacts">${actsHTML()}</div>
   <div class="ptop"><div class="pname"><b id="pnm">${esc(q.name)}</b><button class="pedit" id="pren" aria-label="เปลี่ยนชื่อ">✎</button><span class="pst">${stg[2]==='star'?'👑 ':''}${stg[1]}</span></div>
    </div>
   <div class="pstage" id="pstage"><i class="cl c1"></i><i class="cl c2"></i><i class="pspk s1"></i><i class="pspk s2"></i><i class="pspk s3"></i><div class="pbub" id="pbub">${esc(petMsg())}</div><button class="proam" data-roam="1" aria-pressed="${roamOn(PET().cur)}">${roamOn(PET().cur)?'🏠 เรียกกลับ':roamOwn(PET().cur)?'🌿 ปล่อยเดินเล่น':`🌿 ปล่อยเดินเล่น · 🍬${ROAMP}`}</button>${roamList().length>1?`<button class="proam pall" data-roam="all">🏠 เรียกกลับทุกตัว (${roamList().length})</button>`:''}${roamOn(PET().cur)?'<div class="pgone"><b>ออกไปเดินเล่นอยู่ 🐾</b><small>เดินเล่นทั่วจอทุกหน้า · แตะเพื่อเล่นด้วย · ลากไปวางตรงไหนก็ได้<br>เลือกตัวอื่นแล้วกดปล่อยเพิ่มได้อีก</small></div>':''}<button class="p3tog" data-p3tog="1" aria-pressed="${p3On()}" aria-label="สลับมุมมอง 2D / 3D">${p3On()?'3D':'2D'}</button><button class="pmute" id="pmute" aria-pressed="${st.pmute===true}" aria-label="${st.pmute?'เปิดเสียงสัตว์':'ปิดเสียงสัตว์'}">${st.pmute?'🔇':'🔊'}</button><div class="pet${stg[2]==='star'?' aura':''}" id="pet" role="img" aria-label="${esc(q.name)} ${PETS[p.cur].th}">${petSVG()}</div></div>
   ${labHTML()}
-  ${PTEST()?'':`<div class="pzoo2"><div class="pzh"><b>สัตว์ของฉัน</b><small id="pzh">${zooHead()}</small></div><div class="pstrip" id="pslots">${stripHTML()}</div></div>`}
-  <div class="pacts" id="pacts">${actsHTML()}</div>
   <div class="pbag"><div class="pbh"><b>ถุงลูกอม <span id="pbn" class="${candyN()<0?'neg':''}">${candyN()}</span> เม็ด</b><a href="#cards" class="btn">ฝึกการ์ด →</a></div>
    ${sugN()?`<div class="psug"><span>📝 คำรอสอบ <b>${sugN()}</b>/${AUTO_N} คำ <small>(ครบ ${AUTO_N} ต้องสอบก่อนเรียนต่อ)</small></span><button class="btn pri" id="psugt">สอบเลย →</button></div>`:''}
    <div class="pfeed" id="pfeed">${feedBtns()}</div>

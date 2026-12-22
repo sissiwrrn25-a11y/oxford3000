@@ -1457,6 +1457,14 @@ let AU=null;const BUF={},BP={},URLS={},player=new Audio();let tok=0;
 let AUP=null;function loadAU(){return AUP||(AUP=fetch('audio.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{AU=j;pre('ph','ə')}).catch(()=>{AUP=null}))}
 let PICP=null;function loadPics(){return PICP||(PICP=fetch('pics.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>{PICS=p;const v=document.body.dataset.view;if(v==='cards')paint(MAIN);else if(v&&v!=='home'&&v!=='pet')route()}).catch(()=>{PICP=null}))}
 ['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>loadAU(),{once:true,capture:true}));
+/* first tap: unlock the shared <audio> element so later plays (after a fetch) are allowed on iPhone */
+const SILW=(()=>{const n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let silLoop=null;
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,function un(){removeEventListener(ev,un,true);
+ try{if(!player.src||player.paused){player.src=SILW;player.play().then(()=>{if(player.src===SILW)player.pause()}).catch(()=>{})}}catch(_){}
+ if(IOS&&!navigator.audioSession&&!silLoop){try{silLoop=new Audio(SILW);silLoop.loop=true;silLoop.volume=0.01;silLoop.play().catch(()=>{silLoop=null})}catch(_){}}},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!silLoop)return;document.hidden?silLoop.pause():silLoop.play().catch(()=>{})});
 player.addEventListener('playing',()=>MUS.duck(1));['pause','ended'].forEach(k=>player.addEventListener(k,()=>MUS.duck(0)));
 const loc=(k,id)=>{if(k==='rg'){const [w,a,b]=String(id).split('_').map(Number),e=AU?.rg?.[w];if(!e)return null;let o=e[1];for(const [x,y,l] of e[2]){if(x===a&&y===b)return {f:AU.files[e[0]],o,l};o+=l}return null}const x=AU?.[k]?.[id];return x?{f:AU.files[x[0]],o:x[1],l:x[2]}:null};
 const bundle=f=>BP[f]||(BP[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>BUF[f]=b).catch(e=>{delete BP[f];throw e}));
@@ -1469,14 +1477,13 @@ const WK0={us:.9,uk:.9,xw:.9,pf:.9,rg:.9};
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 async function sound(k,id,text,rate,cb,keep,noBuf){window.__sl&&__sl.push(k+'/'+id);
  const pr=WK0[k]?(rate??st.rate)/WK0[k]:rate;
- if(WK0[k]&&!noBuf&&Math.abs(pr-1)<.02){playBuf(k,id,text,cb,keep,1);return}
  if(!keep)stop();const my=tok;if(!AU){await loadAU();if(my!==tok)return}let u=clip(k,id);
  if(!u&&loc(k,id)){try{await bundle(loc(k,id).f);u=clip(k,id)}catch(e){}}
  if(my!==tok)return;
  if(!u){say(text,rate,cb);return}
- player.src=u;player.playbackRate=pr??st.rate;player.preservesPitch=true;
+ const r1=pr??st.rate;player.src=u;player.playbackRate=Math.abs(r1-1)<.02?1:r1;player.preservesPitch=true;
  player.onended=()=>{if(my===tok&&cb)cb()};
- player.play().catch(()=>say(text,rate,cb));
+ player.play().catch(e=>{if(my===tok&&e?.name!=='AbortError')say(text,rate,cb)});
 }
 const PCM={};
 function pcm(k,id){if(!AU)return loadAU().then(()=>AU?pcm(k,id):Promise.reject(0));const L=loc(k,id),key=k+'/'+id;if(!L)return Promise.reject(0);

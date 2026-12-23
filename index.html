@@ -1313,6 +1313,51 @@ u.gap{min-width:4em}
 .sbmsg{color:light-dark(#c92a2a,#ff9d9d);margin:0 0 10px}.sben{font:600 20px Lexend,sans-serif;margin:6px 0}.sbgo{width:100%;justify-content:center;margin-top:12px}
 .lpw .wword{font-size:22px}
 
+/* ---- calmer layout ---- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.minijar .mpet{font-size:18px;line-height:1}.minijar[aria-current=page]{outline:2px solid #ffcf8a}
+.subnav button{flex:1 1 0;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:8px 14px;border-radius:10px;min-height:44px;white-space:nowrap}
+.subnav a{min-height:44px}.subnav button[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px light-dark(#0f355722,#0006)}
+.phnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.phnav button{display:block;flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;font-size:15px}
+.phnav button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff;box-shadow:none}
+.slv{display:flex;gap:8px;margin:4px 0 14px;max-width:560px}
+.slv button{flex:1 1 0;min-width:0;align-items:center;text-align:center;gap:0;padding:8px 4px;min-height:54px;border-width:1px;border-radius:14px}
+.slv button b{font-size:18px}.slv button span{font-size:13px;font-weight:500;color:var(--mute)}
+.slv button[aria-pressed=true]{box-shadow:none;border-width:2px}
+.gcard{min-height:64px;justify-content:center}.scard{min-height:0;gap:3px}
+.ctop{flex-wrap:wrap;gap:8px;max-width:none}.cday{flex:1 1 90px;min-width:0}.cday .prog{margin:0;height:6px}
+.hud2{margin:0 0 4px}.hud2>span:not(.tdy){display:none}
+@media(min-width:881px){.hud2>span:not(.tdy){display:inline}.ctop .search{flex:0 1 280px}#qbtn{display:none}}
+#setbtn{gap:4px;font-size:15px;min-height:44px;padding:0 12px}#setbtn #setlv{display:inline}#qbtn{min-height:44px}
+#setbtn svg{width:18px;height:18px}#setbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.cset2 .lvrow{margin-bottom:12px}.cset2 .lvrow>span{display:inline}
+.sidew>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--acct);list-style:none;padding:0;margin:8px 0}.sidew>summary::-webkit-details-marker,.qzopt>summary::-webkit-details-marker{display:none}
+.sidew>summary::after{content:"▾";margin-left:6px}.sidew[open]>summary::after{content:"▴"}
+@media(min-width:881px){.sidew>summary{display:none}}
+.front .acts{max-width:360px}.front .acts .btn.pri{flex:1 0 100%;justify-content:center}
+.front .acts .btn:not(.pri){border-color:transparent;background:none;color:var(--acct);padding:6px 8px;font-size:14px}
+.front .acts .cwhy{border-style:none}
+.qzgo2{margin:14px 0}.qzgo2 .btn{width:100%;max-width:560px;justify-content:center}
+.qzopt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 16px;max-width:820px}.qzopt[open]{padding-bottom:16px}
+.qzopt>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:64px;color:var(--ink);padding:0}.qzopt>summary small{display:block;color:var(--mute);font-weight:400;font-size:14px}.qzopt>summary::after{content:"▾";color:var(--mute)}.qzopt[open]>summary::after{content:"▴"}
+@media(max-width:700px){
+ .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.tabs a{font-size:12.5px}.tabs a svg{width:22px;height:22px}
+ .subnav{margin-bottom:10px}.phnav button b{font-size:inherit}
+ .slot{height:calc(100svh - 330px);min-height:326px;max-height:520px}
+ .play{margin-top:10px}.front .lgd{display:none}
+}
+.phhead h3 small{display:none}
+@media(min-width:881px){.slot{height:clamp(400px,calc(100vh - 400px),560px);min-height:0}.play{margin-top:16px}}
+@media(max-width:380px){.front .acts{gap:2px}.front .acts .btn:not(.pri){padding:6px 4px;font-size:13.5px}.front .acts .btn:not(.pri) svg{display:none}}
+@media(max-width:700px) and (max-height:655px){.slot{min-height:304px;height:304px}.front .scrubhint{display:none}.play{margin-top:8px}}
+@media(max-width:700px){.front .corner{width:52px;height:52px}.front .word{gap:6px;justify-content:flex-start;padding:2px 0 0}.front .cpic{width:60px;height:60px;max-height:60px}.front .acts{gap:0 4px}.front .acts .btn.pri{min-height:44px}.slot{height:max(304px,calc(100svh - 330px))}.front .acts .btn:not(.pri) svg{display:none}
+ .front .big{font-size:min(44px,calc((100vw - 92px) / var(--n,6) / .62));flex-wrap:nowrap}.front .ipa{flex-wrap:nowrap;white-space:nowrap;gap:12px;font-size:clamp(11px,calc((100vw - 150px) / var(--m) / .6),18px)}}
+@media(min-width:701px){.front .ipa{font-size:min(20px,calc(620px / var(--m)))}}
+@media(max-width:700px) and (max-height:655px){.slot{min-height:318px;height:318px}.front .cpic{width:44px;height:44px;max-height:44px}.front .word{gap:3px}.play{margin-top:4px}}
+.cset2 .seg button{white-space:nowrap}
+@media(max-width:700px){.cset2 #filt{width:100%}.cset2 #filt button{flex:1 1 auto;padding-left:6px;padding-right:6px}}
+
 </style>
 </head>
 <body>
@@ -1320,14 +1365,13 @@ u.gap{min-width:4em}
 <header class="app">
  <div class="wrap">
   <div class="htop"><a class="brand" href="#home"><span class="logo" aria-hidden="true">Aa</span><h1 style="margin:0">ฝึกอังกฤษ <span>Oxford 3000</span></h1></a>
-   <div class="hact"><a class="minijar" href="#pet" aria-label="ลูกอมของฉัน ไปหน้าสัตว์เลี้ยง"><span id="mjar" aria-hidden="true">🍬</span><b id="mjn">0</b></a><button class="hset" id="hset" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="rpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div></div>
+   <div class="hact"><a class="minijar" href="#pet" aria-label="ลูกอมของฉัน ไปหน้าสัตว์เลี้ยง"><span class="mpet" aria-hidden="true">🐾</span><span id="mjar" aria-hidden="true">🍬</span><b id="mjn">0</b></a><button class="hset" id="hset" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="rpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div></div>
   <nav class="tabs" id="tabs" aria-label="เมนูหลัก">
    <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg><span class="lg">หน้าแรก</span><span class="sm">หน้าแรก</span></a>
    <a href="#cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L9 5h2l5 14M6 14h8"/><path d="M17 9c2 1 3 3 3 5s-1 4-3 5"/></svg><span class="lg">ศัพท์</span><span class="sm">ศัพท์</span></a>
    <a href="#phonics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3z"/><path d="M19 11a7 7 0 01-14 0M12 18v3"/></svg><span class="lg">ฝึกอ่าน</span><span class="sm">ฝึกอ่าน</span></a>
    <a href="#grammar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="2"/></svg><span class="lg">แกรมม่า</span><span class="sm">แกรมม่า</span></a>
    <a href="#stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/></svg><span class="lg">บทความ</span><span class="sm">บทความ</span></a>
-   <a href="#pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-6 4-6 7a2 2 0 002 2c1.5 0 2.5-1 4-1s2.5 1 4 1a2 2 0 002-2c0-3-3-7-6-7z"/></svg><span class="lg">สัตว์เลี้ยง</span><span class="sm">สัตว์เลี้ยง</span></a>
   </nav>
  </div>
 </header>
@@ -1343,7 +1387,7 @@ u.gap{min-width:4em}
 
   <section class="view" id="v-phonics" hidden>
    <div id="phsub"></div>
-   <h2 class="sec">ฝึกอ่าน ฝึกออกเสียง</h2>
+   <h2 class="sec vh">ฝึกอ่าน ฝึกออกเสียง</h2>
    <nav class="phnav" id="phnav" aria-label="หมวดโฟนิกส์"></nav>
    <div id="phx"></div>
   </section>
@@ -1351,19 +1395,17 @@ u.gap{min-width:4em}
   <section class="view" id="v-cards" hidden>
    <div id="cdsub"></div>
    <div class="ctop">
-    <div class="lvrow" id="lvls" role="group" aria-label="เลือกระดับ"></div>
+    <div class="cday"><div class="hud2"><span class="tdy">คำใหม่วันนี้ <b id="today">0/10</b></span><span>จำได้ทั้งหมด <b id="kn">0</b></span><span>รอสอบ <b id="qn">0</b></span><span class="fire">ถูกติดกัน <b id="streak">0</b></span><b id="count" hidden></b></div><div class="prog" id="tprog" title="คำใหม่วันนี้ (เป้าหมาย 10 คำ)"><i id="bar"></i></div></div>
     <div class="search"><input id="q" type="search" placeholder="ค้นหาคำ (อังกฤษหรือไทย)" autocomplete="off" aria-label="ค้นหาคำศัพท์"><div id="sugg"></div></div>
     <button class="btn" id="qbtn" aria-label="ค้นหาคำ" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-    <button class="btn" id="setbtn" aria-label="ตัวกรองการ์ด" aria-expanded="false" aria-controls="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>ตั้งค่า</button>
+    <button class="btn" id="setbtn" aria-expanded="false" aria-controls="set"><span id="setlv">ระดับ A1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
    </div>
-   <div class="cset2" id="set" hidden><div class="bar"><div class="grp"><span>แสดง</span><div class="seg" id="filt">
-     <button data-f="learn" aria-pressed="true">เรียน (ทบทวน + คำใหม่)</button><button data-f="todo" aria-pressed="false">ยังไม่จำ</button><button data-f="done" aria-pressed="false">จำได้แล้ว</button><button data-f="all" aria-pressed="false">ทั้งหมด</button></div></div><div class="grp"><span>ความหมาย</span><div class="seg" id="mlang">
+   <div class="cset2" id="set" hidden><div class="lvrow" id="lvls" role="group" aria-label="เลือกระดับ"></div><div class="bar"><div class="grp"><span>แสดง</span><div class="seg" id="filt">
+     <button data-f="learn" aria-pressed="true">แนะนำ</button><button data-f="todo" aria-pressed="false">ยังไม่จำ</button><button data-f="done" aria-pressed="false">จำได้แล้ว</button><button data-f="all" aria-pressed="false">ทั้งหมด</button></div></div><div class="grp"><span>ความหมาย</span><div class="seg" id="mlang">
      <button data-m="th" aria-pressed="true">ไทย</button><button data-m="en" aria-pressed="false">English</button></div></div><div class="grp"><button class="chip" id="shuf" aria-pressed="false">สุ่มลำดับ</button></div></div></div>
    <p class="srsinfo" id="srsinfo" hidden></p>
    <div class="layout">
     <section>
-     <div class="hud2"><span class="tdy">คำใหม่วันนี้ <b id="today">0/10</b></span><span>จำได้ทั้งหมด <b id="kn">0</b></span><span>รอสอบ <b id="qn">0</b></span><span class="fire">ถูกติดกัน <b id="streak">0</b></span><b id="count" hidden></b></div>
-     <div class="prog" id="tprog" title="คำใหม่วันนี้ (เป้าหมาย 10 คำ)"><i id="bar"></i></div>
      <div class="table"><div class="slot" id="slot"></div></div>
      <div class="play">
       <button class="small" id="prev" aria-label="คำก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -1375,10 +1417,9 @@ u.gap{min-width:4em}
       <span class="lbl">ปัดขวา<br>จำได้</span>
       <button class="small" id="next" aria-label="คำถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button>
      </div>
-     <a class="qzgo" href="#quiz">✓ ทดสอบคำศัพท์ (ได้ลูกอม) →</a>
      <p class="hint">ลากมุมขวาล่างเพื่อพลิกการ์ด · ลากนิ้วบนคำจากซ้ายไปขวาเพื่อผสมเสียง · คีย์ลัด: Space พลิก · ← → เปลี่ยนคำ · S ฟัง · 1 ยังไม่จำ · 2 จำได้</p>
     </section>
-    <aside id="side" aria-live="polite"></aside>
+    <details class="sidew" id="sidew"><summary>ดูวิธีอ่านทีละตัว</summary><aside id="side" aria-live="polite"></aside></details><script>if(matchMedia("(min-width:881px)").matches)document.getElementById("sidew").open=true</script>
    </div>
   </section>
 
@@ -1656,11 +1697,11 @@ function cardHTML(c){
   <div class="top"><span class="lv ${d.l}">${d.l}</span><span class="pos">${esc(types)}</span>${st.known[d.w]?'<span class="known">✓ อยู่ในโหล</span>':SUG()[d.w]?'<span class="known sug">📝 รอสอบ</span>':'<span></span>'}</div>
   <div class="word">
    ${pic(d.w,'cpic')}
-   <div class="big" aria-label="${esc(d.w)}">${word}</div>
-   ${sg?`<div class="scrubhint"><svg viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h28M24 2l6 5-6 5"/></svg>แตะ = ฟัง · <b>กดค้าง</b> = ดูวิธีอ่าน · ลาก = ผสมเสียง</div>`:''}
-   <div class="ipa"><span>US <b>${esc(pr.am)}</b></span><span>UK <b>${esc(pr.br)}</b></span></div>
+   <div class="big" style="--n:${Math.max(5,d.w.length)}" aria-label="${esc(d.w)}">${word}</div>
+   ${sg&&Object.keys(st.known).length<5?`<div class="scrubhint"><svg viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h28M24 2l6 5-6 5"/></svg>แตะ = ฟัง · <b>กดค้าง</b> = ดูวิธีอ่าน · ลาก = ผสมเสียง</div>`:''}
+   <div class="ipa" style="--m:${Math.max(16,pr.am.length+pr.br.length)}"><span>US <b>${esc(pr.am)}</b></span><span>UK <b>${esc(pr.br)}</b></span></div>
    ${prSw}
-   <div class="acts"><button class="btn pri" data-act="sp">${SPK}ฟังเสียง</button><button class="btn" data-act="slow">${SLOW}อ่านช้า</button>${sg?`<button class="btn" data-act="step">${STEP}ทีละเสียง</button><button class="btn cwhy" data-act="why">🔍 ทำไมอ่านแบบนี้?</button>`:''}</div>
+   <div class="acts"><button class="btn pri" data-act="sp">${SPK}ฟังเสียง</button><button class="btn" data-act="slow">${SLOW}อ่านช้า</button>${sg?`<button class="btn" data-act="step">${STEP}ทีละเสียง</button><button class="btn cwhy" data-act="why">ทำไมอ่านแบบนี้?</button>`:''}</div>
   </div>
   <details class="lgd"><summary>สีของตัวอักษรหมายถึงอะไร?</summary>${legend()}</details>
   ${corner('พลิกการ์ดดูความหมาย')}
@@ -1873,9 +1914,10 @@ function build(keep,atIndex){
  show();
 }
 function show(anim){const d=list[pos]||null;setCard(MAIN,d);if(d){st.cur=d.w;save()}hud();paint(MAIN,anim)}
+const lvLabel=()=>{$('setlv').textContent=st.lv.length===4?'ทุกระดับ':'ระดับ '+(st.lv.join(' ')||'–')};
 function lvButtons(){
  const c={};DATA.forEach(d=>c[d.l]=(c[d.l]||0)+1);
- $('lvls').innerHTML='<span>ระดับ</span>'+LVL.map(l=>`<button class="chip" data-l="${l}" aria-pressed="${st.lv.includes(l)}">${l}<small>${c[l]||0}</small></button>`).join('');
+ lvLabel();$('lvls').innerHTML='<span>ระดับ</span>'+LVL.map(l=>`<button class="chip" data-l="${l}" aria-pressed="${st.lv.includes(l)}">${l}<small>${c[l]||0}</small></button>`).join('');
 }
 function hud(){
  const all=DATA.filter(x=>st.lv.includes(x.l)),kn=all.filter(x=>st.known[x.w]).length;
@@ -1974,9 +2016,11 @@ let toastT=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.ad
 
 /* ---------- phonics sections ---------- */
 const PHSEC=()=>[{id:'why',title:'ทำไมอ่านแบบนี้',en:'Vowel patterns',col:'#e64980',icon:'🔍'},...C.phonics.map(s=>({id:s.id,title:s.title,en:s.en,col:s.col,icon:s.icon})),{id:'build',title:'สร้างคำ',en:'Word builder',col:'#ff5a36',icon:'✦'},{id:'ptest',title:'แบบทดสอบเสียง',en:'Sound quiz',col:'#7048e8',icon:'🎯'},{id:'ear',title:'ฝึกหูคู่เสียง',en:'Minimal pairs',col:'#0c8599',icon:'👂'}];
+const PHPR=['build','ptest','ear'];
 function phNav(){
- const cur=st.phs||'why';
- $('phnav').innerHTML=PHSEC().map(s=>`<button data-phsec="${s.id}" aria-pressed="${cur===s.id}" style="--sc:${s.col}"><span class="ico">${esc(s.icon)}</span><span><b>${esc(s.title)}</b><small>${esc(s.en)}</small></span></button>`).join('');
+ const cur=st.phs||'why',pr=PHPR.includes(cur);
+ $('phsub').innerHTML=`<nav class="subnav" aria-label="ฝึกอ่าน"><button data-phsec="why" ${pr?'':'aria-current="page"'}>เรียนเสียง</button><button data-phsec="ear" ${pr?'aria-current="page"':''}>ฝึกและทดสอบ</button></nav>`;
+ $('phnav').innerHTML=PHSEC().filter(s=>PHPR.includes(s.id)===pr).map(s=>`<button data-phsec="${s.id}" aria-pressed="${cur===s.id}">${esc(s.title)}</button>`).join('');
 }
 function tileHTML(it){
  const toks=it.p?it.p.split(' '):[];
@@ -1988,7 +2032,7 @@ function tileHTML(it){
 const BL_IPA={bl:'bl',cl:'kl',fl:'fl',gl:'ɡl',pl:'pl',sl:'sl',br:'br',cr:'kr',dr:'dr',fr:'fr',gr:'ɡr',pr:'pr',tr:'tr',thr:'θr',sk:'sk',sm:'sm',sn:'sn',sp:'sp',st:'st',sw:'sw',tw:'tw',str:'str',spr:'spr',scr:'skr',spl:'spl',squ:'skw',nd:'nd',nt:'nt',mp:'mp',ft:'ft',lt:'lt',sk_:'sk',st_:'st',s_s:'s',s_z:'z',es:'ɪz',ed_t:'t',ed_d:'d',ed_id:'ɪd',ing:'ɪŋ',tion:'ʃən',le:'əl',er:'ə(r)'};
 function phonicsView(){
  if(!st.why0){st.why0=1;st.phs='why';save()}
- phNav();const cur=st.phs||'why';$('phsub').innerHTML='';
+ phNav();const cur=st.phs||'why';
  if(cur==='build'){builderView();return}
  if(cur==='ear'){earView();return}
  if(cur==='why'){whyPaint();return}
@@ -2207,12 +2251,12 @@ const VIEWS=['home','cards','phonics','quiz','grammar','errors','stories','pet',
 function route(){
  let v=location.hash.slice(1);v=VALIAS[v]||v;if(v&&!VIEWS.includes(v)&&document.body.dataset.view&&document.getElementById(v)){document.getElementById(v).scrollIntoView({block:'start'});return}if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;if(!['home','pet','grammar','errors'].includes(v)){loadAU();loadPics()}
  VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
- document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(TABOF[v]||v)?'page':'false'));
+ document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(TABOF[v]||v)?'page':'false'));document.querySelector('.minijar').setAttribute('aria-current',v==='pet'?'page':'false');
  stop();playing++;
  setTimeout(()=>{try{cardLockUI()}catch(_){}},80);
  if(v==='phonics')phonicsView();
  if(v==='errors'){$('ersub').innerHTML=gsub('e');errorsView()}
- if(v==='cards'){$('cdsub').innerHTML='';if(st.f==='learn'&&MAIN)build(nextLearnWord())}
+ if(v==='cards'){$('cdsub').innerHTML=subnav('cards');if(st.f==='learn'&&MAIN)build(nextLearnWord())}
  if(v==='quiz')quizView();
  if(v==='level'){levelView();loadExt()}
  if(v==='home')homeView();
@@ -2247,7 +2291,7 @@ document.addEventListener('click',e=>{
  if(D.el){st.el=D.el;save();errorsView();return}
  if(D.goto&&D.g){T=null;curG=D.g;location.hash=D.goto;return}
  if(D.goto&&D.story){curStory=D.story;SQ=null;SQP='read';SQY=0;const sy=C.stories.find(x=>x.id===D.story);if(sy)st.sl=sy.level;location.hash=D.goto;return}
- if(D.l){const l=D.l;st.lv=st.lv.includes(l)?st.lv.filter(x=>x!==l):[...st.lv,l].sort();t.setAttribute('aria-pressed',st.lv.includes(l));save();build();return}
+ if(D.l){const l=D.l;st.lv=st.lv.includes(l)?st.lv.filter(x=>x!==l):[...st.lv,l].sort();t.setAttribute('aria-pressed',st.lv.includes(l));lvLabel();save();build();return}
  if(D.f){st.f=D.f;setSeg('filt','f',st.f);save();build();return}
  if(D.m){st.m=D.m;setSeg('mlang','m',st.m);save();paint(MAIN);return}
  if(D.ph){SK().pt++;sayPh([D.ph]);return}
@@ -2264,6 +2308,7 @@ document.addEventListener('click',e=>{
  if(D.si!==undefined){pick(MAIN,+D.si);return}
  if(D.pop){openPop(D.pop,t);return}
  if(D.jar){st.jar=D.jar;save();drawJar();return}
+ if(D.gl){st.gl=D.gl;save();grammarView();return}
  if(D.sl){st.sl=D.sl;save();storiesView();return}
  if(D.story!==undefined){curStory=D.story||null;SQ=null;SQP='read';SQY=0;playing++;stop();storiesView();scrollTo(0,0);return}
  if(D.sent){playing++;sound('st',D.sent,D.say,st.rate);return}
@@ -2653,7 +2698,7 @@ function learnView(){const cur=BYW[st.cur];
   <a class="lh" href="#cards" data-due="1" style="--hc:#7048e8"><span class="hico">🔁</span><b>ทบทวนตามรอบ${dueN()?` <em class="dueb">${dueN()}</em>`:''}</b><span>${dueN()?`วันนี้มี ${dueN()} คำถึงรอบ จำได้ = เว้นนานขึ้น ลืม = กลับมาเจอเร็วขึ้น`:'ยังไม่มีคำถึงรอบวันนี้ คำที่ปัดว่าจำได้จะวนกลับมาให้ทบทวนเอง'}</span></a>
   <a class="lh" href="#quiz" style="--hc:#e8590c"><span class="hico">✓</span><b>ทดสอบคำศัพท์</b><span>ฟังแล้วเลือกความหมาย · พิมพ์คำจากภาษาไทย · เติมคำในประโยค รอบละ 10 ข้อ</span></a>
  </div>`}
-function subnav(cur){return `<nav class="subnav" aria-label="ศัพท์"><a href="#cards">แฟลชการ์ด</a><a href="#quiz" aria-current="page">ทดสอบคำศัพท์</a></nav>`}
+function subnav(cur){return `<nav class="subnav" aria-label="ศัพท์"><a href="#cards" ${cur==='cards'?'aria-current="page"':''}>แฟลชการ์ด</a><a href="#quiz" ${cur==='quiz'?'aria-current="page"':''}>ทดสอบคำศัพท์</a></nav>`}
 function gsub(cur){return `<nav class="subnav" aria-label="แกรมม่า"><a href="#grammar" ${cur==='g'?'aria-current="page"':''}>บทเรียน</a><a href="#sent" ${cur==='s'?'aria-current="page"':''}>แต่งประโยค</a><a href="#errors" ${cur==='e'?'aria-current="page"':''}>หาที่ผิด</a></nav>`}
 
 /* ---------- generic test runner ---------- */
@@ -2698,14 +2743,16 @@ function testClick(t){
 
 /* ---------- grammar (list → lesson → test) ---------- */
 let curG=null;
+const lvPick=(k,ls,cur)=>`<div class="slv" role="group" aria-label="เลือกระดับ">${ls.map(l=>`<button data-${k}="${l}" aria-pressed="${cur===l}" style="--lc:${LCOL[l]}"><b>${l}</b><span>${LVDESC[l][0]}</span></button>`).join('')}</div>`;
 function grammarView(){
  if(T&&T.kind==='g')return renderTest();
  if(curG){const g=C.grammar.find(x=>x.id===curG);if(g)return topic(g)}
  const s=SK();
+ const GL=LVL.filter(l=>C.grammar.some(g=>g.level===l));if(!GL.includes(st.gl))st.gl=GL[0];
  $('grx').innerHTML=`<h2 class="sec">แกรมม่า</h2><p class="lead">เลือกเรื่อง อ่านความหมายและวิธีใช้ ดูตัวอย่าง แล้วทดสอบเรื่องละ 30 ข้อ (ง่าย · ปานกลาง · ข้อหลอก)</p>
- ${LVL.map(l=>{const gs=C.grammar.filter(g=>g.level===l);return gs.length?`<h4><span class="lv ${l}">${l}</span></h4><div class="glist">${gs.map(g=>{const b=s.g[g.id];return `<button class="gcard" data-g="${g.id}"><b>${esc(g.title)}</b><span>${esc(g.th||'')}</span>${b!=null?`<em class="gsc ${b>=80?'hi':b>=50?'mid':'lo'}">${b}%</em>`:'<em class="gsc no">ยังไม่ทดสอบ</em>'}</button>`}).join('')}</div>`:''}).join('')}`;
+ ${lvPick('gl',GL,st.gl)}${[st.gl].map(l=>{const gs=C.grammar.filter(g=>g.level===l);return gs.length?`<div class="glist">${gs.map(g=>{const b=s.g[g.id];return `<button class="gcard" data-g="${g.id}"><b>${esc(g.title)}</b><span>${esc(g.th||'')}</span>${b!=null?`<em class="gsc ${b>=80?'hi':b>=50?'mid':'lo'}">${b}%</em>`:''}</button>`}).join('')}</div>`:''}).join('')}`;
 }
-function topic(g){
+function topic(g){st.gl=g.level;
  const best=SK().g[g.id],n=(QZ.g[g.id]||[]).length;
  $('grx').innerHTML=`<div class="gtopic"><button class="back-l" data-g="">← กลับไปหัวข้อทั้งหมด</button>
  <div class="gsteps"><span class="on">1 เข้าใจความหมาย</span><span class="on">2 ดูวิธีใช้และตัวอย่าง</span><span>3 ทดสอบ</span></div>
@@ -2724,9 +2771,9 @@ function storiesView(){
  if(!LVL.includes(st.sl))st.sl='A1';
  const list=C.stories.filter(s=>s.level===st.sl),R=SK().r;
  $('stx').innerHTML=`<h2 class="sec">นิทาน · บทความ</h2><p class="lead">เลือกระดับก่อน ยิ่งระดับสูง ศัพท์ยิ่งยาก และคำถามจะให้ตีความมากขึ้น อ่านจบแล้วตอบคำถามท้ายเรื่อง (ปรนัย 5 ข้อ · เขียน 2 ข้อ)</p>
- <div class="slv" role="group" aria-label="เลือกระดับ">${LVL.map(l=>`<button data-sl="${l}" aria-pressed="${st.sl===l}" style="--lc:${LCOL[l]}"><b>${l}</b><span>${LVDESC[l][0]}</span><small>${LVDESC[l][1]}</small></button>`).join('')}</div>
+ ${lvPick('sl',LVL,st.sl)}
  <div class="slist">${list.map(s=>{const ws=new Set();s.paras.forEach(p=>p.en.forEach(t=>(t.match(/[A-Za-z]+(?:'[a-z]+)?/g)||[]).forEach(w=>{const l=lem(w);l&&ws.add(l)})));const k=[...ws].filter(w=>st.known[w]||basicW(w)).length;
-  return `<button class="scard" data-story="${s.id}"><span class="lv ${s.level}" style="align-self:flex-start">${s.level}</span><b>${esc(s.title)}</b><span>${esc(s.th)}</span><div class="meta"><span>${s.paras.reduce((a,p)=>a+p.en.length,0)} ประโยค · ${storyWC(s)} คำ · ~${Math.max(1,Math.round(storyWC(s)/80))} นาที</span><span>รู้แล้ว ${k}/${ws.size} คำ</span>${R[s.id]!=null?`<span class="done">ตอบถูก ${R[s.id]}%</span>`:''}</div></button>`}).join('')}</div>`;
+  return `<button class="scard" data-story="${s.id}"><b>${esc(s.title)}</b><span>${esc(s.th)}</span><div class="meta"><span>~${Math.max(1,Math.round(storyWC(s)/80))} นาที</span><span>รู้แล้ว ${k}/${ws.size} คำ</span>${R[s.id]!=null?`<span class="done">ตอบถูก ${R[s.id]}%</span>`:''}</div></button>`}).join('')}</div>`;
 }
 let SQ=null,SQP='read',SQY=0;// SQ = saved answers {id, mc:[pick|null], w:[{txt,score,fb}]}; SQP = 'read' | 'q'
 function sqState(id){const A=st.sqa||(st.sqa={});const x=A[id]||(A[id]={mc:[],w:[{},{}]});x.id=id;x.busy=0;x.w.forEach(w=>{w.busy=0;delete w.err});if(x.sub==null){const Q=QZ.s[id];x.sub=Q&&x.mc.filter(v=>v!=null).length>=Q.mc.length?1:0}return x}
@@ -3394,10 +3441,9 @@ function homeView(){
   <li><b>เก็บลูกอม</b> · ได้จากคำที่จำได้และแบบทดสอบต่าง ๆ</li>
   <li><b>เลี้ยงสัตว์</b> · ให้ลูกอมสัตว์เลี้ยงจนโต ปลดล็อกตัวใหม่</li></ol><p class="introsm">รายละเอียดอื่น ๆ แอปจะบอกเมื่อถึงตอนนั้น</p>
   <button class="btn pri" data-intro="1">เข้าใจแล้ว เริ่มกันเลย</button></div>`}
- ${pathHero()}<div class="home3"><div class="today"><div class="tdh"><div><h2>ภารกิจวันนี้</h2><p>${done===M.length?'ทำครบทุกภารกิจแล้ว เก่งมาก! 🎉':`ทำให้ครบ ${M.length} อย่าง ใช้เวลาประมาณ ${M.length*5} นาที`}</p></div>
+ ${pathHero()}<div class="home3"><div class="today"><div class="tdh"><div><h2>ภารกิจวันนี้</h2><p>${done===M.length?'ทำครบทุกภารกิจแล้ว เก่งมาก! 🎉':`${M.length} อย่าง ประมาณ ${M.length*5} นาที`}</p></div>
   <div class="ring" style="--p:${done/M.length*100}"><b>${done}/${M.length}</b><small>เสร็จแล้ว</small></div></div>
   <div class="msn">${M.map(m=>`<a class="mi${m.ok?' ok':''}" ${m.a} style="--hc:${m.c}"><span class="chk">${m.ok?'✓':m.i}</span><span class="hb"><b>${esc(m.t)}</b><span>${esc(m.s)}</span>${m.p!=null&&!m.ok?`<i class="mp"><b style="width:${m.p*100}%"></b></i>`:''}</span><em>${m.ok?'เสร็จแล้ว':'เริ่ม →'}</em></a>`).join('')}</div>
-  <div class="hstart"><a class="btn big" href="#cards" data-learn="1">ฝึกแฟลชการ์ด →</a><span>${nw?`เรียนต่อที่คำว่า <b>${wT(nw)}</b>`:'เรียนครบทุกคำในระดับที่เลือกแล้ว'}${due?` · มีคำถึงรอบทบทวน ${due} คำ (ขึ้นก่อน)`:''}</span><a class="hph" href="#phonics">อ่านภาษาอังกฤษยังไม่คล่อง? เริ่มที่ฝึกออกเสียงก่อน →</a></div>
   ${qn?`<div class="hq${qn>=AUTO_N?' lock':''}">${qn>=AUTO_N?'🔒':'📝'} คำรอสอบ <b>${qn}</b>/${AUTO_N} คำ <small>(ครบ ${AUTO_N} ต้องสอบก่อนเรียนต่อ)</small> <button class="btn sm" data-qzsug="1">สอบเลย</button></div>`:''}
   ${st.pdn?`<p class="pstreak">🔥 ฝึกต่อเนื่อง <b>${st.pdn}</b> วัน</p>`:''}</div>
  <a class="hcard hpet" href="#pet"><span class="hpspr">${q.fed?sprHTML(p.cur,PETS[p.cur].f.idle,'mini'):eggSVG(p.cur)}</span><div><small>สัตว์เลี้ยงของฉัน</small><b>${esc(q.name)}</b><span>🍬 ${p.bag.length} เม็ด · ${q.fed?`กินไปแล้ว ${q.fed} เม็ด`:'ยังเป็นไข่ ให้ลูกอม 1 เม็ดเพื่อฟัก'}</span><span class="hl">ไปหาสัตว์เลี้ยง →</span></div></a>
@@ -3545,14 +3591,16 @@ function qMake(w,type){const d=BYW[w];let k=type==='mix'?['listen','en2th','th2e
 function quizStart(words,retry){const q=QZST();QV={items:words.map(w=>qMake(w,q.type)),i:0,right:0,wrong:[],pick:null,typed:null,retry:!!retry,hint:0};quizRender();scrollTo(0,0);quizAuto()}
 function quizAuto(){const it=QV?.items[QV.i];if(!it||QV.pick!==null)return;if(it.k==='listen')setTimeout(()=>sayWord(it.w),250);if(it.k==='th2en')setTimeout(()=>$('qzin')?.focus(),60)}
 function quizView(){$('qzsub').innerHTML=subnav('quiz');if(QV)return quizRender();quizSetup()}
+let QOPEN=false;document.addEventListener('toggle',e=>{if(e.target.classList?.contains('qzopt')&&e.target.isConnected)QOPEN=e.target.open},true);
 function quizSetup(){const q=QZST(),dw=dueWords(),dS=new Set(dw),dn=dw.length,knA=Object.keys(st.known).filter(w=>BYW[w]&&!dS.has(w)),kn=knA.length,nwA=DATA.filter(d=>st.lv.includes(d.l)&&!st.known[d.w]).map(d=>d.w),nw=nwA.length,cnt={auto:new Set([...dw,...knA,...nwA]).size,due:dn,known:kn,new:nw},last=(SK().vq||[]).slice(-5);
  $('qzx').innerHTML=`<h2 class="sec">ทดสอบคำศัพท์</h2><p class="lead">ทดสอบว่าจำได้จริงไหม ตอบถูกคำนั้นจะเว้นรอบทบทวนนานขึ้น ตอบผิดจะกลับมาให้ทบทวนวันนี้</p>
  ${sugN()?`<div class="qzdue qzsug">📝 คำรอสอบ <b>${sugN()}</b>/${AUTO_N} คำ <small>(ครบ ${AUTO_N} ต้องสอบก่อนเรียนต่อ)</small> <button class="btn sm pri" data-qzsug="1">สอบเลย</button></div>`:''}
  ${dn?`<div class="qzdue">🔁 วันนี้มี <b>${dn}</b> คำถึงรอบทบทวน <button class="btn sm" data-qzgo="due">ทดสอบคำที่ถึงรอบเลย</button></div>`:''}
- <div class="qzset"><h4>เลือกคำจาก</h4><div class="qopts">${Object.keys(QSRC).map(k=>`<button class="qopt" data-qzsrc="${k}" aria-pressed="${q.src===k}" ${cnt[k]?'':'disabled'}><b>${QSRC[k]}</b><small>${cnt[k]} คำ${k==='new'?' · ระดับ '+st.lv.join(', '):''}</small></button>`).join('')}</div>
+ <div class="qzset"><div class="qzgo2"><button class="btn pri big" data-qzgo="${q.src}" ${cnt[q.src]?'':'disabled'}>เริ่มทดสอบ ${q.n} ข้อ →</button></div>
+ <details class="qzopt" ${QOPEN?'open':''}><summary><span><b>ปรับแบบทดสอบ</b><small>${QSRC[q.src].split(' (')[0]} · ${QTYPES[q.type]}</small></span></summary><h4>เลือกคำจาก</h4><div class="qopts">${Object.keys(QSRC).map(k=>`<button class="qopt" data-qzsrc="${k}" aria-pressed="${q.src===k}" ${cnt[k]?'':'disabled'}><b>${QSRC[k]}</b><small>${cnt[k]} คำ${k==='new'?' · ระดับ '+st.lv.join(', '):''}</small></button>`).join('')}</div>
  <h4>รูปแบบคำถาม</h4><div class="qopts">${Object.keys(QTYPES).map(k=>`<button class="qopt" data-qztype="${k}" aria-pressed="${q.type===k}"><b>${{mix:'🎲',listen:'🔊',en2th:'👀',th2en:'⌨️',cloze:'✏️'}[k]} ${QTYPES[k]}</b></button>`).join('')}</div>
  <h4>จำนวนข้อ</h4><div class="seg">${[10,20,30].map(n=>`<button data-qzn="${n}" aria-pressed="${q.n===n}">${n} ข้อ</button>`).join('')}</div>
- <div class="qzgo"><button class="btn pri big" data-qzgo="${q.src}" ${cnt[q.src]?'':'disabled'}>เริ่มทดสอบ →</button></div>
+ </details>
  ${last.length?`<p class="qzlast">ผลล่าสุด: ${last.map(x=>`<span class="${x>=80?'hi':x>=50?'mid':'lo'}">${x}%</span>`).join(' ')}</p>`:''}</div>`}
 function qHelp(it,d,Q){let h='';
  if(!it.opts&&Q.typed){const a=Q.typed,b=it.w.toLowerCase();const m=a.length,n=b.length;let pr=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const cu=[i];for(let j=1;j<=n;j++)cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));pr=cu}const ed=pr[n];if(ed&&ed<=2&&n>=4)h+=`<small class="qwhy">✍️ เกือบถูก! สะกดผิด ${ed} ตัว ลองเทียบ: <s>${esc(a)}</s> → <b>${wT(it.w)}</b></small>`}
@@ -3649,7 +3697,7 @@ async function load(){
 (()=>{const SEL='.lead:not(.keep),.note,.hint,.pnote,.pshn,.tipme,.rvh.tipme';const HEAD='h2,h3,h4,h5,.palh,.pshh,.pbh,.sqbox>h3';
  const seen=new Set();let pend=0,pop=null;
  const key=b=>(location.hash||'#')+'|'+b._t.slice(0,60);
- function flash(){const pg='pg|'+(location.hash||'#');document.querySelectorAll('.tipb').forEach(b=>{if(!b.offsetParent||seen.has(key(b)))return;if(seen.has(pg)){seen.add(key(b));return}seen.add(pg);seen.add(key(b));b.classList.add('show');clearTimeout(b._f);b._f=setTimeout(()=>b.classList.remove('show'),4000)})}
+ function flash(){if((st.tipf||0)>=3)return;st.tipf=(st.tipf||0)+1;const pg='pg|'+(location.hash||'#');document.querySelectorAll('.tipb').forEach(b=>{if(!b.offsetParent||seen.has(key(b)))return;if(seen.has(pg)){seen.add(key(b));return}seen.add(pg);seen.add(key(b));b.classList.add('show');clearTimeout(b._f);b._f=setTimeout(()=>b.classList.remove('show'),4000)})}
  function scan(){pend=0;document.querySelectorAll(SEL).forEach(el=>{if(el._tip||el.closest('.fcm,.tipp'))return;const t=el.innerHTML.trim();if(!t)return;el._tip=1;
   const b=document.createElement('button');b.type='button';b.className='tipb';b.setAttribute('aria-label','คำแนะนำ');b.innerHTML='<i>!</i><span class="tipl">คำแนะนำ</span>';b._t=t;
   let h=el.previousElementSibling;if(h&&h.matches('.pshh,.pbh'))h=h.querySelector('h3,b')||h;
@@ -4169,7 +4217,7 @@ const SBL=[['s','สั้น','3–4 คำ',3,4],['m','กลาง','5–6 �
 function sbPool(l){const [, , ,a,b]=SBL.find(x=>x[0]===l),n=s=>s.split(' ').length,ok=s=>n(s)>=a&&n(s)<=b;
  return [...LP.flatMap((L,i)=>L.s.map((s,j)=>ok(s[0])?{s,say:()=>lpSay(i,j)}:0)),...SPOOL.map(([k,en,th])=>ok(en)?{s:[en,th],say:()=>sound('ex',k,en,st.rate)}:0)].filter(Boolean)}
 function sentView(){const el=$('snx');if(SBS){sbsPaint();return}const B=st.sbbest||{};
- el.innerHTML=`<h2 class="h2">แต่งประโยค</h2><p class="lpin">ดูความหมายภาษาไทย แล้วแตะคำภาษาอังกฤษเรียงให้เป็นประโยค รอบละ 10 ข้อ ตอบเสร็จได้ฟังเสียงประโยคที่ถูก</p><div class="lptip">💡 ภาษาอังกฤษเรียง <b>ใคร + ทำ + อะไร</b> เหมือนไทย แต่คำบอกลักษณะอยู่หน้าสิ่งของ เช่น a <b>new</b> car = รถใหม่</div>
+ el.innerHTML=`<h2 class="h2">แต่งประโยค</h2><p class="lead">ดูความหมายภาษาไทย แล้วแตะคำภาษาอังกฤษเรียงให้เป็นประโยค รอบละ 10 ข้อ ตอบเสร็จได้ฟังเสียงประโยคที่ถูก</p><div class="lptip">💡 ภาษาอังกฤษเรียง <b>ใคร + ทำ + อะไร</b> เหมือนไทย แต่คำบอกลักษณะอยู่หน้าสิ่งของ เช่น a <b>new</b> car = รถใหม่</div>
  <div class="lplist">${SBL.map(([k,t,d])=>`<button class="lpi" data-sbstart="${k}"><span class="lpno">🧩</span><span class="lpb"><b>ประโยค${t}</b><span>${d} · ${sbPool(k).length} ประโยค</span></span><em>${B[k]!=null?'ดีที่สุด '+B[k]+'%':'เริ่ม →'}</em></button>`).join('')}</div>`}
 function sbsPaint(){const S=SBS;if(S.done){const R=S.done;$('snx').innerHTML=`<div class="lpx"><div class="lpcard lpres"><div class="lpbig">${R.p>=80?'🎉':'💪'}</div><h3>ได้ ${S.pt} จาก ${S.it.length} คะแนน</h3><p class="lpp">${R.p}%</p>${rewardHTML(R.r)}${S.it.some(b=>b.res!==1)?`<h4>ประโยคที่ควรดูอีกครั้ง</h4><div class="lpss">${S.it.map((b,i)=>b.res===1?'':`<button class="lps" data-sbrep="${i}">${SPK}<span><b>${esc(b.en)}</b><small>${esc(b.th)}</small></span></button>`).join('')}</div>`:''}<div class="acts"><button class="btn pri big" data-sbstart="${S.l}">เล่นอีกรอบ</button><button class="btn" data-sbquit="1">เลือกระดับ</button></div></div></div>`;return}
  $('snx').innerHTML=`<div class="lpx"><div class="qzhead"><button class="back-l" data-sbquit="1">← ออก</button><span>ข้อ ${S.n+1}/${S.it.length}</span><span class="qzsc">✓ ${S.pt}</span></div><div class="prog"><i style="width:${S.n/S.it.length*100}%"></i></div><div class="lpcard">${sbHTML(S.it[S.n],S.n===S.it.length-1?'ดูคะแนน →':'ข้อต่อไป →')}</div></div>`}

@@ -1254,6 +1254,20 @@ u.gap{min-width:4em}
 .wqo.two button{flex-direction:column;justify-content:center;text-align:center;gap:2px}.wqo.two b{font-size:22px}.wqo small{color:var(--mute)}
 .wqo button span{font-size:20px}.wqo .right{border-color:#40c057;background:#ebfbee}.wqo .wrong{border-color:#fa5252;background:#fff5f5}.wqo .dim{opacity:.5}
 @media (max-width:520px){.wth,.wtr{grid-template-columns:30px 1fr 1fr;gap:5px}.wsnd{padding:5px 8px;font-size:13px}.wex{padding:4px 7px}.wword{font-size:15px}.wword.big{font-size:38px}}
+/* flashcard why */
+.cwhy{display:block;margin:8px auto 0;border:1px dashed #f783ac;background:#fff0f6;color:#c2255c;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+.cwm .fcbox{max-width:520px;max-height:86vh;overflow:auto;position:relative}
+.cwx{position:absolute;top:10px;right:10px}
+.cwm h3{margin:0 36px 10px 0}.cwm h4{margin:14px 0 6px;font-size:14px;color:var(--mute)}
+.cwword{font:700 40px Lexend,sans-serif;text-align:center;letter-spacing:1px}.cwg{color:var(--c)}
+.cwipa{text-align:center;color:var(--mute);display:flex;gap:8px;justify-content:center;align-items:center;margin:4px 0 6px}
+.cwstep{text-align:left;border-left:4px solid var(--c);background:#f8f9fa;border-radius:10px;padding:10px 12px;margin:6px 0}
+.cwstep p{margin:4px 0 0;line-height:1.6;font-size:14px}
+.cwh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cwgg{font:700 24px Lexend,sans-serif;color:var(--c)}
+.cwp{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-weight:700;cursor:pointer;min-height:34px}.cwp svg{width:14px;height:14px}
+.cwsil{color:var(--mute);font-size:13px}.cwst{background:#fff3bf;color:#a66b00;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.cwnote{color:var(--mute);font-size:13px}
 
 </style>
 </head>
@@ -1589,6 +1603,7 @@ function cardHTML(c){
    <div class="ipa"><span>US <b>${esc(pr.am)}</b></span><span>UK <b>${esc(pr.br)}</b></span></div>
    ${prSw}
    <div class="acts"><button class="btn pri" data-act="sp">${SPK}ฟังเสียง</button><button class="btn" data-act="slow">${SLOW}อ่านช้า</button>${sg?`<button class="btn" data-act="step">${STEP}ทีละเสียง</button>`:''}</div>
+   ${sg?'<button class="cwhy" data-act="why">🔍 ทำไมอ่านแบบนี้?</button>':''}
   </div>
   <details class="lgd"><summary>สีของตัวอักษรหมายถึงอะไร?</summary>${legend()}</details>
   ${corner('พลิกการ์ดดูความหมาย')}
@@ -1721,7 +1736,7 @@ function bindCard(c,canSwipe){
   if(t.dataset.ex!==undefined){sound('ex',c.d.i+'_'+t.dataset.ex,t.dataset.say,st.rate);return}
   if(t.dataset.pr){c.pr=+t.dataset.pr;c.sel=firstSel(c);paint(c);return}
   const a=t.dataset.act;
-  if(a==='sp'){stepping++;sayW(c.d)}else if(a==='slow'){stepping++;sayW(c.d,0.6)}else if(a==='step')stepRead(c);
+  if(a==='sp'){stepping++;sayW(c.d)}else if(a==='slow'){stepping++;sayW(c.d,0.6)}else if(a==='step')stepRead(c);else if(a==='why')whyCard(c);
  });
 }
 
@@ -3999,6 +4014,28 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-wsay],[dat
  if(D.wq2!=null&&it.s2==null){it.s2=+D.wq2;const ok=it.s2===(it.rule==='closed'?0:1);if(ok)WQ.p++;else it.miss=1;SFX.play(ok?'ok':'bad');whyPaint();setTimeout(()=>sayWord(it.w),250);$('phx').querySelector('[data-wqnext]')?.focus({preventScroll:true});return}
  if(D.wqnext){WQ.i++;whyPaint();return}
 });
+/* ---------- flashcard: why is this word read like this ---------- */
+const VKIND=new Set(['short','long','team','r','schwa']);
+function whyCard(c){const sg=segsOf(c);if(!sg)return;stop();const w=c.d.w;
+ const word=sg.map(s=>`<span class="cwg" style="--c:${KCOL[KIND[s[2]]||'cons']}">${esc(s[0])}</span>`).join('');
+ const step=(s,i)=>{const k=KIND[s[2]]||'cons',[t,b]=explain(s,w,sg,i),toks=s[1]?split(s[1]):[],th=toks.map(x=>PH[x]?.[0]).filter(Boolean).join(' ');
+  return `<div class="cwstep" style="--c:${KCOL[k]}"><div class="cwh"><span class="cwgg">${esc(s[0])}</span><span>→</span>${s[1]?`<button class="cwp" data-cwph="${esc(s[1])}">${SPK}/${esc(s[1])}/${th?` ≈ ${esc(th)}`:''}</button>`:'<span class="cwsil">ไม่ออกเสียง</span>'}${s[3]===1?'<span class="cwst">ลงเสียงหนัก</span>':''}</div><b>${t}</b><p>${b}</p></div>`};
+ const V=sg.map((s,i)=>[s,i]).filter(([s])=>VKIND.has(KIND[s[2]])),O=sg.map((s,i)=>[s,i]).filter(([s])=>!VKIND.has(KIND[s[2]])&&!['cons','sep'].includes(s[2]));
+ const m=document.createElement('div');m.className='fcm cwm';
+ m.innerHTML=`<div class="fcbox" role="dialog" aria-modal="true" aria-label="ทำไมอ่านแบบนี้"><button class="pshx cwx" data-x aria-label="ปิด">✕</button>
+  <h3>🔍 ทำไม “${esc(w)}” อ่านแบบนี้</h3>
+  <div class="cwword">${word}</div><div class="cwipa">${esc(c.d.pr[Math.min(c.pr,c.d.pr.length-1)].am)} <button class="btn" data-cwsay="1">${SPK}ฟังคำ</button></div>
+  ${V.length?`<h4>สระ: ตัวที่ทำให้อ่านต่างกัน</h4>${V.map(([s,i])=>step(s,i)).join('')}`:''}
+  ${O.length?`<h4>ตัวอักษรที่มีกฎพิเศษ</h4>${O.map(([s,i])=>step(s,i)).join('')}`:''}
+  <p class="cwnote">ตัวอื่น ๆ เป็นพยัญชนะที่อ่านตามเสียงปกติ</p>
+  <div class="acts"><a class="btn" href="#phonics" data-cwrules="1">ดูกฎสระทั้งหมด →</a><button class="btn pri" data-x>เข้าใจแล้ว</button></div></div>`;
+ document.body.appendChild(m);
+ m.addEventListener('click',e=>{const t=e.target.closest('[data-x],[data-cwph],[data-cwsay],[data-cwrules]');if(e.target===m){m.remove();return}if(!t)return;
+  if(t.dataset.x!=null){m.remove();stop();return}
+  if(t.dataset.cwph){const k=split(t.dataset.cwph);k.every(x=>PH[x])?sayPh(k):sayW(c.d);return}
+  if(t.dataset.cwsay){sayW(c.d);return}
+  if(t.dataset.cwrules){st.phs='why';st.why0=1;WQ=null;save();m.remove()}});
+ setTimeout(()=>sayW(c.d),150)}
 load().catch(e=>{$('load').textContent='โหลดคำศัพท์ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง';console.error(e)});
 }
 </script>

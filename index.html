@@ -1392,7 +1392,7 @@ u.gap{min-width:4em}
 <header class="app">
  <div class="wrap">
   <div class="htop"><a class="brand" href="#home"><span class="logo" aria-hidden="true">Aa</span><h1 style="margin:0">ฝึกอังกฤษ <span>Oxford 3000</span></h1></a>
-   <div class="hact"><a class="minijar" href="#pet" aria-label="ลูกอมของฉัน ไปหน้าสัตว์เลี้ยง"><span id="mjar" aria-hidden="true">🍬</span><b id="mjn">0</b></a><button class="hset" id="hset" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="rpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div></div>
+   <div class="hact"><span class="minijar" aria-label="ลูกอมของฉัน"><span id="mjar" aria-hidden="true">🍬</span><b id="mjn">0</b></span><button class="hset" id="hset" aria-label="ตั้งค่า" aria-expanded="false" aria-controls="rpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div></div>
   <nav class="tabs" id="tabs" aria-label="เมนูหลัก">
    <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg><span class="lg">หน้าแรก</span><span class="sm">หน้าแรก</span></a>
    <a href="#cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L9 5h2l5 14M6 14h8"/><path d="M17 9c2 1 3 3 3 5s-1 4-3 5"/></svg><span class="lg">ศัพท์</span><span class="sm">ศัพท์</span></a>
@@ -2280,7 +2280,7 @@ const VIEWS=['home','cards','phonics','quiz','grammar','errors','stories','pet',
 function route(){
  let v=location.hash.slice(1);v=VALIAS[v]||v;if(v&&!VIEWS.includes(v)&&document.body.dataset.view&&document.getElementById(v)){document.getElementById(v).scrollIntoView({block:'start'});return}if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;if(!['home','pet','grammar','errors'].includes(v)){loadAU();loadPics()}
  VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
- document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(TABOF[v]||v)?'page':'false'));document.querySelector('.minijar').setAttribute('aria-current',v==='pet'?'page':'false');
+ document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(TABOF[v]||v)?'page':'false'));
  stop();playing++;
  setTimeout(()=>{try{cardLockUI()}catch(_){}},80);
  if(v==='phonics')phonicsView();
@@ -3476,7 +3476,6 @@ function homeView(){
   <div class="msn">${M.map(m=>`<a class="mi${m.ok?' ok':''}" ${m.a} style="--hc:${m.c}"><span class="chk">${m.ok?'✓':m.i}</span><span class="hb"><b>${esc(m.t)}</b><span>${esc(m.s)}</span>${m.p!=null&&!m.ok?`<i class="mp"><b style="width:${m.p*100}%"></b></i>`:''}</span><em>${m.ok?'เสร็จแล้ว':'เริ่ม →'}</em></a>`).join('')}</div>
   ${qn?`<div class="hq${qn>=AUTO_N?' lock':''}">${qn>=AUTO_N?'🔒':'📝'} คำรอสอบ <b>${qn}</b>/${AUTO_N} คำ <small>(ครบ ${AUTO_N} ต้องสอบก่อนเรียนต่อ)</small> <button class="btn sm" data-qzsug="1">สอบเลย</button></div>`:''}
   ${st.pdn?`<p class="pstreak">🔥 ฝึกต่อเนื่อง <b>${st.pdn}</b> วัน</p>`:''}</div>
- <a class="hcard hpet" href="#pet"><span class="hpspr">${q.fed?sprHTML(p.cur,PETS[p.cur].f.idle,'mini'):eggSVG(p.cur)}</span><div><small>สัตว์เลี้ยงของฉัน</small><b>${esc(q.name)}</b><span>🍬 ${p.bag.length} เม็ด · ${q.fed?`กินไปแล้ว ${q.fed} เม็ด`:'ยังเป็นไข่ ให้ลูกอม 1 เม็ดเพื่อฟัก'}</span><span class="hl">ไปหาสัตว์เลี้ยง →</span></div></a>
  <h3 class="sec2">ระดับภาษาอังกฤษของฉัน (CEFR)</h3><div id="cefr">${cefrResult()}</div>${xLink()}<details class="hprog"><summary>ความคืบหน้าการฝึกในแอป</summary><div id="radar"></div></details></div>`;
  drawRadar()}
 

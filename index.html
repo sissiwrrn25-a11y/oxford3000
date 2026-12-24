@@ -1393,6 +1393,8 @@ u.gap{min-width:4em}
 .rdmean{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 14px}.rdmean b{display:block;font:700 24px Lexend,sans-serif}.rdmean small{font-size:16px;color:var(--mute)}
 .qword.rdq{font:700 36px/1.3 Lexend,sans-serif;text-align:center;margin:10px 0 14px}.qword.rdq.sen{font-size:24px}.rdx .qans.one{grid-template-columns:1fr}
 .rdl{display:grid;gap:8px}.rdl>div{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px}.rdl .btn{min-height:46px}.rdl>div>.btn:first-child{flex:1;justify-content:center}.rdl>div>b{flex:1;text-align:center;font:600 20px Lexend,sans-serif}.rdl .on{border-color:var(--acc)}.rdl .right{border-color:#11a37f;background:light-dark(#e6f7f1,#123b30)}.rdl .wrong{border-color:#e03131;background:light-dark(#ffe9e9,#42191c)}
+.rdgo{margin-top:14px}.rdgo .btn:disabled{opacity:.4;cursor:default}.rdgo .btn{flex:0 1 auto}.rdgo .pri{flex:1}.rdx .qans .on{border-color:var(--acc);background:light-dark(#ffe3da,#4a2418)}.rdl .on{background:light-dark(#ffe3da,#4a2418)}
+.rda{border-top:1px solid var(--line);padding:12px 0;text-align:left}.rda p{margin:4px 0;line-height:1.5}.rda.ok>p:first-child b,.rdok{color:var(--okt)}.rda.no>p:first-child b,.rdno{color:light-dark(#c92a2a,#ff9d9d)}.rda small{color:var(--mute)}.rdas{font:600 19px/1.4 Lexend,sans-serif;color:var(--ink)}.rda .rdbt{margin-top:8px}.rda .rdbt .btn{flex:0 1 auto;min-width:110px;min-height:44px}
 @media(max-width:420px){.subnav button{padding-left:8px;padding-right:8px}}
 
 .ldg{animation:ldg .8s ease-in-out infinite alternate!important}@keyframes ldg{from{opacity:1}to{opacity:.45}}
@@ -4486,21 +4488,22 @@ function rdQuiz(){const X=RDX,L=RL[X.i],W=shuffle([...L.w]).slice(0,X.i?6:8).map
  const S=RL.slice(Math.max(0,X.i-1),X.i+2).flatMap(l=>l.s.map(s=>s[1]));
  shuffle([0,1,2]).slice(0,2).forEach(j=>{const t=L.s[j][1],o=shuffle([t,...shuffle(S.filter(x=>x!==t)).slice(0,2)]);Q.push({k:'sen',j,w:L.s[j][0],o,a:o.indexOf(t)})});
  X.q=[...shuffle(Q.filter(q=>q.k==='lis')),...shuffle(Q.filter(q=>q.k==='read')),...Q.filter(q=>q.k==='sen')];X.n=0;X.pt=0;X.bad=[];X.res=null;loadAU().then(()=>{preRW(X.i);X.q.forEach(q=>q.k!=='sen'&&q.o.forEach(w=>{const d=BYW[w];d?pre(wk(),d.i):pre('xw',w)}))})}
-function rdQHTML(){const X=RDX,it=X.q[X.n],d=it.s!=null,last=X.n===X.q.length-1;let b;
- const cl=i=>d?(i===it.a?'right':i===it.s?'wrong':'dim'):it.p===i?'on':'';
- if(it.k==='read')b=`<div class="qk">📖 อ่านคำนี้ในใจ แล้วกดฟัง เสียงไหนตรงกับคำ</div><div class="qword rdq">${wT(it.w)}</div><div class="rdl">${it.o.map((o,i)=>`<div class="${cl(i)}"><button class="btn" data-rdhear="${i}" aria-label="ฟังเสียงที่ ${i+1}">${SPK}เสียงที่ ${i+1}</button>${d?`<b>${wT(o)}</b>`:`<button class="btn" data-rda="${i}">เลือก</button>`}</div>`).join('')}</div>`;
- else b=`<div class="qk">${it.k==='lis'?'👂 ฟังแล้วเลือกคำที่ได้ยิน':'💬 ประโยคนี้แปลว่าอะไร'}</div>${it.k==='lis'?`<button class="qplay" data-lpw0="${it.w}">${SPK}<span>ฟังอีกครั้ง</span></button>`:`<div class="qword rdq sen">${esc(it.w)}</div>`}<div class="qans${it.k==='lis'?' en':' one'}">${it.o.map((o,i)=>`<button data-rda="${i}" class="${cl(i)}" ${d?'disabled':''}><kbd>${i+1}</kbd>${it.k==='lis'?wT(o):esc(o)}</button>`).join('')}</div>`;
- return `<div class="qzhead"><span>ข้อ ${X.n+1}/${X.q.length}</span><span class="qzsc">✓ ${X.pt}</span></div><div class="prog"><i style="width:${X.n/X.q.length*100}%"></i></div>${b}${d?`<div class="qfb ${it.s===it.a?'ok':'no'}"><b>${it.s===it.a?'ถูกต้อง! 🎉':it.k==='sen'?'ยังไม่ถูก ดูคำตอบสีเขียว':`คำที่ถูกคือ ${wT(it.w)} ไม่ใช่ ${wT(it.o[it.s])}`}</b>${it.s!==it.a&&it.k!=='sen'?`<div class="rdbt"><button class="btn" data-lpw0="${it.w}">${SPK}${wT(it.w)}</button><button class="btn" data-lpw0="${it.o[it.s]}">${SPK}${wT(it.o[it.s])}</button></div>`:''}</div><button class="btn pri big sbgo" data-rdqn="1">${last?'ดูคะแนน →':'ข้อต่อไป →'}</button>`:''}`}
+function rdQHTML(){const X=RDX,it=X.q[X.n],last=X.n===X.q.length-1,cl=i=>it.s===i?'on':'';let b;
+ if(it.k==='read')b=`<div class="qk">📖 อ่านคำนี้ในใจ แล้วกดฟัง เสียงไหนตรงกับคำ</div><div class="qword rdq">${wT(it.w)}</div><div class="rdl">${it.o.map((o,i)=>`<div class="${cl(i)}"><button class="btn" data-rdhear="${i}" aria-label="ฟังเสียงที่ ${i+1}">${SPK}เสียงที่ ${i+1}</button><button class="btn" data-rda="${i}" aria-pressed="${it.s===i}">${it.s===i?'✓ เลือกแล้ว':'เลือก'}</button></div>`).join('')}</div>`;
+ else b=`<div class="qk">${it.k==='lis'?'👂 ฟังแล้วเลือกคำที่ได้ยิน':'💬 ประโยคนี้แปลว่าอะไร'}</div>${it.k==='lis'?`<button class="qplay" data-lpw0="${it.w}">${SPK}<span>ฟังอีกครั้ง</span></button>`:`<div class="qword rdq sen">${esc(it.w)}</div>`}<div class="qans${it.k==='lis'?' en':' one'}">${it.o.map((o,i)=>`<button data-rda="${i}" class="${cl(i)}" aria-pressed="${it.s===i}"><kbd>${i+1}</kbd>${it.k==='lis'?wT(o):esc(o)}</button>`).join('')}</div>`;
+ return `<div class="qzhead"><span>ข้อ ${X.n+1}/${X.q.length}</span></div><div class="prog"><i style="width:${X.n/X.q.length*100}%"></i></div>${b}<div class="rdbt rdgo">${X.n?'<button class="btn" data-rdqp="1">← ข้อก่อน</button>':''}<button class="btn pri" data-rdqn="1" ${it.s==null?'disabled':''}>${last?'ส่งตรวจ':'ข้อต่อไป →'}</button></div>`}
 function rdAuto(){const it=RDX?.q?.[RDX.n];if(RDX?.step===3&&!RDX.res&&it?.k==='lis'&&it.s==null)setTimeout(()=>{if(RDX?.q?.[RDX.n]===it&&it.s==null&&location.hash==='#phonics')sayWord(it.w)},250)}
-function rdResHTML(){const X=RDX,{p,r}=X.res,ok=p>=RPASS,nx=X.i+1<RL.length;const B=X.bad.filter(q=>q.k!=='sen');
- return `<div class="qdone"><div class="qres ${ok?'hi':p>=50?'mid':'lo'}"><b>${p}%</b><span>ถูก ${X.pt} จาก ${X.q.length} ข้อ</span>${rewardHTML(r)}<em>${ok?'ผ่านบทนี้แล้ว อ่านออกจริง 🎉':`ได้ ${RPASS}% ขึ้นไปถือว่าผ่าน ฟังคำที่พลาดซ้ำแล้วลองอีกรอบ`}</em></div>
- ${B.length?`<h4>คำที่ควรฟังซ้ำ</h4><div class="rdc">${B.map(q=>`<div><button class="btn" data-lpw0="${q.w}">${SPK}${wT(q.w)}</button><button class="btn" data-lpw0="${q.o[q.s]}">${SPK}${wT(q.o[q.s])}</button></div>`).join('')}</div>`:''}
- <div class="tacts">${ok&&nx?`<button class="btn pri" data-rdopen="${X.i+1}">บทที่ ${X.i+2} →</button>`:''}<button class="btn${ok?'':' pri'}" data-rdagain="1">ทำอีกรอบ</button><button class="btn" data-rdback="1">บทอ่านทั้งหมด</button></div></div>`}
+function rdAnsHTML(q,n){const ok=q.s===q.a,sen=q.k==='sen',B=w=>`<button class="btn" data-lpw0="${w}">${SPK}${wT(w)}</button>`;
+ return `<div class="rda ${ok?'ok':'no'}"><p><b>${ok?'✓':'✗'} ข้อ ${n+1}</b> <small>${sen?'แปลประโยค':q.k==='lis'?'ฟังแล้วเลือกคำ':'อ่านแล้วเลือกเสียง'}</small></p>${sen?`<p class="rdas">${esc(q.w)}</p>${ok?'':`<p class="rdno">คุณตอบ: ${esc(q.o[q.s])}</p>`}<p class="rdok">${ok?'':'คำตอบ: '}${esc(q.o[q.a])}</p><div class="rdbt"><button class="btn" data-rdsj="${q.j}">${SPK}ฟังประโยค</button></div>`:`<p class="rdok"><span class="rdas">${wT(q.w)}</span> ${esc(rdTh(q.w))}</p>${ok?'':`<p class="rdno">คุณตอบ: ${wT(q.o[q.s])}</p>`}<div class="rdbt">${B(q.w)}${ok?'':B(q.o[q.s])}</div>`}</div>`}
+function rdResHTML(){const X=RDX,{p,r}=X.res,ok=p>=RPASS,nx=X.i+1<RL.length;
+ return `<div class="qdone"><div class="qres ${ok?'hi':p>=50?'mid':'lo'}"><b>${p}%</b><span>ถูก ${X.pt} จาก ${X.q.length} ข้อ</span>${rewardHTML(r)}<em>${ok?'ผ่านบทนี้แล้ว อ่านออกจริง 🎉':`ได้ ${RPASS}% ขึ้นไปถือว่าผ่าน ดูเฉลยแล้วลองอีกรอบ`}</em></div>
+ <div class="tacts">${ok&&nx?`<button class="btn pri" data-rdopen="${X.i+1}">บทที่ ${X.i+2} →</button>`:''}<button class="btn${ok?'':' pri'}" data-rdagain="1">ทำอีกรอบ</button><button class="btn" data-rdback="1">บทอ่านทั้งหมด</button></div>
+ <h4>เฉลย</h4>${X.q.map(rdAnsHTML).join('')}</div>`}
 function rdStep(k){const X=RDX;stop();X.step=k;X.w=0;X.open=0;if(k===3)rdQuiz();rdPaint();scrollTo(0,0);rdAuto()}
 function rdBlend(){const X=RDX,d=BYW[RL[X.i].w[X.w]],sg=d.pr[0].seg,ix=sg.map((s,k)=>s[1]?k:-1).filter(k=>k>=0),box=$('phx'),wd=box.querySelector('.rdword'),run=X.run=(X.run||0)+1;let n=0;
  const live=()=>RDX===X&&X.run===run&&wd.isConnected;stop();const hl=k=>wd.querySelectorAll('.rdg').forEach((b,i)=>b.classList.toggle('hl',k==='all'||i===k));
  const next=()=>{if(!live())return;if(n>=ix.length){hl(-1);if(X.open){setTimeout(()=>{if(live()){hl('all');sayW(d,st.rate,()=>live()&&hl(-1),true)}},250)}return}const k=ix[n++];hl(k);sayPh(split(sg[k][1]),()=>setTimeout(next,260),n>1)};next()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-rdopen],[data-rdback],[data-rdstep],[data-rdnx],[data-rdprev],[data-rdp],[data-rdg],[data-rdblend],[data-rdshow],[data-rds],[data-rdhear],[data-rda],[data-rdqn],[data-rdagain],[data-lpw0]');if(!t||!$('phx')?.contains(t))return;const D=t.dataset,X=RDX;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rdopen],[data-rdback],[data-rdstep],[data-rdnx],[data-rdprev],[data-rdp],[data-rdg],[data-rdblend],[data-rdshow],[data-rds],[data-rdhear],[data-rda],[data-rdqn],[data-rdqp],[data-rdsj],[data-rdagain],[data-lpw0]');if(!t||!$('phx')?.contains(t))return;const D=t.dataset,X=RDX;
  if(D.rdopen!=null){rdOpen(+D.rdopen);return}
  if(!X)return;const L=RL[X.i];if(!D.rdblend)X.run=(X.run||0)+1;
  if(D.lpw0){sayWord(D.lpw0);return}
@@ -4514,11 +4517,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-rdopen],[d
  if(D.rdshow){X.open=1;rdPaint();sayWord(L.w[X.w]);return}
  if(D.rds!=null){(X.sh=X.sh||{})[D.rds]=1;rdPaint();rdSay(X.i,+D.rds);return}
  if(D.rdagain){rdStep(3);return}
- const it=X.q?.[X.n];if(!it)return;
- if(D.rdhear!=null){if(it.s==null){it.p=+D.rdhear;rdPaint()}sayWord(it.o[+D.rdhear]);return}
- if(D.rda!=null&&it.s==null){stop();it.s=+D.rda;const ok=it.s===it.a;if(ok)X.pt++;else X.bad.push(it);SFX.play(ok?'ok':'bad');rdPaint();if(it.k==='sen')setTimeout(()=>{if(X.q[X.n]===it&&RDX===X)rdSay(X.i,it.j)},400);return}
- if(D.rdqn){stop();if(X.n<X.q.length-1){X.n++;rdPaint();rdAuto();return}
-  const p=pct(X.pt,X.q.length),R=RST();R[X.i]=Math.max(R[X.i]||0,p);X.res={p,r:testReward('rd:'+X.i,p/100,8,null,1)};markDay('pq');save();if(p>=RPASS)SFX.play('win');rdPaint();scrollTo(0,0)}
+ if(D.rdsj!=null){rdSay(X.i,+D.rdsj);return}
+ const it=X.q?.[X.n];if(!it||X.res)return;
+ if(D.rdhear!=null){sayWord(it.o[+D.rdhear]);return}
+ if(D.rda!=null){it.s=+D.rda;const y=scrollY;rdPaint();scrollTo(0,y);return}
+ if(D.rdqp){stop();X.n--;rdPaint();return}
+ if(D.rdqn){if(it.s==null)return;stop();if(X.n<X.q.length-1){X.n++;rdPaint();rdAuto();return}
+  X.pt=X.q.filter(q=>q.s===q.a).length;const p=pct(X.pt,X.q.length),R=RST();R[X.i]=Math.max(R[X.i]||0,p);X.res={p,r:testReward('rd:'+X.i,p/100,8,null,1)};markDay('pq');save();if(p>=RPASS)SFX.play('win');rdPaint();scrollTo(0,0)}
 });
 /* drag a finger across the letters: plays the sounds joined together */
 let RDG=null,RDG_CLK=1;

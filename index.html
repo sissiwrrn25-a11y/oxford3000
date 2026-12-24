@@ -1395,6 +1395,8 @@ u.gap{min-width:4em}
 .rdl{display:grid;gap:8px}.rdl>div{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:6px}.rdl .btn{min-height:46px}.rdl>div>.btn:first-child{flex:1;justify-content:center}.rdl>div>b{flex:1;text-align:center;font:600 20px Lexend,sans-serif}.rdl .on{border-color:var(--acc)}.rdl .right{border-color:#11a37f;background:light-dark(#e6f7f1,#123b30)}.rdl .wrong{border-color:#e03131;background:light-dark(#ffe9e9,#42191c)}
 @media(max-width:420px){.subnav button{padding-left:8px;padding-right:8px}}
 
+.ldg{animation:ldg .8s ease-in-out infinite alternate!important}@keyframes ldg{from{opacity:1}to{opacity:.45}}
+
 </style>
 </head>
 <body>
@@ -1665,7 +1667,7 @@ function say(text,rate,cb){
 /* ---------- recorded audio (MP3 bundles sliced by byte offset) ---------- */
 let AU=null;const BUF={},BP={},URLS={},player=new Audio();let tok=0;
 /* lazy data: sound index + pictures load on first use, not at start */
-let AUP=null;function loadAU(){return AUP||(AUP=fetch('audio.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{AU=j;pre('ph','ə')}).catch(()=>{AUP=null}))}
+let AUP=null;function loadAU(){return AUP||(AUP=again(()=>grab('audio.json',30000)).then(r=>JSON.parse(new TextDecoder().decode(r.b))).then(j=>{AU=j;pre('ph','ə')}).catch(()=>{AUP=null}))}
 let PICP=null;function loadPics(){return PICP||(PICP=fetch('pics.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>{PICS=p;const v=document.body.dataset.view;if(v==='cards')paint(MAIN);else if(v&&v!=='home'&&v!=='pet')route()}).catch(()=>{PICP=null}))}
 ['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>loadAU(),{once:true,capture:true}));
 /* first tap: unlock the shared <audio> element so later plays (after a fetch) are allowed on iPhone */
@@ -1678,9 +1680,26 @@ let silLoop=null;
 document.addEventListener('visibilitychange',()=>{if(!silLoop)return;document.hidden?silLoop.pause():silLoop.play().catch(()=>{})});
 player.addEventListener('playing',()=>MUS.duck(1));['pause','ended'].forEach(k=>player.addEventListener(k,()=>MUS.duck(0)));
 const loc=(k,id)=>{if(k==='rg'){const [w,a,b]=String(id).split('_').map(Number),e=AU?.rg?.[w];if(!e)return null;let o=e[1];for(const [x,y,l] of e[2]){if(x===a&&y===b)return {f:AU.files[e[0]],o,l};o+=l}return null}const x=AU?.[k]?.[id];return x?{f:AU.files[x[0]],o:x[1],l:x[2]}:null};
-const bundle=f=>BP[f]||(BP[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>BUF[f]=b).catch(e=>{delete BP[f];throw e}));
-const clip=(k,id)=>{const L=loc(k,id),key=k+'/'+id;if(!L||!BUF[L.f])return null;return URLS[key]||(URLS[key]=URL.createObjectURL(new Blob([BUF[L.f].slice(L.o,L.o+L.l)],{type:'audio/mpeg'})))};
-const pre=(k,id)=>{const L=loc(k,id);L&&bundle(L.f).catch(()=>{})};
+/* every request has a time limit; one word is fetched with a byte-range request (a few KB) instead of its whole 1 MB file */
+const grab=(f,ms,h)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(f,{signal:c.signal,...(h?{headers:h}:{})}).then(async r=>{if(!r.ok)throw 0;return {s:r.status,b:await r.arrayBuffer()}}).finally(()=>clearTimeout(t))};
+const again=fn=>fn().catch(()=>new Promise(r=>setTimeout(r,500)).then(fn));
+const bundle=f=>BP[f]||(BP[f]=again(()=>grab(f,60000)).then(r=>BUF[f]=r.b).catch(e=>{delete BP[f];throw e}));
+const SCB={},SCP={},RWP={};let RNG=null;
+const part=L=>{if(RNG===0)return bundle(L.f).then(b=>b.slice(L.o,L.o+L.l));
+ if(RNG&&RNG!==1)return RNG.catch(()=>{}).then(()=>part(L));
+ const go=()=>again(()=>grab(L.f,9000+(RNG===1?0:50000),{Range:`bytes=${L.o}-${L.o+L.l-1}`})).then(r=>{if(r.s===206&&r.b.byteLength===L.l){RNG=1;return r.b}RNG=0;if(r.s===200){BUF[L.f]=r.b;BP[L.f]=Promise.resolve(r.b);return r.b.slice(L.o,L.o+L.l)}return part(L)});
+ if(RNG===1)return go();const p=go();RNG=p;return p.catch(e=>{if(RNG===p)RNG=null;throw e})};
+function clipB(k,id){const L=loc(k,id),key=k+'/'+id;if(SCB[key])return Promise.resolve(SCB[key]);if(!L)return Promise.reject(0);if(BUF[L.f])return Promise.resolve(SCB[key]=BUF[L.f].slice(L.o,L.o+L.l));
+ if(SCP[key])return SCP[key];const P=[];if(RWP[key])P.push(RWP[key].then(()=>SCB[key]||Promise.reject(0)));if(BP[L.f])P.push(BP[L.f].then(b=>b.slice(L.o,L.o+L.l)));P.push(part(L));
+ return SCP[key]=Promise.any(P).then(b=>SCB[key]=b).finally(()=>{delete SCP[key]})}
+const clip=(k,id)=>{const key=k+'/'+id;if(URLS[key])return URLS[key];const b=SCB[key];return b?URLS[key]=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})):null};
+const pre=(k,id)=>{const L=loc(k,id);if(L)(k==='ph'?bundle(L.f):clipB(k,id)).catch(()=>{})};
+/* one reading lesson = one small file with every word and sentence used in it */
+function preRW(i){const e=AU?.rw?.[i+'_'+wk()];if(!e||e.p)return;const p=e.p=again(()=>grab(e[0],30000)).then(r=>{for(const [k,id,o,l] of e[1])SCB[k+'/'+id]=r.b.slice(o,o+l)}).catch(x=>{e.p=null;throw x});p.catch(()=>{});for(const [k,id] of e[1])RWP[k+'/'+id]=p}
+/* show that a sound is still loading, and say so when it cannot be loaded */
+let LBT=null;addEventListener('pointerdown',e=>{LBT=e.target.closest?.('button,a')||null},{capture:true,passive:true});
+function loading(p){const b=LBT;let on=0;const t=setTimeout(()=>{on=1;b?.classList.add('ldg')},220),end=()=>{clearTimeout(t);if(on)b?.classList.remove('ldg')};p.then(end,end);return p}
+let NOAT=0;function noAudio(){if(Date.now()-NOAT<4000)return;NOAT=Date.now();toast(navigator.onLine===false?'ไม่มีอินเทอร์เน็ต เลยยังโหลดเสียงไม่ได้':'โหลดเสียงไม่ได้ เน็ตอาจช้า กดอีกครั้ง')}
 let WSRC=null;function wsStop(){if(WSRC){try{WSRC.onended=null;WSRC.stop()}catch(_){}WSRC=null;MUS.duck(0)}}
 function stop(){tok++;wsStop();try{player.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 /* word clips were recorded at 0.9 speed: the default speed plays them untouched (no browser time-stretch) */
@@ -1688,9 +1707,8 @@ const WK0={us:.9,uk:.9,xw:.9,pf:.9,rg:.9};
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 async function sound(k,id,text,rate,cb,keep,noBuf){window.__sl&&__sl.push(k+'/'+id);
  const pr=WK0[k]?(rate??st.rate)/WK0[k]:rate;
- if(!keep)stop();const my=tok;if(!AU){await loadAU();if(my!==tok)return}let u=clip(k,id);
- if(!u&&loc(k,id)){try{await bundle(loc(k,id).f);u=clip(k,id)}catch(e){}}
- if(my!==tok)return;
+ if(!keep)stop();const my=tok;if(!AU){await loading(loadAU());if(my!==tok)return}let u=clip(k,id);
+ if(!u&&(!AU||loc(k,id))){if(AU)try{await loading(clipB(k,id));u=clip(k,id)}catch(e){}if(my!==tok)return;if(!u)noAudio()}
  if(!u){say(text,rate,cb);return}
  const r1=pr??st.rate;player.src=u;player.playbackRate=Math.abs(r1-1)<.02?1:r1;player.preservesPitch=true;
  player.onended=()=>{if(my===tok&&cb)cb()};
@@ -1698,7 +1716,7 @@ async function sound(k,id,text,rate,cb,keep,noBuf){window.__sl&&__sl.push(k+'/'+
 }
 const PCM={};
 function pcm(k,id){if(!AU)return loadAU().then(()=>AU?pcm(k,id):Promise.reject(0));const L=loc(k,id),key=k+'/'+id;if(!L)return Promise.reject(0);
- return PCM[key]||(PCM[key]=bundle(L.f).then(b=>{const C=SFX._c();if(!C)throw 0;return C.ac.decodeAudioData(b.slice(L.o,L.o+L.l))}).then(d=>{const x=d.getChannelData(0);let i=0;while(i<x.length&&Math.abs(x[i])<.012)i++;d._o=i<x.length?Math.max(0,i/d.sampleRate-.01):0;let j=x.length-1;while(j>i&&Math.abs(x[j])<.006)j--;d._e=Math.min(d.duration,j/d.sampleRate+.08);return d}).catch(e=>{delete PCM[key];throw e}))}
+ return PCM[key]||(PCM[key]=loading(clipB(k,id)).then(b=>{const C=SFX._c();if(!C)throw 0;return C.ac.decodeAudioData(b.slice(0))}).then(d=>{const x=d.getChannelData(0);let i=0;while(i<x.length&&Math.abs(x[i])<.012)i++;d._o=i<x.length?Math.max(0,i/d.sampleRate-.01):0;let j=x.length-1;while(j>i&&Math.abs(x[j])<.006)j--;d._e=Math.min(d.duration,j/d.sampleRate+.08);return d}).catch(e=>{delete PCM[key];throw e}))}
 async function playBuf(k,id,text,cb,keep,fromSound){
  if(!keep)stop();const my=tok;if(!fromSound)window.__sl&&__sl.push(k+'/'+id);let buf=null;
  try{buf=await pcm(k,id)}catch(_){}
@@ -4445,7 +4463,7 @@ function rdView(){if(RDX){rdPaint();return}
  const R=RST(),nx=rdNext(),n=RL.filter((_,i)=>R[i]>=RPASS).length;
  $('phx').innerHTML=`<div class="rdhome"><p class="lpin">เรียนเสียงทีละ 2–8 ตัว แล้วอ่านคำกับประโยคที่ใช้<b>เฉพาะตัวที่เรียนมาแล้ว</b> เริ่มจากบทที่ 1 แม้จะรู้จัก A B C แล้ว · ผ่านแล้ว ${n}/${RL.length} บท</p>
  <div class="lplist">${RL.map((L,i)=>{const s=R[i],ok=s>=RPASS;return `<button class="lpi${ok?' ok':''}${i===nx&&!ok?' nx':''}" data-rdopen="${i}"><span class="lpno">${ok?'✓':i+1}</span><span class="lpb"><b class="rdt">${esc(L.t.replace(/_e/g,'‑e'))}</b><span>${L.w.slice(0,3).join(' · ')}</span></span><em>${s!=null?s+'%':i===nx?'เรียนบทนี้':''}</em></button>`}).join('')}</div></div>`}
-function rdOpen(i){stop();RDX={i,step:0,w:0};loadAU().then(()=>{pre('rd',i+'_0_'+wk());pre('ph','s');RL[i].w.forEach(w=>BYW[w]&&pre(wk(),BYW[w].i))});try{loadPics()}catch(_){}rdPaint();scrollTo(0,0)}
+function rdOpen(i){stop();RDX={i,step:0,w:0};loadAU().then(()=>{preRW(i);pre('ph','s')});try{loadPics()}catch(_){}rdPaint();scrollTo(0,0)}
 function rdWordHTML(X,L){const w=L.w[X.w],d=BYW[w],sg=d.pr[0].seg,op=X.open;
  return `<h3>📖 ลองอ่านเองก่อน <small>คำที่ ${X.w+1}/${L.w.length}</small></h3><div class="rdword" data-w0="${w}">${sg.map((s,k)=>`<button class="rdg${s[1]?'':' mute'}" data-rdg="${k}" ${s[1]?'':'disabled'}><b>${esc(s[0])}</b><small>${op?(s[1]?esc(rdPh(s[1])):'เงียบ'):'?'}</small></button>`).join('')}</div>
  <p class="lph">${op?'👆 ลากนิ้วผ่านตัวอักษรเพื่อฟังเสียงต่อกัน หรือแตะทีละช่อง':'อ่านออกเสียงเองก่อน ถ้าติด 👆 ลากนิ้วผ่านตัวอักษรช้า ๆ จะได้ยินเสียงต่อกัน'}</p>
@@ -4467,7 +4485,7 @@ function rdQuiz(){const X=RDX,L=RL[X.i],W=shuffle([...L.w]).slice(0,X.i?6:8).map
  const Q=W.map(([i,w],k)=>{const o=shuffle([w,...shuffle(RL[i].n[w].slice(0,3)).slice(0,2)]);return {k:k%2?'lis':'read',w,o,a:o.indexOf(w)}});
  const S=RL.slice(Math.max(0,X.i-1),X.i+2).flatMap(l=>l.s.map(s=>s[1]));
  shuffle([0,1,2]).slice(0,2).forEach(j=>{const t=L.s[j][1],o=shuffle([t,...shuffle(S.filter(x=>x!==t)).slice(0,2)]);Q.push({k:'sen',j,w:L.s[j][0],o,a:o.indexOf(t)})});
- X.q=[...shuffle(Q.filter(q=>q.k==='lis')),...shuffle(Q.filter(q=>q.k==='read')),...Q.filter(q=>q.k==='sen')];X.n=0;X.pt=0;X.bad=[];X.res=null}
+ X.q=[...shuffle(Q.filter(q=>q.k==='lis')),...shuffle(Q.filter(q=>q.k==='read')),...Q.filter(q=>q.k==='sen')];X.n=0;X.pt=0;X.bad=[];X.res=null;loadAU().then(()=>{preRW(X.i);X.q.forEach(q=>q.k!=='sen'&&q.o.forEach(w=>{const d=BYW[w];d?pre(wk(),d.i):pre('xw',w)}))})}
 function rdQHTML(){const X=RDX,it=X.q[X.n],d=it.s!=null,last=X.n===X.q.length-1;let b;
  const cl=i=>d?(i===it.a?'right':i===it.s?'wrong':'dim'):it.p===i?'on':'';
  if(it.k==='read')b=`<div class="qk">📖 อ่านคำนี้ในใจ แล้วกดฟัง เสียงไหนตรงกับคำ</div><div class="qword rdq">${wT(it.w)}</div><div class="rdl">${it.o.map((o,i)=>`<div class="${cl(i)}"><button class="btn" data-rdhear="${i}" aria-label="ฟังเสียงที่ ${i+1}">${SPK}เสียงที่ ${i+1}</button>${d?`<b>${wT(o)}</b>`:`<button class="btn" data-rda="${i}">เลือก</button>`}</div>`).join('')}</div>`;

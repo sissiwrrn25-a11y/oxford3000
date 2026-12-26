@@ -1406,6 +1406,13 @@ u.gap{min-width:4em}
 .wpb{text-decoration:none;color:light-dark(#e64980,#f093b4)}.wqword p{margin:8px 0 0;color:var(--mute)}.wpnav{margin-top:12px;display:flex;gap:10px}
 .wpans>div{border-top:1px solid var(--line);padding:10px 0;text-align:left}.wpans p{margin:2px 0;line-height:1.6}.wpans small{color:var(--mute)}.wpans .no .wpy{color:light-dark(#c92a2a,#ea9a9a)}.wpans .ok>p:first-child{color:var(--okt)}
 
+/* ---- home level cards, time picker, TOEIC ---- */
+.lvcs{margin:0 0 14px}.lvcs h2{margin:0 0 10px;font-size:22px}.lvcs>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lvc{display:flex;flex-direction:column;gap:2px;border-radius:20px;padding:14px;text-decoration:none;color:#fff;background:linear-gradient(150deg,#0f3557,#1c5fa8);min-height:150px}.lvc.t{background:linear-gradient(150deg,#5b2a0c,#b8481c)}
+.lvc small{font:700 15px Lexend,sans-serif;color:#fff}.lvc b{font:700 32px/1.25 Lexend,sans-serif}.lvc b.no{font-size:20px;line-height:1.7}.lvc span{font-size:14px;color:#ffffffd9;line-height:1.4}.lvc em{margin-top:auto;font-style:normal;font-weight:700;background:#fff;color:#0f3557;border-radius:999px;padding:9px 6px;text-align:center;font-size:14px}.lvc.t em{color:#5b2a0c}
+.tmq{margin:12px 0 6px;font-weight:600}.tmo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tmo button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:76px;padding:8px 2px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-family:inherit;cursor:pointer}.tmo i{font-style:normal;font-size:20px}.tmo b{font-size:14px}.tmo small{font-size:13px;color:var(--mute)}.tmo [aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff1ec,#3a2018)}
+.tparts{display:grid;gap:0}.tparts span{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.tparts span:last-child{border:0}.tparts b{min-width:56px}.tparts em{margin-left:auto;font:600 16px Lexend,sans-serif}
+
 </style>
 </head>
 <body>
@@ -1431,6 +1438,7 @@ u.gap{min-width:4em}
   <section class="view" id="v-home" hidden><div id="hmx"></div></section>
   <section class="view" id="v-level" hidden><div id="lvx"></div><a class="xlink" href="#exam"><span>📝</span><span><b>ข้อสอบเต็มชุด 4 ทักษะ</b><small>4 ชุด · อ่าน ฟัง เขียน พูด</small></span><em>เลือกชุด →</em></a></section>
   <section class="view" id="v-exam" hidden><div id="exx"></div></section>
+  <section class="view" id="v-toeic" hidden><div id="tcx"></div></section>
   <section class="view" id="v-path" hidden><div id="ptx"></div></section>
   <section class="view" id="v-sent" hidden><div id="snsub"></div><div id="snx"></div></section>
   <section class="view" id="v-errors" hidden><div id="ersub"></div><div id="erx"></div></section>
@@ -2313,7 +2321,7 @@ function playStory(){
 }
 
 /* ---------- routing ---------- */
-const VIEWS=['home','cards','phonics','quiz','grammar','errors','stories','pet','level','path','sent','exam'];const VALIAS={learn:'cards',jar:'pet'};const TABOF={quiz:'cards',errors:'grammar',level:'home',path:'home',sent:'grammar',exam:'home'};
+const VIEWS=['home','cards','phonics','quiz','grammar','errors','stories','pet','level','path','sent','exam','toeic'];const VALIAS={learn:'cards',jar:'pet'};const TABOF={quiz:'cards',errors:'grammar',level:'home',path:'home',sent:'grammar',exam:'home',toeic:'home'};
 function route(){
  let v=location.hash.slice(1);v=VALIAS[v]||v;if(v&&!VIEWS.includes(v)&&document.body.dataset.view&&document.getElementById(v)){document.getElementById(v).scrollIntoView({block:'start'});return}if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;if(!['home','pet','grammar','errors'].includes(v)){loadAU();loadPics()}
  VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
@@ -2327,6 +2335,7 @@ function route(){
  if(v==='level'){levelView();loadExt()}
  if(v==='home')homeView();
  if(v==='path')pathView();else LPX=null;
+ if(v==='toeic')toeicView();else{clearInterval(TCQT);TCQV='';TCQR=null}
  if(v==='exam')examView();else{clearInterval(XTM);xRecStop(1)}
  if(v==='sent'){$('snsub').innerHTML=gsub('s');sentView()}else SBS=null;
  if(v==='stories')storiesView();
@@ -3496,24 +3505,20 @@ function feed(i,ghost){if(ghost)ghost._feed=1;
 function hearts(el){const r=el.getBoundingClientRect();for(let i=0;i<5;i++){const h=document.createElement('i');h.className='heart';h.textContent=['♥','💕','✨','♥','💛'][i];h.style.left=(r.left+r.width*(0.3+Math.random()*0.4))+'px';h.style.top=(r.top+r.height*0.3)+'px';document.body.appendChild(h);
  requestAnimationFrame(()=>{h.style.transform=`translate(${(Math.random()-.5)*80}px,${-60-Math.random()*60}px) scale(1.3)`;h.style.opacity=0});setTimeout(()=>h.remove(),1100)}}
 function homeView(){
- const dm=DM(),due=dueKnown().length,revGoal=Math.min(5,due+(dm.rev||0)),rev=Math.min(revGoal,dm.rev||0),neu=Math.min(10,dm.neu||0),sy=nextStory(),qn=sugN(),p=PET(),q=CUR(),nw=nextLearnWord();
- const M=[
-  {skip:revGoal===0,ok:rev>=revGoal,t:revGoal?`ทบทวน ${revGoal} คำ`:'ทบทวนคำที่ถึงรอบ',s:revGoal?`วันนี้ ${rev}/${revGoal} คำ`:'วันนี้ยังไม่มีคำถึงรอบ',c:'#7048e8',i:'🔁',a:'href="#cards" data-learn="1"',p:revGoal?rev/revGoal:null},
-  {ok:neu>=10,t:'ฝึกคำใหม่ 10 คำ',s:`วันนี้ ${neu}/10 คำ`,c:'#1971c2',i:'⇄',a:'href="#cards" data-learn="1"',p:neu/10},
-  dayNo()%2?(()=>{const g=nextGrammar();return {ok:!!dm.g,t:'ฝึกแกรมม่า 1 หัวข้อ',s:`${g.title} · ${g.th} · ทำแบบทดสอบท้ายบท`,c:'#2b8a3e',i:'✎',a:`href="#grammar" data-g="${g.id}" data-goto="grammar"`}})():
-  {ok:!!dm.s,t:'อ่านนิทาน 1 เรื่อง',s:`${sy.title} · ระดับ ${sy.level} · ตอบคำถามท้ายเรื่อง`,c:'#e67700',i:'❝',a:`href="#stories" data-story="${sy.id}" data-goto="stories"`}].filter(m=>!m.skip);
+ const qn=sugN(),M=dayPlan();
  const done=M.filter(m=>m.ok).length;
  $('hmx').innerHTML=`${st.intro?'':`<div class="intro" id="intro"><h2>ยินดีต้อนรับ! 👋</h2><ol>
   <li><b>เรียน</b> · ปัดแฟลชการ์ด รู้คำไหนกด "จำได้"</li>
   <li><b>เก็บลูกอม</b> · ได้จากคำที่จำได้และแบบทดสอบต่าง ๆ</li>
   <li><b>เลี้ยงสัตว์</b> · ให้ลูกอมสัตว์เลี้ยงจนโต ปลดล็อกตัวใหม่</li></ol><p class="introsm">รายละเอียดอื่น ๆ แอปจะบอกเมื่อถึงตอนนั้น</p>
   <button class="btn pri" data-intro="1">เข้าใจแล้ว เริ่มกันเลย</button></div>`}
- ${pathHero()}<div class="home3"><div class="today"><div class="tdh"><div><h2>ภารกิจวันนี้</h2><p>${done===M.length?'ทำครบทุกภารกิจแล้ว เก่งมาก! 🎉':`${M.length} อย่าง ประมาณ ${M.length*5} นาที`}</p></div>
+ ${levelCards()}<div class="home3"><div class="today"><div class="tdh"><div><h2>แผนวันนี้</h2><p>${done===M.length?'ทำครบแล้ว เก่งมาก! 🎉':`เหลือ ${M.length-done} อย่าง ประมาณ ${M.filter(m=>!m.ok).reduce((n,m)=>n+m.min,0)} นาที`}</p></div>
   <div class="ring" style="--p:${done/M.length*100}"><b>${done}/${M.length}</b><small>เสร็จแล้ว</small></div></div>
+  <p class="tmq">วันนี้มีเวลาเท่าไร?</p><div class="tmo" role="group" aria-label="เวลาเรียนวันนี้">${TMO.map(([k,i,t,n])=>`<button data-tmd="${k}" aria-pressed="${tmode()===k}"><i>${i}</i><b>${t}</b><small>${n}</small></button>`).join('')}</div>
   <div class="msn">${M.map(m=>`<a class="mi${m.ok?' ok':''}" ${m.a} style="--hc:${m.c}"><span class="chk">${m.ok?'✓':m.i}</span><span class="hb"><b>${esc(m.t)}</b><span>${esc(m.s)}</span>${m.p!=null&&!m.ok?`<i class="mp"><b style="width:${m.p*100}%"></b></i>`:''}</span><em>${m.ok?'เสร็จแล้ว':'เริ่ม →'}</em></a>`).join('')}</div>
   ${qn?`<div class="hq${qn>=AUTO_N?' lock':''}">${qn>=AUTO_N?'🔒':'📝'} คำรอสอบ <b>${qn}</b>/${AUTO_N} คำ <small>(ครบ ${AUTO_N} ต้องสอบก่อนเรียนต่อ)</small> <button class="btn sm" data-qzsug="1">สอบเลย</button></div>`:''}
   ${st.pdn?`<p class="pstreak">🔥 ฝึกต่อเนื่อง <b>${st.pdn}</b> วัน</p>`:''}</div>
- <h3 class="sec2">ระดับภาษาอังกฤษของฉัน (CEFR)</h3><div id="cefr">${cefrResult()}</div>${xLink()}<details class="hprog"><summary>ความคืบหน้าการฝึกในแอป</summary><div id="radar"></div></details></div>`;
+ <a class="xlink" href="#path"><span>🗺️</span><span><b>เส้นทางเรียน</b><small>ผ่านแล้ว ${lpDone()}/${LP.length} บท</small></span><em>ดูทุกบท →</em></a><details class="hprog"><summary>ความคืบหน้าการฝึกในแอป</summary><div id="radar"></div></details></div>`;
  drawRadar()}
 
 
@@ -4381,7 +4386,7 @@ function lpQHTML(){const X=LPX,it=X.q[X.n],last=X.n===X.q.length-1;let b;
  return `<div class="qzhead"><span>ข้อ ${X.n+1}/${X.q.length}</span><span class="qzsc">✓ ${X.pt}</span></div><div class="prog"><i style="width:${X.n/X.q.length*100}%"></i></div>${b}`}
 function lpAuto(){const it=LPX?.q?.[LPX.n];if(LPX?.step===3&&!LPX.res&&it?.k==='lis'&&it.s==null)setTimeout(()=>{if(LPX?.q?.[LPX.n]===it&&it.s==null)sayWord(it.w)},250)}
 function lpNx(){const X=LPX;if(X.n<X.q.length-1){X.n++;lpPaint();lpAuto();return}
- const p=pct(X.pt,X.q.length),P=PST(),old=P[X.i];P[X.i]=Math.max(old||0,p);const r=testReward('path:'+X.i,p/100,8,null,1);X.res={p,r,first:!(old>=PPASS)&&p>=PPASS};save();if(p>=PPASS)SFX.play('win');lpPaint();scrollTo(0,0)}
+ const p=pct(X.pt,X.q.length),P=PST(),old=P[X.i];P[X.i]=Math.max(old||0,p);const r=testReward('path:'+X.i,p/100,8,null,1);X.res={p,r,first:!(old>=PPASS)&&p>=PPASS};markDay('pt');save();if(p>=PPASS)SFX.play('win');lpPaint();scrollTo(0,0)}
 function lpResHTML(){const X=LPX,R=X.res,ok=R.p>=PPASS,L=LP[X.i],W=X.q.filter(it=>it.k==='sb'?it.b.res!==1:it.s!==it.a),more=X.i<LP.length-1;
  return `<div class="lpres"><div class="lpbig">${ok?'🎉':'💪'}</div><h3>${ok?`ผ่านบทที่ ${X.i+1} แล้ว!`:'เกือบแล้ว ลองอีกรอบ'}</h3><p class="lpp">${R.p}%</p><p>${ok?`ตอนนี้คุณ${esc(L.g)}แล้ว`:`ต้องได้ ${PPASS}% ขึ้นไป กลับไปฟังประโยคอีกครั้งแล้วค่อยทำใหม่`}</p>${rewardHTML(R.r)}
  ${W.length?`<h4>ทบทวนข้อที่ยังไม่แม่น</h4><div class="lpss">${W.map(it=>it.k==='sb'?`<div class="lps"><span><b>${esc(it.b.en)}</b><small>${esc(it.b.th)}</small></span></div>`:`<button class="lps" data-lpw="${it.w}">${SPK}<span><b>${wT(it.w)}</b><small>${esc(it.t)}</small></span></button>`).join('')}</div>`:''}
@@ -4414,7 +4419,7 @@ function sentView(){const el=$('snx');if(SBS){sbsPaint();return}const B=st.sbbes
  <div class="lplist">${SBL.map(([k,t,d])=>`<button class="lpi" data-sbstart="${k}"><span class="lpno">🧩</span><span class="lpb"><b>ประโยค${t}</b><span>${d} · ${sbPool(k).length} ประโยค</span></span><em>${B[k]!=null?'ดีที่สุด '+B[k]+'%':'เริ่ม →'}</em></button>`).join('')}</div>`}
 function sbsPaint(){const S=SBS;if(S.done){const R=S.done;$('snx').innerHTML=`<div class="lpx"><div class="lpcard lpres"><div class="lpbig">${R.p>=80?'🎉':'💪'}</div><h3>ได้ ${S.pt} จาก ${S.it.length} คะแนน</h3><p class="lpp">${R.p}%</p>${rewardHTML(R.r)}${S.it.some(b=>b.res!==1)?`<h4>ประโยคที่ควรดูอีกครั้ง</h4><div class="lpss">${S.it.map((b,i)=>b.res===1?'':`<button class="lps" data-sbrep="${i}">${SPK}<span><b>${esc(b.en)}</b><small>${esc(b.th)}</small></span></button>`).join('')}</div>`:''}<div class="acts"><button class="btn pri big" data-sbstart="${S.l}">เล่นอีกรอบ</button><button class="btn" data-sbquit="1">เลือกระดับ</button></div></div></div>`;return}
  $('snx').innerHTML=`<div class="lpx"><div class="qzhead"><button class="back-l" data-sbquit="1">← ออก</button><span>ข้อ ${S.n+1}/${S.it.length}</span><span class="qzsc">✓ ${S.pt}</span></div><div class="prog"><i style="width:${S.n/S.it.length*100}%"></i></div><div class="lpcard">${sbHTML(S.it[S.n],S.n===S.it.length-1?'ดูคะแนน →':'ข้อต่อไป →')}</div></div>`}
-function sbsNext(){const S=SBS;if(S.n<S.it.length-1){S.n++;sbsPaint();return}const p=pct(S.pt,S.it.length),B=st.sbbest||(st.sbbest={});B[S.l]=Math.max(B[S.l]||0,p);S.done={p,r:testReward('sent:'+S.l,p/100,8,null,1)};save();if(p>=80)SFX.play('win');sbsPaint();scrollTo(0,0)}
+function sbsNext(){const S=SBS;if(S.n<S.it.length-1){S.n++;sbsPaint();return}const p=pct(S.pt,S.it.length),B=st.sbbest||(st.sbbest={});B[S.l]=Math.max(B[S.l]||0,p);S.done={p,r:testReward('sent:'+S.l,p/100,8,null,1)};markDay('sn');save();if(p>=80)SFX.play('win');sbsPaint();scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const D=t.dataset;
  if(D.lpopen!=null){e.preventDefault();lpOpen(+D.lpopen);return}
  if($('ptx')?.contains(t)&&LPX){const X=LPX;
@@ -4551,6 +4556,102 @@ async function xFinish(){const E=XE(),R=E.cur,X=XM[R.s],el=$('exx');if(R.busy)re
  const o=Math.round(ks.reduce((a,k)=>a+sc[k],0)/ks.length),ov=thP(ovt),pv=E.last[R.s];
  const rw=testReward('cefr',(o-90)/120,CRW,CL[Math.max(0,Math.min(3,ov-1))],1);
  E.last[R.s]={d:today(),o,ov,sc,a:R.a,w,rw,pv:pv?{o:pv.o,ov:pv.ov}:null,sw:R.skip.w?1:0};E.hist.push({s:R.s,d:today(),o,ov,sc});E.hist=E.hist.slice(-20);E.cur=null;XVIEW='';XREV=R.s;XASK='';save();SFX.play('win');if(document.body.dataset.view==='exam')examView();scrollTo(0,0)}
+/* =================== short TOEIC-style level test: 2 fixed sets, 40 questions, parts 2-7 =================== */
+let TCQ=null,TCQP=null,TCQT=0,TCQV='',TCQR=null,TCQA='';WK0.tc=1;
+const loadTQ=()=>TCQP||(TCQP=fetch('toeic.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TCQ=j).catch(e=>{TCQP=null;throw e}));
+const TCS=()=>st.tc||(st.tc={n:0,hist:[],last:{},cur:null});
+const TPN={2:['ถาม-ตอบ','ฟังคำถามและคำตอบ A B C แล้วเลือกคำตอบที่เข้ากับคำถามที่สุด (ข้อสอบจริงไม่พิมพ์ประโยคให้อ่าน)'],3:['บทสนทนา','อ่านคำถามก่อน แล้วกดฟังบทสนทนา'],4:['ประกาศและข้อความเสียง','อ่านคำถามก่อน แล้วกดฟัง'],5:['เติมประโยค','เลือกคำที่ถูกต้องสำหรับช่องว่าง'],6:['เติมข้อความ','เลือกคำหรือประโยคสำหรับแต่ละช่อง'],7:['อ่านจับใจความ','อ่านข้อความ แล้วตอบคำถาม']};
+const TSEC={l:{t:'การฟัง',en:'Listening',i:'🎧',ps:[2,3,4],m:0},r:{t:'การอ่าน',en:'Reading',i:'📖',ps:[5,6,7],m:15}};
+/* minimum section scores for A1 A2 B1 B2 C1, from the ETS table that maps TOEIC Listening and Reading to the CEFR */
+const TCUT={l:[5,60,110,275,400,490,495],r:[5,60,115,275,385,455,495]};
+const tScreens=(s,sec)=>TCQ[s].p.filter(P=>TSEC[sec].ps.includes(P.k)).flatMap(P=>{const pi=TCQ[s].p.indexOf(P);return P.g.map((g,gi)=>({k:P.k,g,id:`${s}_${P.k}_${gi}`,key:i=>`${pi}_${gi}_${i}`}))});
+const tQs=(s,sec)=>tScreens(s,sec).flatMap(x=>x.g.q.map((q,i)=>({q,k:x.k,key:x.key(i)})));
+const tPt=(th,sec)=>{const C=TCUT[sec],t=Math.max(0,Math.min(6,th)),i=Math.min(5,Math.floor(t));return C[i]+(C[i+1]-C[i])*(t-i)};
+/* posterior mean and spread of the ability, from right and wrong answers and the level of each question */
+function tEst(rs,sec){let W=0,M=0,V=0;const L=[];for(let t=0;t<=6.0001;t+=.05){let v=-((t-2.5)**2)/8;for(const r of rs){const p=ltP(t,r.b,r.c);v+=Math.log(r.r?p:1-p)}L.push([t,v])}
+ const mx=Math.max(...L.map(x=>x[1]));L.forEach(x=>{x[1]=Math.exp(x[1]-mx);W+=x[1];M+=x[0]*x[1]});M/=W;L.forEach(x=>V+=(x[0]-M)**2*x[1]);const sd=Math.sqrt(V/W),r5=x=>Math.max(5,Math.min(495,Math.round(x/5)*5));
+ return {v:r5(tPt(M,sec)),lo:r5(tPt(M-sd,sec)),hi:r5(tPt(M+sd,sec))}}
+const tLv=(v,sec)=>{let i=0;for(let k=1;k<=5;k++)if(v>=TCUT[sec][k])i=k;return lvName(i)};
+const tFree=()=>Math.max(0,CFREE-(TCS().n||0));
+function toeicView(){const el=$('tcx');if(!el)return;clearInterval(TCQT);
+ if(!TCQ){el.innerHTML='<p class="ltint">กำลังโหลดข้อสอบ…</p>';loadTQ().then(()=>document.body.dataset.view==='toeic'&&toeicView()).catch(()=>{el.innerHTML='<p class="ltint">โหลดข้อสอบไม่สำเร็จ ลองรีเฟรชหน้า</p>'});return}
+ const T=TCS();if(TCQR!=null)return tResult(el);if(T.cur&&TCQV==='run')return tRun(el);
+ const f=tFree();
+ el.innerHTML=`<h2 class="sec">วัดระดับ TOEIC</h2><p class="xsub">แบบย่อ 40 ข้อ ใช้เวลาประมาณ <b>30 นาที</b> ทำแล้วรู้คะแนนโดยประมาณจากเต็ม 990 พร้อมเฉลย</p>
+ ${T.cur?`<div class="xres"><div><b>${esc(TCQ[T.cur.s].t)} ทำค้างไว้</b><small>${TSEC[T.cur.sec].i} ${TSEC[T.cur.sec].t}</small></div><button class="btn pri" data-tgo="1">ทำต่อ →</button><button class="btn" data-tdrop="1">${TCQA==='drop'?'กดอีกครั้งเพื่อทิ้งชุดนี้':'เลิกทำชุดนี้'}</button></div>`:''}
+ <div class="xlist">${TCQ.map((X,i)=>{const h=T.last[i];return `<div class="xset"><span class="lpno">${i+1}</span><div class="lpb"><b>${esc(X.t)}</b><small>${h?`ล่าสุด ประมาณ ${h.v} คะแนน`:'ยังไม่เคยทำ'}</small></div>${h?`<button class="btn sm" data-trev="${i}">ดูผล</button>`:''}${T.cur?'':`<button class="btn sm pri" data-tset="${i}">${h?'ทำอีกครั้ง':'เริ่ม'}</button>`}</div>`}).join('')}</div>
+ <p class="xcost">${f||st.unl?`ทำฟรีได้อีก <b>${st.unl?'ไม่จำกัด':f+' ครั้ง'}</b> หลังจากนั้นครั้งละ 🍬 ${CPRICE}`:`ครั้งละ 🍬 <b>${CPRICE}</b> เม็ด (มี ${candyN()} เม็ด)`}</p>
+ <details class="qzopt"><summary><span><b>TOEIC คืออะไร และในแบบย่อมีอะไร</b><small>อ่านก่อนทำครั้งแรก</small></span></summary><div class="xinfo"><p>TOEIC Listening & Reading วัดภาษาอังกฤษที่ใช้ในการทำงาน ข้อสอบจริงมี 200 ข้อ ใช้เวลา 2 ชั่วโมง คะแนนเต็ม 990 (ฟัง 495 อ่าน 495)</p><p><b>🎧 ฟัง 20 ข้อ</b> · Part 2 ถาม-ตอบ · Part 3 บทสนทนา · Part 4 ประกาศ · ฟังได้<b>ครั้งเดียว</b>เหมือนสอบจริง</p><p><b>📖 อ่าน 20 ข้อ 15 นาที</b> · Part 5 เติมประโยค · Part 6 เติมข้อความ · Part 7 อ่านจับใจความ</p><p>ไม่มี Part 1 (ดูรูปแล้วเลือกคำบรรยาย) และ TOEIC ชุดนี้ไม่วัดการพูดกับการเขียน</p><p>โจทย์แต่งใหม่ทั้งหมด ไม่ใช่ข้อสอบทางการของ ETS</p></div></details>`}
+function tStart(i){const T=TCS(),go=()=>{T.n=(T.n||0)+1;T.cur={s:i,sec:'l',in:1,p:0,a:{},pl:{},t:TSEC.r.m*60};TCQV='run';TCQR=null;TCQA='';save();toeicView();scrollTo(0,0)};
+ if(tFree()||st.unl)return go();
+ if(candyN()<CPRICE){toast(`ต้องใช้ลูกอม ${CPRICE} เม็ด (มี ${candyN()} เม็ด) · ไปทำแบบทดสอบเก็บลูกอมก่อนนะ`);return}
+ payAsk('💼','วัดระดับ TOEIC '+TCQ[i].t,CPRICE,()=>{if(!candySpend(CPRICE))return;go()})}
+const tDoc=d=>`<div class="xtext"><b class="xtt">${esc(d[0])}</b><p class="xpre">${esc(d[1])}</p></div>`;
+const tOpts=(q,key,v,k)=>`<div class="qans en ${k===2?'three':'one'}">${q.o.map((x,i)=>`<button data-ta="${key}" data-tv="${i}" aria-pressed="${v===i}" class="${v===i?'on':''}">${k===2?'ABC'[i]:esc(x)}</button>`).join('')}</div>`;
+function tRun(el){const R=TCS().cur,S=TSEC[R.sec],P=tScreens(R.s,R.sec),no=R.sec==='l'?1:2;
+ if(R.in){el.innerHTML=`<div class="qz"><div class="qzhead"><button class="back-l" data-tquit="1">← พักไว้ก่อน</button><span>${esc(TCQ[R.s].t)}</span></div><div class="qcard xin"><div class="ltbig">${S.i}</div><small class="ltsecn">ส่วนที่ ${no} จาก 2</small><h3>${S.t}<br><small>${S.en}</small></h3><p>20 ข้อ · ${S.m?`${S.m} นาที`:'ประมาณ 12 นาที'}</p>
+  <p class="ltint">${R.sec==='l'?'ใส่หูฟังหรือเปิดเสียงก่อน แต่ละเรื่องฟังได้ครั้งเดียว ให้อ่านคำถามก่อนกดฟัง':'หมดเวลาแล้วระบบจะส่งตรวจให้เอง ถ้าพักไว้ เวลาจะหยุดเดิน'} · ไม่รู้ให้เดาได้ ไม่หักคะแนน</p>
+  ${R.sec==='l'?`<button class="btn" data-ttest="1">${SPK}ทดสอบเสียง</button>`:''}<button class="btn pri big" data-tbegin="1">เริ่มส่วนนี้ →</button></div></div>`;return}
+ const X=P[R.p],g=X.g,last=R.p===P.length-1,before=P.slice(0,R.p).reduce((n,x)=>n+x.g.q.length,0),to=before+g.q.length,num=before+1===to?to:`${before+1}–${to}`,A=R.a,pl=R.pl[X.id];
+ const play=g.q[0]&&R.sec==='l'?`<button class="qplay ltplay" data-tplay="${X.id}" ${pl?'disabled':''}>${SPK}<span>${pl?'ฟังไปแล้ว':'กดฟัง'}</span><small>${pl?'เลือกคำตอบได้เลย':'ฟังได้ 1 ครั้ง'}</small></button>`:'';
+ const doc=X.k===6?`<div class="xtext"><b class="xtt">${esc(g.docs[0][0])}</b><p class="xpre">${esc(g.docs[0][1]).replace(/\{(\d)\}/g,(_,n)=>`<b class="gap">(${n}) ____</b>`)}</p></div>`:(g.docs||[]).map(tDoc).join('');
+ const blank=tQs(R.s,R.sec).filter(q=>A[q.key]==null).length;
+ el.innerHTML=`<div class="qz xrun"><div class="qzhead"><button class="back-l" data-tquit="1">← พัก</button><span>${S.i} ข้อ ${num} จาก 20</span>${S.m?`<b class="xt" id="tt">${xTime(R.t)}</b>`:''}</div><div class="prog"><i style="width:${before/20*100}%"></i></div>
+ <div class="xpart"><h3>Part ${X.k} · ${TPN[X.k][0]}</h3><p class="xh">${TPN[X.k][1]}</p>${play}${doc}
+ ${g.q.map((q,i)=>`<div class="xq"><span class="ltqn">${before+i+1}</span>${X.k===2?'<p class="qsent">เลือกคำตอบที่เหมาะที่สุด</p>':X.k===6?`<p class="qsent">ช่องที่ (${i+1})</p>`:`<p class="qsent">${esc(q.q).replace('___','<b class="gap">____</b>')}</p>`}${tOpts(q,X.key(i),A[X.key(i)],X.k)}</div>`).join('')}</div>
+ ${TCQA==='send'&&blank?`<p class="xwarn">ยังไม่ได้ตอบ ${blank} ข้อ ไม่รู้ให้เดาได้ ไม่หักคะแนน กดส่งอีกครั้งถ้าต้องการไปต่อ</p>`:''}
+ <div class="lpnav">${R.p?`<button class="btn" data-tp="${R.p-1}">← ก่อนหน้า</button>`:''}${last?`<button class="btn pri big" data-tsend="1">${R.sec==='l'?'ไปส่วนการอ่าน →':'ส่งตรวจ →'}</button>`:`<button class="btn pri big" data-tp="${R.p+1}">ต่อไป →</button>`}</div></div>`;
+ if(R.sec==='l'){[X,P[R.p+1]].forEach(x=>x&&!R.pl[x.id]&&pre('tc',x.id))}
+ clearInterval(TCQT);if(S.m)TCQT=setInterval(()=>{const R=TCS().cur;if(document.body.dataset.view!=='toeic'||TCQV!=='run'||!R||R.in||R.sec!=='r'||document.hidden)return;const t=--R.t,x=$('tt');if(x){x.textContent=xTime(Math.max(0,t));x.classList.toggle('low',t<180)}if(t%15===0)save();if(t<=0){clearInterval(TCQT);toast('หมดเวลาแล้ว ส่งตรวจให้เรียบร้อย');tFinish()}},1000)}
+function tFinish(){const T=TCS(),R=T.cur;if(!R)return;stop();clearInterval(TCQT);const sc={};
+ ['l','r'].forEach(sec=>sc[sec]=tEst(tQs(R.s,sec).map(({q,key})=>({b:CL.indexOf(q.l)+1.5,c:1/q.o.length,r:R.a[key]===q.a?1:0})),sec));
+ const v=sc.l.v+sc.r.v,d=Math.hypot(...['l','r'].map(k=>(sc[k].hi-sc[k].lo)/2)),r5=x=>Math.max(10,Math.min(990,Math.round(x/5)*5)),pv=T.hist[T.hist.length-1];
+ const rw=testReward('toeic',(v-10)/980,CRW,null,1);
+ T.last[R.s]={d:today(),v,lo:r5(v-d),hi:r5(v+d),sc,a:R.a,rw,pv:pv?pv.v:null};T.hist.push({s:R.s,d:today(),v,l:sc.l.v,r:sc.r.v});T.hist=T.hist.slice(-20);T.cur=null;TCQV='';TCQA='';TCQR=R.s;save();SFX.play('win');if(document.body.dataset.view==='toeic')toeicView();scrollTo(0,0)}
+const TGO={2:['ฝึกแยกเสียงและฟังคำสั้น ๆ','#phonics'],3:['ฟังบทความทั้งเรื่องก่อนอ่าน','#stories'],4:['ฟังบทความทั้งเรื่องก่อนอ่าน','#stories'],5:['ทบทวนแกรมม่าทีละหัวข้อ','#grammar'],6:['ทบทวนแกรมม่าและคำเชื่อม','#grammar'],7:['อ่านบทความแล้วตอบคำถาม','#stories']};
+function tResult(el){const T=TCS(),i=TCQR,h=T.last[i];if(!h){TCQR=null;return toeicView()}
+ const all=[...tQs(i,'l'),...tQs(i,'r')],pp=[2,3,4,5,6,7].map(k=>{const q=all.filter(x=>x.k===k),c=q.filter(x=>h.a[x.key]===x.q.a).length;return {k,c,n:q.length,p:c/q.length}}),wk1=pp.slice().sort((a,b)=>a.p-b.p)[0];
+ const bar=k=>`<div class="ltsc"><span>${TSEC[k].i} ${TSEC[k].t}<small>${TSEC[k].en}</small></span><i><b style="width:${Math.max(3,h.sc[k].v/495*100)}%"></b></i><em>${h.sc[k].v}<small>${tLv(h.sc[k].v,k)}</small></em></div>`;
+ el.innerHTML=`<button class="back-l" data-tlist="1">← วัดระดับ TOEIC</button><div class="ltres"><div class="ltov"><div class="ltbadge"><small>คะแนนโดยประมาณ</small><b>${h.v}</b><span>จาก 990</span></div><div><p>ถ้าสอบจริงวันนี้ น่าจะได้ราว <b>${h.lo}–${h.hi}</b></p>${h.pv!=null?`<small class="ltd">ครั้งก่อน ${h.pv} → ครั้งนี้ ${h.v}</small>`:''}<small class="ltd">ทำเมื่อ ${h.d}</small></div></div>${h.rw&&h.d===today()?rewardHTML(h.rw):''}
+ <div class="ltscs"><h4>คะแนนแต่ละส่วน <small>(ส่วนละ 495)</small></h4>${bar('l')}${bar('r')}</div>
+ <div class="ltscs"><h4>ถูกกี่ข้อในแต่ละ Part</h4><div class="tparts">${pp.map(x=>`<span><b>Part ${x.k}</b>${TPN[x.k][0]}<em>${x.c}/${x.n}</em></span>`).join('')}</div></div>
+ ${wk1.p<1?`<div class="rweak"><b>ควรเสริมก่อน:</b> Part ${wk1.k} ${TPN[wk1.k][0]} · ${TGO[wk1.k][0]} <a href="${TGO[wk1.k][1]}">ไปฝึก →</a></div>`:''}
+ <small class="ltnote">คะแนนนี้คำนวณจากข้อที่ถูกและความยากของข้อ แล้วเทียบกับตารางของ ETS ที่จับคู่คะแนน TOEIC กับระดับ CEFR ข้อสอบมีแค่ 40 ข้อ จึงคลาดเคลื่อนได้ และไม่ใช่ผลสอบทางการ</small></div>
+ <h3 class="sec2">เฉลยและคำอธิบาย</h3>${[2,3,4,5,6,7].map(k=>{const S=tScreens(i,k<5?'l':'r').filter(x=>x.k===k),z=pp.find(x=>x.k===k);return `<details class="qzopt xans"><summary><span><b>Part ${k} · ${TPN[k][0]}</b><small>ถูก ${z.c}/${z.n} ข้อ</small></span></summary>${S.map(x=>{const g=x.g;
+  const top=(k<5?`<button class="btn sm" data-tsay="${x.id}">${SPK}ฟังอีกครั้ง</button>`:'')+(g.sc?`<div class="xscr">${g.sc.map(s=>`<p>${k===3?`<b>${s[0]}:</b> `:''}${esc(s[1])}</p>`).join('')}</div>`:'')+(k===6?`<div class="xtext"><p class="xpre">${esc(g.docs[0][1]).replace(/\{(\d)\}/g,(_,n)=>`<b class="gap f">(${n}) ${esc(g.q[n-1].o[g.q[n-1].a])}</b>`)}</p></div>`:(g.docs||[]).map(tDoc).join(''));
+  return top+g.q.map((q,j)=>{const v=h.a[x.key(j)],ok=v===q.a,sh=n=>n==null?'ไม่ได้ตอบ':(k===2?'ABC'[n]+'. ':'')+q.o[n];return `<div class="xa ${ok?'ok':'no'}"><p><b>${k===6?`ช่องที่ (${j+1})`:esc(q.q)}</b></p>${k===2?`<div class="xscr">${q.o.map((o,n)=>`<p>${'ABC'[n]}. ${esc(o)}</p>`).join('')}</div>`:''}<p>${ok?'✓':'✗'} คุณตอบ: ${esc(sh(v))}</p>${ok?'':`<p class="xr">คำตอบ: <b>${esc(sh(q.a))}</b></p>`}<p class="xwhy">${esc(q.why)}</p></div>`}).join('')}).join('')}</details>`}).join('')}`}
+const tText=id=>{const [s,k,i]=id.split('_'),g=TCQ[+s].p.find(P=>P.k===+k).g[+i];return g.sc?ltText(g.sc):g.q[0].q+' '+g.q[0].o.map((o,n)=>'ABC'[n]+'. '+o).join(' ')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tmd]');if(!b)return;st.tmd={d:today(),m:b.dataset.tmd};save();const y=scrollY;homeView();scrollTo(0,y);document.querySelector(`[data-tmd="${b.dataset.tmd}"]`)?.focus({preventScroll:true})});
+document.addEventListener('click',e=>{const t=e.target.closest('#tcx button');if(!t||t.disabled)return;const D=t.dataset,T=TCS(),R=T.cur,re=top=>{const y=scrollY;save();toeicView();scrollTo(0,top?0:y)};
+ if(D.tgo){TCQV='run';TCQR=null;return re(1)}
+ if(D.tset!=null)return tStart(+D.tset);
+ if(D.tdrop){if(TCQA!=='drop'){TCQA='drop';return re()}TCQA='';T.cur=null;return re()}
+ if(D.trev!=null){TCQR=+D.trev;return re(1)}
+ if(D.tlist){stop();TCQR=null;return re(1)}
+ if(D.tsay){stop();sound('tc',D.tsay,tText(D.tsay),1);return}
+ if(!R)return;
+ if(D.tquit){stop();TCQV='';TCQA='';re(1);toast('พักไว้แล้ว กลับมาทำต่อได้');return}
+ if(D.ttest){stop();sayWord('listen');return}
+ if(D.tbegin){stop();R.in=0;return re(1)}
+ if(D.tp!=null){stop();R.p=+D.tp;TCQA='';return re(1)}
+ if(D.ta){R.a[D.ta]=+D.tv;save();SFX.play('tap');t.parentElement.querySelectorAll('button').forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
+ if(D.tplay){if(R.pl[D.tplay])return;R.pl[D.tplay]=1;re();sound('tc',D.tplay,tText(D.tplay),1);return}
+ if(D.tsend){if(TCQA!=='send'&&tQs(R.s,R.sec).some(q=>R.a[q.key]==null)){TCQA='send';re();$('tcx').querySelector('.xwarn')?.scrollIntoView({block:'center'});return}TCQA='';stop();if(R.sec==='l'){R.sec='r';R.p=0;R.in=1;return re(1)}tFinish()}});
+/* ---------- home: level cards and the plan for the time you have today ---------- */
+const TMO=[['s','😴','10–15 นาที','วันเหนื่อย'],['n','🙂','30–45 นาที','วันปกติ'],['l','💪','1–2 ชั่วโมง','วันหยุด']];
+const tmode=()=>st.tmd&&st.tmd.d===today()?st.tmd.m:'n';
+function levelCards(){const c=CST(),a=c.hist[c.hist.length-1],xh=(st.ex?.hist||[]),b=xh[xh.length-1],h=!a?b:!b?a:b.d>=a.d?b:a,T=TCS(),t=T.hist[T.hist.length-1],going=!!c.cur||!!st.ex?.cur;
+ const card=(href,cls,name,sub,val,vs,act)=>`<a class="lvc ${cls}" href="${href}"><small>${name}</small><b class="${val?'':'no'}">${val||'ยังไม่ได้วัด'}</b><span>${val?vs:sub}</span><em>${act}</em></a>`;
+ return `<section class="lvcs"><h2>วัดระดับของฉัน</h2><div>${card(c.cur?'#level':st.ex?.cur?'#exam':'#level','c','CEFR','อังกฤษทั่วไป A1–C2',h?lvName(h.ov):'',h?CLTH[lvName(h.ov)]||'':'',going?'ทำต่อ →':h?'ดูผล / วัดใหม่ →':'เริ่มวัด →')}${card('#toeic','t','TOEIC','อังกฤษเพื่องาน เต็ม 990',t?'≈ '+t.v:'','จาก 990',T.cur?'ทำต่อ →':t?'ดูผล / วัดใหม่ →':'เริ่มวัด →')}</div></section>`}
+function dayPlan(){const dm=DM(),m=tmode(),due=dueKnown().length,rg=Math.min(5,due+(dm.rev||0)),rev=Math.min(rg,dm.rev||0),nn=m==='s'?5:10,neu=Math.min(nn,dm.neu||0),sy=nextStory(),g=nextGrammar(),li=lpNext(),L=LP[li],pd=lpDone()===LP.length;
+ const les={ok:!!dm.pt,min:8,t:pd?'ทบทวนเส้นทางเรียน':`บทเรียนที่ ${li+1}: ${L.t}`,s:pd?'เลือกบทไหนก็ได้':'ฟัง คำศัพท์ ประโยค แบบทดสอบ',c:'#ff5a36',i:'★',a:pd?'href="#path"':`href="#path" data-lpopen="${li}"`},
+ rv={skip:!rg,ok:rev>=rg,min:3,t:`ทบทวน ${rg} คำ`,s:`วันนี้ ${rev}/${rg} คำ`,c:'#7048e8',i:'🔁',a:'href="#cards" data-learn="1"',p:rg?rev/rg:null},
+ nw={ok:neu>=nn,min:nn,t:`ฝึกคำใหม่ ${nn} คำ`,s:`วันนี้ ${neu}/${nn} คำ`,c:'#1971c2',i:'⇄',a:'href="#cards" data-learn="1"',p:neu/nn},
+ gr={ok:!!dm.g,min:15,t:'ฝึกแกรมม่า 1 หัวข้อ',s:`${g.title} · ${g.th}`,c:'#2b8a3e',i:'✎',a:`href="#grammar" data-g="${g.id}" data-goto="grammar"`},
+ so={ok:!!dm.s,min:15,t:'อ่านและฟัง 1 เรื่อง',s:`${sy.title} · ระดับ ${sy.level}`,c:'#e67700',i:'❝',a:`href="#stories" data-story="${sy.id}" data-goto="stories"`},
+ se={ok:!!dm.sn,min:10,t:'แต่งประโยค',s:'เรียงคำเป็นประโยค 10 ข้อ',c:'#0c8599',i:'✍',a:'href="#sent"'},
+ pr={ok:!!dm.pq,min:10,t:'ฝึกเสียง',s:'ทำแบบฝึกหรือแบบทดสอบเสียง 1 ชุด',c:'#c2255c',i:'🎙',a:'href="#phonics"'};
+ return (m==='s'?[rv,nw]:m==='n'?[les,rv,nw,dayNo()%2?gr:so]:[les,rv,nw,gr,so,se,pr]).filter(x=>!x.skip)}
 /* ---------- result and answers ---------- */
 function xResult(el){const E=XE(),i=XREV,h=E.last[i],X=XM[i];if(!h){XREV=null;return examView()}
  const bar=k=>{const v=h.sc[k];return `<div class="ltsc"><span>${XS[k].i} ${k==='r'?'การอ่าน':XS[k].t}<small>${XS[k].en}</small></span>${v!=null?`<i><b style="width:${Math.max(3,(v-80)/150*100)}%"></b></i><em>${v}<small>${scLv(v)}</small></em>`:`<small class="xno">${k==='s'?'ไม่คิดคะแนน เทียบกับตัวอย่างด้านล่าง':h.sw?'ข้ามส่วนนี้':'ไม่ได้คิดคะแนน'}</small>`}</div>`},

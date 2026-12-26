@@ -1411,6 +1411,8 @@ u.gap{min-width:4em}
 .lvc{display:flex;flex-direction:column;gap:2px;border-radius:20px;padding:14px;text-decoration:none;color:#fff;background:linear-gradient(150deg,#0f3557,#1c5fa8);min-height:150px}.lvc.t{background:linear-gradient(150deg,#5b2a0c,#b8481c)}
 .lvc small{font:700 15px Lexend,sans-serif;color:#fff}.lvc b{font:700 32px/1.25 Lexend,sans-serif}.lvc b.no{font-size:20px;line-height:1.7}.lvc span{font-size:14px;color:#ffffffd9;line-height:1.4}.lvc em{margin-top:auto;font-style:normal;font-weight:700;background:#fff;color:#0f3557;border-radius:999px;padding:9px 6px;text-align:center;font-size:14px}.lvc.t em{color:#5b2a0c}
 .tmq{margin:12px 0 6px;font-weight:600}.tmo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tmo button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:76px;padding:8px 2px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-family:inherit;cursor:pointer}.tmo i{font-style:normal;font-size:20px}.tmo b{font-size:14px}.tmo small{font-size:13px;color:var(--mute)}.tmo [aria-pressed=true]{border-color:var(--acc);background:light-dark(#fff1ec,#3a2018)}
+.tplay{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 18px;margin:0 0 6px;border:0;border-radius:18px;background:var(--acc);color:#fff;font-family:inherit;text-align:left;cursor:pointer}.tplay svg{width:28px;height:28px;flex:none}.tplay b,.tplay small{display:block}.tplay b{font-size:18px}.tplay small{font-size:14px;color:#fff}.tplay i{position:absolute;left:0;right:0;bottom:0;height:6px;background:#0003}.tplay u{display:block;height:100%;background:light-dark(#fff,#1b2a3d)}.tplay:disabled{background:light-dark(#5c6b7d,#33465c)}.tplay.on:disabled{background:light-dark(#0b7a5c,#0e6b52)}.tplay.er{background:light-dark(#c92a2a,#a62b2b)}
+.tread{display:block;min-height:44px;margin:0 0 6px;padding:6px 2px;border:0;background:none;color:var(--acct);font:500 15px/1.4 inherit;font-family:inherit;font-size:15px;text-decoration:underline;cursor:pointer}.tpr{color:var(--mute);margin:6px 0}
 .tparts{display:grid;gap:0}.tparts span{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.tparts span:last-child{border:0}.tparts b{min-width:56px}.tparts em{margin-left:auto;font:600 16px Lexend,sans-serif}
 
 </style>
@@ -1698,7 +1700,7 @@ document.addEventListener('visibilitychange',()=>{if(!silLoop)return;document.hi
 player.addEventListener('playing',()=>MUS.duck(1));['pause','ended'].forEach(k=>player.addEventListener(k,()=>MUS.duck(0)));
 const loc=(k,id)=>{if(k==='rg'){const [w,a,b]=String(id).split('_').map(Number),e=AU?.rg?.[w];if(!e)return null;let o=e[1];for(const [x,y,l] of e[2]){if(x===a&&y===b)return {f:AU.files[e[0]],o,l};o+=l}return null}const x=AU?.[k]?.[id];return x?{f:AU.files[x[0]],o:x[1],l:x[2]}:null};
 /* every request has a time limit; one word is fetched with a byte-range request (a few KB) instead of its whole 1 MB file */
-const grab=(f,ms,h)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(f,{signal:c.signal,...(h?{headers:h}:{})}).then(async r=>{if(!r.ok)throw 0;return {s:r.status,b:await r.arrayBuffer()}}).finally(()=>clearTimeout(t))};
+const grab=(f,ms,h)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(f,{signal:c.signal,...(f==='audio.json'?{cache:'no-cache'}:{}),...(h?{headers:h}:{})}).then(async r=>{if(!r.ok)throw 0;return {s:r.status,b:await r.arrayBuffer()}}).finally(()=>clearTimeout(t))};
 const again=fn=>fn().catch(()=>new Promise(r=>setTimeout(r,500)).then(fn));
 const bundle=f=>BP[f]||(BP[f]=again(()=>grab(f,60000)).then(r=>BUF[f]=r.b).catch(e=>{delete BP[f];throw e}));
 const SCB={},SCP={},RWP={};let RNG=null;
@@ -4558,9 +4560,10 @@ async function xFinish(){const E=XE(),R=E.cur,X=XM[R.s],el=$('exx');if(R.busy)re
  E.last[R.s]={d:today(),o,ov,sc,a:R.a,w,rw,pv:pv?{o:pv.o,ov:pv.ov}:null,sw:R.skip.w?1:0};E.hist.push({s:R.s,d:today(),o,ov,sc});E.hist=E.hist.slice(-20);E.cur=null;XVIEW='';XREV=R.s;XASK='';save();SFX.play('win');if(document.body.dataset.view==='exam')examView();scrollTo(0,0)}
 /* =================== short TOEIC-style level test: 2 fixed sets, 40 questions, parts 2-7 =================== */
 let TCQ=null,TCQP=null,TCQT=0,TCQV='',TCQR=null,TCQA='';WK0.tc=1;
-const loadTQ=()=>TCQP||(TCQP=fetch('toeic.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TCQ=j).catch(e=>{TCQP=null;throw e}));
-const TCS=()=>st.tc||(st.tc={n:0,hist:[],last:{},cur:null});
-const TPN={2:['ถาม-ตอบ','ฟังคำถามและคำตอบ A B C แล้วเลือกคำตอบที่เข้ากับคำถามที่สุด (ข้อสอบจริงไม่พิมพ์ประโยคให้อ่าน)'],3:['บทสนทนา','อ่านคำถามก่อน แล้วกดฟังบทสนทนา'],4:['ประกาศและข้อความเสียง','อ่านคำถามก่อน แล้วกดฟัง'],5:['เติมประโยค','เลือกคำที่ถูกต้องสำหรับช่องว่าง'],6:['เติมข้อความ','เลือกคำหรือประโยคสำหรับแต่ละช่อง'],7:['อ่านจับใจความ','อ่านข้อความ แล้วตอบคำถาม']};
+const loadTQ=()=>TCQP||(TCQP=fetch('toeic.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>TCQ=j).catch(e=>{TCQP=null;throw e}));
+/* v2: a round counts only when the clip was really heard; attempts used before that fix are given back */
+const TCS=()=>{const T=st.tc||(st.tc={n:0,hist:[],last:{},cur:null,v:2});if(T.v!==2){T.v=2;T.n=0}return T};
+const TPN={2:['ถาม-ตอบ','🎧 กดฟังก่อน คำถาม 1 ประโยค และคำตอบ A B C อยู่ในเสียงทั้งหมด แล้วเลือกคำตอบที่เข้ากับคำถาม'],3:['บทสนทนา','🎧 เนื้อเรื่องอยู่ในเสียง อ่านคำถามด้านล่างก่อน แล้วกดฟังบทสนทนา'],4:['ประกาศและข้อความเสียง','🎧 เนื้อเรื่องอยู่ในเสียง อ่านคำถามด้านล่างก่อน แล้วกดฟังประกาศ'],5:['เติมประโยค','เลือกคำที่ถูกต้องสำหรับช่องว่าง'],6:['เติมข้อความ','เลือกคำหรือประโยคสำหรับแต่ละช่อง'],7:['อ่านจับใจความ','อ่านข้อความ แล้วตอบคำถาม']};
 const TSEC={l:{t:'การฟัง',en:'Listening',i:'🎧',ps:[2,3,4],m:0},r:{t:'การอ่าน',en:'Reading',i:'📖',ps:[5,6,7],m:15}};
 /* minimum section scores for A1 A2 B1 B2 C1, from the ETS table that maps TOEIC Listening and Reading to the CEFR */
 const TCUT={l:[5,60,110,275,400,490,495],r:[5,60,115,275,385,455,495]};
@@ -4581,8 +4584,8 @@ function toeicView(){const el=$('tcx');if(!el)return;clearInterval(TCQT);
  ${T.cur?`<div class="xres"><div><b>${esc(TCQ[T.cur.s].t)} ทำค้างไว้</b><small>${TSEC[T.cur.sec].i} ${TSEC[T.cur.sec].t}</small></div><button class="btn pri" data-tgo="1">ทำต่อ →</button><button class="btn" data-tdrop="1">${TCQA==='drop'?'กดอีกครั้งเพื่อทิ้งชุดนี้':'เลิกทำชุดนี้'}</button></div>`:''}
  <div class="xlist">${TCQ.map((X,i)=>{const h=T.last[i];return `<div class="xset"><span class="lpno">${i+1}</span><div class="lpb"><b>${esc(X.t)}</b><small>${h?`ล่าสุด ประมาณ ${h.v} คะแนน`:'ยังไม่เคยทำ'}</small></div>${h?`<button class="btn sm" data-trev="${i}">ดูผล</button>`:''}${T.cur?'':`<button class="btn sm pri" data-tset="${i}">${h?'ทำอีกครั้ง':'เริ่ม'}</button>`}</div>`}).join('')}</div>
  <p class="xcost">${f||st.unl?`ทำฟรีได้อีก <b>${st.unl?'ไม่จำกัด':f+' ครั้ง'}</b> หลังจากนั้นครั้งละ 🍬 ${CPRICE}`:`ครั้งละ 🍬 <b>${CPRICE}</b> เม็ด (มี ${candyN()} เม็ด)`}</p>
- <details class="qzopt"><summary><span><b>TOEIC คืออะไร และในแบบย่อมีอะไร</b><small>อ่านก่อนทำครั้งแรก</small></span></summary><div class="xinfo"><p>TOEIC Listening & Reading วัดภาษาอังกฤษที่ใช้ในการทำงาน ข้อสอบจริงมี 200 ข้อ ใช้เวลา 2 ชั่วโมง คะแนนเต็ม 990 (ฟัง 495 อ่าน 495)</p><p><b>🎧 ฟัง 20 ข้อ</b> · Part 2 ถาม-ตอบ · Part 3 บทสนทนา · Part 4 ประกาศ · ฟังได้<b>ครั้งเดียว</b>เหมือนสอบจริง</p><p><b>📖 อ่าน 20 ข้อ 15 นาที</b> · Part 5 เติมประโยค · Part 6 เติมข้อความ · Part 7 อ่านจับใจความ</p><p>ไม่มี Part 1 (ดูรูปแล้วเลือกคำบรรยาย) และ TOEIC ชุดนี้ไม่วัดการพูดกับการเขียน</p><p>โจทย์แต่งใหม่ทั้งหมด ไม่ใช่ข้อสอบทางการของ ETS</p></div></details>`}
-function tStart(i){const T=TCS(),go=()=>{T.n=(T.n||0)+1;T.cur={s:i,sec:'l',in:1,p:0,a:{},pl:{},t:TSEC.r.m*60};TCQV='run';TCQR=null;TCQA='';save();toeicView();scrollTo(0,0)};
+ <details class="qzopt"><summary><span><b>TOEIC คืออะไร และในแบบย่อมีอะไร</b><small>อ่านก่อนทำครั้งแรก</small></span></summary><div class="xinfo"><p>TOEIC Listening & Reading วัดภาษาอังกฤษที่ใช้ในการทำงาน ข้อสอบจริงมี 200 ข้อ ใช้เวลา 2 ชั่วโมง คะแนนเต็ม 990 (ฟัง 495 อ่าน 495)</p><p><b>🎧 ฟัง 20 ข้อ</b> · Part 2 ถาม-ตอบ · Part 3 บทสนทนา · Part 4 ประกาศ · ฟังได้เรื่องละ <b>2 รอบ</b> (สอบจริงได้ฟังรอบเดียว)</p><p><b>📖 อ่าน 20 ข้อ 15 นาที</b> · Part 5 เติมประโยค · Part 6 เติมข้อความ · Part 7 อ่านจับใจความ</p><p>ไม่มี Part 1 (ดูรูปแล้วเลือกคำบรรยาย) และ TOEIC ชุดนี้ไม่วัดการพูดกับการเขียน</p><p>โจทย์แต่งใหม่ทั้งหมด ไม่ใช่ข้อสอบทางการของ ETS</p></div></details>`}
+function tStart(i){const T=TCS(),go=()=>{T.n=(T.n||0)+1;T.cur={s:i,sec:'l',in:1,p:0,a:{},ls:{},rd:{},t:TSEC.r.m*60};TCQV='run';TCQR=null;TCQA='';save();toeicView();scrollTo(0,0)};
  if(tFree()||st.unl)return go();
  if(candyN()<CPRICE){toast(`ต้องใช้ลูกอม ${CPRICE} เม็ด (มี ${candyN()} เม็ด) · ไปทำแบบทดสอบเก็บลูกอมก่อนนะ`);return}
  payAsk('💼','วัดระดับ TOEIC '+TCQ[i].t,CPRICE,()=>{if(!candySpend(CPRICE))return;go()})}
@@ -4590,10 +4593,10 @@ const tDoc=d=>`<div class="xtext"><b class="xtt">${esc(d[0])}</b><p class="xpre"
 const tOpts=(q,key,v,k)=>`<div class="qans en ${k===2?'three':'one'}">${q.o.map((x,i)=>`<button data-ta="${key}" data-tv="${i}" aria-pressed="${v===i}" class="${v===i?'on':''}">${k===2?'ABC'[i]:esc(x)}</button>`).join('')}</div>`;
 function tRun(el){const R=TCS().cur,S=TSEC[R.sec],P=tScreens(R.s,R.sec),no=R.sec==='l'?1:2;
  if(R.in){el.innerHTML=`<div class="qz"><div class="qzhead"><button class="back-l" data-tquit="1">← พักไว้ก่อน</button><span>${esc(TCQ[R.s].t)}</span></div><div class="qcard xin"><div class="ltbig">${S.i}</div><small class="ltsecn">ส่วนที่ ${no} จาก 2</small><h3>${S.t}<br><small>${S.en}</small></h3><p>20 ข้อ · ${S.m?`${S.m} นาที`:'ประมาณ 12 นาที'}</p>
-  <p class="ltint">${R.sec==='l'?'ใส่หูฟังหรือเปิดเสียงก่อน แต่ละเรื่องฟังได้ครั้งเดียว ให้อ่านคำถามก่อนกดฟัง':'หมดเวลาแล้วระบบจะส่งตรวจให้เอง ถ้าพักไว้ เวลาจะหยุดเดิน'} · ไม่รู้ให้เดาได้ ไม่หักคะแนน</p>
-  ${R.sec==='l'?`<button class="btn" data-ttest="1">${SPK}ทดสอบเสียง</button>`:''}<button class="btn pri big" data-tbegin="1">เริ่มส่วนนี้ →</button></div></div>`;return}
- const X=P[R.p],g=X.g,last=R.p===P.length-1,before=P.slice(0,R.p).reduce((n,x)=>n+x.g.q.length,0),to=before+g.q.length,num=before+1===to?to:`${before+1}–${to}`,A=R.a,pl=R.pl[X.id];
- const play=g.q[0]&&R.sec==='l'?`<button class="qplay ltplay" data-tplay="${X.id}" ${pl?'disabled':''}>${SPK}<span>${pl?'ฟังไปแล้ว':'กดฟัง'}</span><small>${pl?'เลือกคำตอบได้เลย':'ฟังได้ 1 ครั้ง'}</small></button>`:'';
+  <p class="ltint">${R.sec==='l'?'ใส่หูฟังหรือเปิดเสียงก่อน เนื้อเรื่องอยู่ในเสียง ไม่มีให้อ่าน แต่ละเรื่องฟังได้ 2 รอบ (สอบจริงได้ฟังรอบเดียว)':'หมดเวลาแล้วระบบจะส่งตรวจให้เอง ถ้าพักไว้ เวลาจะหยุดเดิน'} · ไม่รู้ให้เดาได้ ไม่หักคะแนน</p>
+  ${R.sec==='l'?`<p class="tpr" id="tpr">กำลังเตรียมเสียง…</p><button class="btn" data-ttest="1">${SPK}ทดสอบเสียง</button>`:''}<button class="btn pri big" data-tbegin="1">เริ่มส่วนนี้ →</button></div></div>`;if(R.sec==='l')tPrep(P[0].id);return}
+ const X=P[R.p],g=X.g,last=R.p===P.length-1,before=P.slice(0,R.p).reduce((n,x)=>n+x.g.q.length,0),to=before+g.q.length,num=before+1===to?to:`${before+1}–${to}`,A=R.a;
+ const play=R.sec==='l'?`<div id="tpl">${tBtn(X.id)}</div>`:'';
  const doc=X.k===6?`<div class="xtext"><b class="xtt">${esc(g.docs[0][0])}</b><p class="xpre">${esc(g.docs[0][1]).replace(/\{(\d)\}/g,(_,n)=>`<b class="gap">(${n}) ____</b>`)}</p></div>`:(g.docs||[]).map(tDoc).join('');
  const blank=tQs(R.s,R.sec).filter(q=>A[q.key]==null).length;
  el.innerHTML=`<div class="qz xrun"><div class="qzhead"><button class="back-l" data-tquit="1">← พัก</button><span>${S.i} ข้อ ${num} จาก 20</span>${S.m?`<b class="xt" id="tt">${xTime(R.t)}</b>`:''}</div><div class="prog"><i style="width:${before/20*100}%"></i></div>
@@ -4601,13 +4604,34 @@ function tRun(el){const R=TCS().cur,S=TSEC[R.sec],P=tScreens(R.s,R.sec),no=R.sec
  ${g.q.map((q,i)=>`<div class="xq"><span class="ltqn">${before+i+1}</span>${X.k===2?'<p class="qsent">เลือกคำตอบที่เหมาะที่สุด</p>':X.k===6?`<p class="qsent">ช่องที่ (${i+1})</p>`:`<p class="qsent">${esc(q.q).replace('___','<b class="gap">____</b>')}</p>`}${tOpts(q,X.key(i),A[X.key(i)],X.k)}</div>`).join('')}</div>
  ${TCQA==='send'&&blank?`<p class="xwarn">ยังไม่ได้ตอบ ${blank} ข้อ ไม่รู้ให้เดาได้ ไม่หักคะแนน กดส่งอีกครั้งถ้าต้องการไปต่อ</p>`:''}
  <div class="lpnav">${R.p?`<button class="btn" data-tp="${R.p-1}">← ก่อนหน้า</button>`:''}${last?`<button class="btn pri big" data-tsend="1">${R.sec==='l'?'ไปส่วนการอ่าน →':'ส่งตรวจ →'}</button>`:`<button class="btn pri big" data-tp="${R.p+1}">ต่อไป →</button>`}</div></div>`;
- if(R.sec==='l'){[X,P[R.p+1]].forEach(x=>x&&!R.pl[x.id]&&pre('tc',x.id))}
+ if(R.sec==='l')tPrep(X.id)
  clearInterval(TCQT);if(S.m)TCQT=setInterval(()=>{const R=TCS().cur;if(document.body.dataset.view!=='toeic'||TCQV!=='run'||!R||R.in||R.sec!=='r'||document.hidden)return;const t=--R.t,x=$('tt');if(x){x.textContent=xTime(Math.max(0,t));x.classList.toggle('low',t<180)}if(t%15===0)save();if(t<=0){clearInterval(TCQT);toast('หมดเวลาแล้ว ส่งตรวจให้เรียบร้อย');tFinish()}},1000)}
+/* listening player: shows loading, playing and errors; a round is used only after 90% of the clip was heard */
+let TPL=null;const TMAX=2,tHeard=id=>(TCS().cur?.ls||{})[id]||0;
+async function tAU(){await loadAU();if(AU?.tc)return;const r=await fetch('audio.json',{cache:'reload'});if(!r.ok)throw 0;AU=await r.json();if(!AU.tc)throw 0}
+function tPrep(id){const say=t=>{const e=$('tpr');if(e)e.textContent=t};tAU().then(()=>bundle(loc('tc',id).f)).then(()=>say('✓ เสียงพร้อมแล้ว')).catch(()=>say('ยังโหลดเสียงไม่ได้ เช็กเน็ตแล้วลองใหม่'))}
+function tBtn(id){const n=tHeard(id),L=TPL&&TPL.id===id&&TPL.my===tok?TPL:null,s=L?.s,left=TMAX-n,busy=s==='load'||s==='play',R=TCS().cur,rd=R?.rd?.[id];
+ const [a,b]=s==='load'?['กำลังโหลดเสียง…','รอสักครู่']:s==='play'?['กำลังเล่น…','ตั้งใจฟัง']:s==='err'?['โหลดเสียงไม่ได้','แตะเพื่อลองใหม่ (ไม่นับรอบ)']:s==='cut'&&left>0?['เสียงหยุดกลางคัน','แตะเพื่อฟังใหม่']:left<=0?['ฟังครบ 2 รอบแล้ว','เลือกคำตอบได้เลย']:n?['ฟังอีกรอบ','เหลือ 1 รอบ']:['กดฟัง','ฟังได้ 2 รอบ'];
+ return `<button class="tplay${s==='play'?' on':''}${s==='err'?' er':''}" data-tplay="${id}" ${busy||(left<=0&&s!=='err')?'disabled':''}>${SPK}<span><b>${a}</b><small>${b}</small></span><i><u id="tpb" style="width:${L?.p||0}%"></u></i></button>${rd?`<div class="xscr"><b>บทที่อ่านแทนเสียง</b>${tScript(id).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:`<button class="tread" data-tread="${id}">ไม่ได้ยินเสียง? เปิดบทให้อ่านแทน</button>`}`}
+const tScript=id=>{const [s,k,i]=id.split('_'),g=TCQ[+s].p.find(P=>P.k===+k).g[+i];return g.sc?g.sc.map(x=>(+k===3?x[0]+': ':'')+x[1]):[g.q[0].q,...g.q[0].o.map((o,n)=>'ABC'[n]+'. '+o)]};
+function tUp(){const e=$('tpl'),b=e?.querySelector('[data-tplay]');if(e&&TPL&&b?.dataset.tplay===TPL.id)e.innerHTML=tBtn(TPL.id)}
+async function tPlay(id){stop();const my=tok,P=TPL={id,my,s:'load',p:0},live=()=>my===tok&&TPL===P,set=s=>{if(live()){P.s=s;tUp()}};tUp();let wd=0,used=0;
+ const count=()=>{if(used)return;used=1;const R=TCS().cur;if(R){(R.ls||(R.ls={}))[id]=tHeard(id)+1;save()}};
+ try{await tAU();await clipB('tc',id)}catch(_){set('err');return}
+ if(!live())return;const u=clip('tc',id);if(!u)return set('err');
+ player.src=u;player.playbackRate=1;
+ player.onplaying=()=>{clearTimeout(wd);set('play')};
+ player.ontimeupdate=()=>{if(!live()||player.src!==u)return;const d=player.duration||1;P.p=Math.min(100,player.currentTime/d*100);const b=$('tpb');if(b)b.style.width=P.p+'%';if(P.p>=90)count()};
+ player.onended=()=>{if(!live())return;count();P.s='done';P.p=0;tUp()};
+ player.onpause=()=>{if(live()&&P.s==='play'&&!player.ended&&player.src===u)set('cut')};
+ player.onerror=()=>{if(player.src===u)set('err')};
+ wd=setTimeout(()=>{if(live()&&P.s==='load'){player.pause();set('err')}},9000);
+ player.play().catch(e=>{clearTimeout(wd);if(e?.name!=='AbortError')set('err')})}
 function tFinish(){const T=TCS(),R=T.cur;if(!R)return;stop();clearInterval(TCQT);const sc={};
  ['l','r'].forEach(sec=>sc[sec]=tEst(tQs(R.s,sec).map(({q,key})=>({b:CL.indexOf(q.l)+1.5,c:1/q.o.length,r:R.a[key]===q.a?1:0})),sec));
  const v=sc.l.v+sc.r.v,d=Math.hypot(...['l','r'].map(k=>(sc[k].hi-sc[k].lo)/2)),r5=x=>Math.max(10,Math.min(990,Math.round(x/5)*5)),pv=T.hist[T.hist.length-1];
  const rw=testReward('toeic',(v-10)/980,CRW,null,1);
- T.last[R.s]={d:today(),v,lo:r5(v-d),hi:r5(v+d),sc,a:R.a,rw,pv:pv?pv.v:null};T.hist.push({s:R.s,d:today(),v,l:sc.l.v,r:sc.r.v});T.hist=T.hist.slice(-20);T.cur=null;TCQV='';TCQA='';TCQR=R.s;save();SFX.play('win');if(document.body.dataset.view==='toeic')toeicView();scrollTo(0,0)}
+ T.last[R.s]={d:today(),v,lo:r5(v-d),hi:r5(v+d),sc,a:R.a,rw,pv:pv?pv.v:null,rd:Object.keys(R.rd||{}).length};T.hist.push({s:R.s,d:today(),v,l:sc.l.v,r:sc.r.v});T.hist=T.hist.slice(-20);T.cur=null;TCQV='';TCQA='';TCQR=R.s;save();SFX.play('win');if(document.body.dataset.view==='toeic')toeicView();scrollTo(0,0)}
 const TGO={2:['ฝึกแยกเสียงและฟังคำสั้น ๆ','#phonics'],3:['ฟังบทความทั้งเรื่องก่อนอ่าน','#stories'],4:['ฟังบทความทั้งเรื่องก่อนอ่าน','#stories'],5:['ทบทวนแกรมม่าทีละหัวข้อ','#grammar'],6:['ทบทวนแกรมม่าและคำเชื่อม','#grammar'],7:['อ่านบทความแล้วตอบคำถาม','#stories']};
 function tResult(el){const T=TCS(),i=TCQR,h=T.last[i];if(!h){TCQR=null;return toeicView()}
  const all=[...tQs(i,'l'),...tQs(i,'r')],pp=[2,3,4,5,6,7].map(k=>{const q=all.filter(x=>x.k===k),c=q.filter(x=>h.a[x.key]===x.q.a).length;return {k,c,n:q.length,p:c/q.length}}),wk1=pp.slice().sort((a,b)=>a.p-b.p)[0];
@@ -4615,7 +4639,7 @@ function tResult(el){const T=TCS(),i=TCQR,h=T.last[i];if(!h){TCQR=null;return to
  el.innerHTML=`<button class="back-l" data-tlist="1">← วัดระดับ TOEIC</button><div class="ltres"><div class="ltov"><div class="ltbadge"><small>คะแนนโดยประมาณ</small><b>${h.v}</b><span>จาก 990</span></div><div><p>ถ้าสอบจริงวันนี้ น่าจะได้ราว <b>${h.lo}–${h.hi}</b></p>${h.pv!=null?`<small class="ltd">ครั้งก่อน ${h.pv} → ครั้งนี้ ${h.v}</small>`:''}<small class="ltd">ทำเมื่อ ${h.d}</small></div></div>${h.rw&&h.d===today()?rewardHTML(h.rw):''}
  <div class="ltscs"><h4>คะแนนแต่ละส่วน <small>(ส่วนละ 495)</small></h4>${bar('l')}${bar('r')}</div>
  <div class="ltscs"><h4>ถูกกี่ข้อในแต่ละ Part</h4><div class="tparts">${pp.map(x=>`<span><b>Part ${x.k}</b>${TPN[x.k][0]}<em>${x.c}/${x.n}</em></span>`).join('')}</div></div>
- ${wk1.p<1?`<div class="rweak"><b>ควรเสริมก่อน:</b> Part ${wk1.k} ${TPN[wk1.k][0]} · ${TGO[wk1.k][0]} <a href="${TGO[wk1.k][1]}">ไปฝึก →</a></div>`:''}
+ ${h.rd?`<div class="rweak no">เปิดบทอ่านแทนการฟัง ${h.rd} เรื่อง คะแนนฟังอาจสูงกว่าความสามารถจริง</div>`:''}${wk1.p<1?`<div class="rweak"><b>ควรเสริมก่อน:</b> Part ${wk1.k} ${TPN[wk1.k][0]} · ${TGO[wk1.k][0]} <a href="${TGO[wk1.k][1]}">ไปฝึก →</a></div>`:''}
  <small class="ltnote">คะแนนนี้คำนวณจากข้อที่ถูกและความยากของข้อ แล้วเทียบกับตารางของ ETS ที่จับคู่คะแนน TOEIC กับระดับ CEFR ข้อสอบมีแค่ 40 ข้อ จึงคลาดเคลื่อนได้ และไม่ใช่ผลสอบทางการ</small></div>
  <h3 class="sec2">เฉลยและคำอธิบาย</h3>${[2,3,4,5,6,7].map(k=>{const S=tScreens(i,k<5?'l':'r').filter(x=>x.k===k),z=pp.find(x=>x.k===k);return `<details class="qzopt xans"><summary><span><b>Part ${k} · ${TPN[k][0]}</b><small>ถูก ${z.c}/${z.n} ข้อ</small></span></summary>${S.map(x=>{const g=x.g;
   const top=(k<5?`<button class="btn sm" data-tsay="${x.id}">${SPK}ฟังอีกครั้ง</button>`:'')+(g.sc?`<div class="xscr">${g.sc.map(s=>`<p>${k===3?`<b>${s[0]}:</b> `:''}${esc(s[1])}</p>`).join('')}</div>`:'')+(k===6?`<div class="xtext"><p class="xpre">${esc(g.docs[0][1]).replace(/\{(\d)\}/g,(_,n)=>`<b class="gap f">(${n}) ${esc(g.q[n-1].o[g.q[n-1].a])}</b>`)}</p></div>`:(g.docs||[]).map(tDoc).join(''));
@@ -4635,7 +4659,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('#tcx button');if
  if(D.tbegin){stop();R.in=0;return re(1)}
  if(D.tp!=null){stop();R.p=+D.tp;TCQA='';return re(1)}
  if(D.ta){R.a[D.ta]=+D.tv;save();SFX.play('tap');t.parentElement.querySelectorAll('button').forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
- if(D.tplay){if(R.pl[D.tplay])return;R.pl[D.tplay]=1;re();sound('tc',D.tplay,tText(D.tplay),1);return}
+ if(D.tplay){tPlay(D.tplay);return}
+ if(D.tread){(R.rd||(R.rd={}))[D.tread]=1;save();$('tpl').innerHTML=tBtn(D.tread);return}
  if(D.tsend){if(TCQA!=='send'&&tQs(R.s,R.sec).some(q=>R.a[q.key]==null)){TCQA='send';re();$('tcx').querySelector('.xwarn')?.scrollIntoView({block:'center'});return}TCQA='';stop();if(R.sec==='l'){R.sec='r';R.p=0;R.in=1;return re(1)}tFinish()}});
 /* ---------- home: level cards and the plan for the time you have today ---------- */
 const TMO=[['s','😴','10–15 นาที','วันเหนื่อย'],['n','🙂','30–45 นาที','วันปกติ'],['l','💪','1–2 ชั่วโมง','วันหยุด']];

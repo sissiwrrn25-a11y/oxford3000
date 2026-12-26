@@ -38,3 +38,6 @@ Word, sentence and minimal-pair audio (US/UK, 6 speakers in the ear-training sec
   generated with Kokoro-82M TTS (Apache License 2.0), https://github.com/hexgrad/kokoro
 Minimal pairs checked against the CMU Pronouncing Dictionary (BSD-style license),
   http://www.speech.cs.cmu.edu/cgi-bin/cmudict
+
+Sounds in a-ph4.mp3 (/ɪə/ /ʊə/ /əʊ/ /aɪə/ and the endings -tion, -sion, -gion, -nion, -lion):
+  generated with Kokoro-82M TTS (Apache License 2.0).
